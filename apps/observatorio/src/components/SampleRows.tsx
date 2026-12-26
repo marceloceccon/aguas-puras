@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { checkInclusion, checkTokenRefersTo, proveRecord, splitLeaves, type Manifest, type ProofRecord, type Step } from "@aguas/proof";
 import { withBase } from "@/lib/base.ts";
-import { countText, dateShort, weekday } from "@/lib/format.ts";
+import { countText, dateShort, int, weekday } from "@/lib/format.ts";
 import { CLASS_COLOR } from "@/lib/strip.ts";
 import { STATUS_NAMES, type Samples } from "@/lib/types.ts";
 import { StatusBadge } from "./StatusMark.tsx";
@@ -58,13 +58,25 @@ function Verification({ pointId, row }: { pointId: string; row: Row }) {
       const checked = checkInclusion(inclusion, proof.manifest);
       const human: Record<string, string> = {
         manifest: `Manifesto do dia ${dateShort(proof.day)}`,
-        tree: `O manifesto compromete ${proof.manifest.trees.sample.n} coletas sob uma única raiz`,
+        tree: `O manifesto compromete ${int(proof.manifest.trees.sample.n)} coletas sob uma única raiz`,
         leaf: "Impressão digital desta linha, calculada agora no seu navegador",
         path: `Caminho de ${inclusion.path.length} passos desta linha até a raiz`
       };
-      const out = checked.map((s) => ({ ...s, human: human[s.name] ?? s.name }));
+      // The proof library explains each step in English, for the command line. Here a step that passed shows the
+      // value a reader can compare; a step that failed keeps the library's own words, which say what went wrong.
+      const value: Record<string, string> = {
+        manifest: `SHA-256 do manifesto: ${inclusion.manifest}`,
+        tree: `raiz: ${inclusion.root}`,
+        path: `folha de índice ${int(inclusion.index)} entre ${int(inclusion.n)}`
+      };
+      const out = checked.map((s) => ({
+        ...s,
+        human: human[s.name] ?? s.name,
+        detail: !s.ok ? s.detail : (value[s.name] ?? s.detail.match(/[0-9a-f]{64}/)?.[0] ?? s.detail)
+      }));
       for (const t of proof.tokens) {
         const tok = checkTokenRefersTo(t.bytes, proof.manifest);
+        if (tok.ok) tok.detail = "o carimbo cobre a impressão deste manifesto";
         out.push({ ...tok, human: `Carimbo do tempo (${t.authority})${tok.genTime ? `, emitido em ${tok.genTime.replace("T", " ").replace(/(\.\d+)?Z$/, " UTC")}` : ""}` });
       }
       setSteps(out);
