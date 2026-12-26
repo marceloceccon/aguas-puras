@@ -12,3 +12,4 @@ export { keyFor, reviewFindings, type ReviewResult, type RunSummary } from "./re
 export { assemble, cleanDraft, cleanFindings, type Draft, type DraftKind, renderText } from "./factory.ts";
 export { type Case, cleanControls, plant, PLANTED_CLASSES, type PlantedClass, plantedCases, plantWithParent } from "./seed.ts";
 export { calibrate, type Calibration, type CaseOutcome, RELEASE_RULE, wilsonBp } from "./calibrate.ts";
+export { type ReviewRecord, reviewRecords } from "./records.ts";

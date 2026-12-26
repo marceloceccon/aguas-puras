@@ -21,6 +21,7 @@ import { calibrate } from "./calibrate.ts";
 import { PROMPT_HASH } from "./hash.ts";
 import { Ledger } from "./ledger.ts";
 import { costOfResponse, microToUsdText, usdToMicro } from "./pricing.ts";
+import { reviewRecords } from "./records.ts";
 import { reviewFindings } from "./review.ts";
 import { ClaudeReviewer, DEFAULT_MODEL, type Effort, EFFORTS, FALLBACK_BETA } from "./reviewers/claude.ts";
 import { StubReviewer } from "./reviewers/stub.ts";
@@ -34,6 +35,7 @@ const USAGE = `usage: node src/cli.ts <command> [options]
   review     --in <findings.json> --out <dir>
              [--reviewer stub|claude] [--model ${DEFAULT_MODEL}] [--effort high] [--max-tokens 12000]
              [--cap-usd 5] [--month-cap-usd 40] [--concurrency 2] [--ledger <file>] [--no-fallbacks]
+             [--records <dir>]   also write <dir>/review.jsonl for the proof log
   calibrate  --out <dir> [--per-class 10] [--clean 10] [--seed 1] [--concurrency 4]
              [--reviewer stub|claude] [--model ...] [--effort high] [--max-tokens 12000]
              [--cap-usd 5] [--month-cap-usd 40] [--ledger <file>] [--no-fallbacks]
@@ -53,6 +55,7 @@ const OPTIONS = {
   "month-cap-usd": { type: "string", default: "40" },
   concurrency: { type: "string" },
   ledger: { type: "string" },
+  records: { type: "string" },
   "no-fallbacks": { type: "boolean", default: false },
   "per-class": { type: "string" },
   clean: { type: "string" },
@@ -151,6 +154,13 @@ async function review(flags: Flags): Promise<number> {
     return { finding: r.finding, state: d.state, verdict: r.verdict, enforced: d.enforced, unavailable: r.unavailable ?? null };
   });
   writeFileSync(join(outDir, "internal.json"), JSON.stringify({ schema: 1, reviewer: reviewer.id, items: internal }, null, 1) + "\n");
+
+  if (flags.records) {
+    // What was decided about each finding today, for the day's proof manifest.
+    const dir = resolve(flags.records);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "review.jsonl"), reviewRecords(items).map((r) => JSON.stringify(r)).join("\n") + (items.length ? "\n" : ""));
+  }
 
   console.log(JSON.stringify({
     reviewer: reviewer.id,
