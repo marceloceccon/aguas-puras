@@ -46,6 +46,26 @@ jobs:
         working-directory: packages/contracts
         run: forge snapshot --no-match-contract Invariants
 
+  pipeline:
+    name: Pipeline · data contract on the synthetic fixture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # Standard library only. The state agency's data is never fetched in CI:
+      # logs and artifacts are public, and the fixture is invented data.
+      - name: Tests
+        working-directory: pipeline
+        run: python -W error -m unittest discover -s tests -v
+
+      - name: Build the synthetic bundle
+        working-directory: pipeline
+        run: python -m aguas build --synthetic
+
   node:
     name: Node · typecheck + web build
     runs-on: ubuntu-latest

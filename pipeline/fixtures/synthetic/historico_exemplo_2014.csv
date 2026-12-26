@@ -1,0 +1,226 @@
+﻿Municipio,Balneario,Ponto Coleta,Localização,Data,Hora,Vento,Maré,Chuva,Água (ºC},Ar (ºC},E. coli NMP*/100ml,Condição
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,29/12/2014,09:58,Nordeste,Vazante,Moderada,24,26,8672,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,22/12/2014,08:21,Norte,Enchente,Intensa,22,26,141,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,16/12/2014,09:56,Leste,Vazante,Intensa,19,22,514,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,09/12/2014,09:55,Sul,Enchente,Ausente,23,23,556,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,01/12/2014,08:53,Leste,Enchente,Ausente,23,32,465,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,24/11/2014,10:28,Sul,Vazante,Ausente,24,32,456,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,19/11/2014,10:20,Sul,Enchente,Fraca,28,21,373,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,20/10/2014,07:15,Norte,Vazante,Ausente,23,31,10620,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,23/09/2014,07:37,Sul,Enchente,Intensa,28,30,20739,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,25/08/2014,07:53,Norte,Vazante,Fraca,25,22,6569,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,28/07/2014,07:44,Nordeste,Enchente,Fraca,19,17,742,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,30/06/2014,08:00,Leste,Enchente,Fraca,20,22,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,03/06/2014,11:37,Leste,Enchente,Ausente,23,31,528,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,07/05/2014,11:48,Leste,Vazante,Fraca,20,20,611,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,07/04/2014,10:03,Leste,Vazante,Ausente,20,21,61,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,01/04/2014,08:31,Leste,Vazante,Ausente,27,27,23076,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,24/03/2014,11:20,Sul,Vazante,Moderada,18,24,490,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,17/03/2014,10:39,Nordeste,Vazante,Moderada,22,18,10775,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,12/03/2014,07:59,Leste,Vazante,Fraca,25,31,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,05/03/2014,08:39,Sul,Vazante,Ausente,22,21,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,24/02/2014,08:28,Nordeste,Enchente,Moderada,27,24,21067,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,18/02/2014,10:13,Nordeste,Vazante,Ausente,26,29,312,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,12/02/2014,10:44,Sul,Vazante,Intensa,25,23,26,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,04/02/2014,09:09,Sul,Enchente,Moderada,20,23,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,27/01/2014,08:38,Nordeste,Vazante,Ausente,24,22,782,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,21/01/2014,07:32,Sul,Vazante,Ausente,23,28,659,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,13/01/2014,10:07,Leste,Enchente,Ausente,25,23,10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,08/01/2014,08:08,Norte,Vazante,Ausente,24,29,196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",29/12/2014,11:16,Sul,Vazante,Ausente,27,24,23653,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",22/12/2014,08:05,Nordeste,Vazante,Ausente,23,32,16955,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",16/12/2014,08:50,Nordeste,Vazante,Ausente,18,28,8490,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",08/12/2014,07:34,Sul,Enchente,Moderada,26,19,7268,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",01/12/2014,10:47,Norte,Enchente,Intensa,20,27,14368,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",24/11/2014,07:23,Sul,Vazante,Ausente,19,22,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",17/11/2014,11:04,Sul,Enchente,Ausente,25,20,787,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",20/10/2014,08:42,Norte,Vazante,Ausente,28,25,1133,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",24/09/2014,11:31,Norte,Vazante,Fraca,23,31,19827,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",27/08/2014,11:05,Leste,Vazante,Ausente,20,32,400,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",28/07/2014,11:14,Nordeste,Enchente,Moderada,24,21,18193,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",01/07/2014,07:40,Sul,Vazante,Ausente,23,17,7736,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",04/06/2014,11:19,Sul,Enchente,Ausente,22,21,22815,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",05/05/2014,08:18,Nordeste,Enchente,Ausente,26,24,17751,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",08/04/2014,07:52,Sul,Enchente,Moderada,18,25,14662,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",31/03/2014,09:59,Sul,Enchente,Ausente,18,29,10618,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",24/03/2014,11:30,Leste,Vazante,Ausente,24,22,9584,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",17/03/2014,09:01,Leste,Enchente,Ausente,20,28,7848,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",11/03/2014,08:21,Nordeste,Enchente,Fraca,24,18,19105,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",03/03/2014,10:35,Leste,Enchente,Ausente,21,24,5389,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",25/02/2014,09:39,Leste,Enchente,Intensa,27,24,8322,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",18/02/2014,11:34,Leste,Vazante,Intensa,22,19,23418,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",11/02/2014,08:48,Leste,Vazante,Ausente,18,20,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",04/02/2014,09:10,Sul,Enchente,Moderada,19,26,23046,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",27/01/2014,08:02,Sul,Enchente,Fraca,25,17,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",21/01/2014,07:04,Norte,Vazante,Ausente,22,19,6649,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",14/01/2014,09:38,Norte,Vazante,Fraca,28,17,16476,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",06/01/2014,07:00,Sul,Enchente,Ausente,28,28,22852,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",29/12/2014,10:40,Nordeste,Vazante,Ausente,27,22,14818,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",22/12/2014,07:44,Norte,Enchente,Intensa,19,21,23005,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",16/12/2014,11:45,Norte,Enchente,Fraca,18,25,244,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",08/12/2014,10:10,Sul,Enchente,Ausente,26,25,14344,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",01/12/2014,07:29,Nordeste,Enchente,Ausente,23,25,11351,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",24/11/2014,07:18,Sul,Vazante,Ausente,23,26,14874,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",17/11/2014,08:41,Leste,Enchente,Ausente,22,23,4305,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",20/10/2014,10:21,Leste,Vazante,Intensa,28,19,873,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",22/09/2014,07:38,Norte,Vazante,Ausente,18,25,480,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",27/08/2014,10:42,Sul,Vazante,Ausente,24,20,288,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",29/07/2014,07:26,Nordeste,Enchente,Fraca,26,20,10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",30/06/2014,07:11,Norte,Enchente,Fraca,27,23,282,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",02/06/2014,07:01,Nordeste,Vazante,Fraca,20,20,10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",07/05/2014,08:22,Leste,Vazante,Intensa,27,22,2710,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",08/04/2014,07:01,Nordeste,Enchente,Intensa,22,17,11797,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",01/04/2014,07:03,Norte,Enchente,Intensa,20,26,4503,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",25/03/2014,07:39,Norte,Vazante,Ausente,18,28,20397,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",19/03/2014,07:24,Norte,Vazante,Ausente,18,23,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",10/03/2014,08:24,Norte,Vazante,Fraca,26,18,21609,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",03/03/2014,09:30,Norte,Enchente,Ausente,21,23,6798,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",26/02/2014,09:12,Leste,Enchente,Ausente,22,19,21971,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",18/02/2014,09:42,Norte,Enchente,Intensa,28,27,15620,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",12/02/2014,11:27,Norte,Vazante,Ausente,20,17,181,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",03/02/2014,07:52,Nordeste,Enchente,Fraca,25,29,1035,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",29/01/2014,10:57,Nordeste,Enchente,Fraca,18,19,20492,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",20/01/2014,07:46,Norte,Enchente,Moderada,20,20,2719,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",14/01/2014,11:13,Norte,Vazante,Ausente,22,18,12837,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",06/01/2014,11:09,Sul,Vazante,Moderada,25,21,23684,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,30/12/2014,10:30,Nordeste,Enchente,Fraca,21,22,763,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,22/12/2014,10:10,Nordeste,Enchente,Moderada,25,23,503,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,16/12/2014,08:56,Nordeste,Vazante,Fraca,26,30,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,08/12/2014,08:28,Nordeste,Vazante,Fraca,26,23,11,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,01/12/2014,07:38,Sul,Enchente,Fraca,23,19,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,26/11/2014,10:16,Nordeste,Vazante,Fraca,27,31,588,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,18/11/2014,08:32,Sul,Vazante,Moderada,26,17,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,22/10/2014,10:00,Leste,Enchente,Ausente,23,30,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,23/09/2014,07:46,Norte,Vazante,Fraca,18,22,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,25/08/2014,07:14,Sul,Vazante,Moderada,20,28,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,30/07/2014,10:41,Nordeste,Vazante,Fraca,27,25,92,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,01/07/2014,10:26,Sul,Enchente,Ausente,26,27,767,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,03/06/2014,07:02,Sul,Enchente,Ausente,20,19,20315,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,06/05/2014,08:56,Nordeste,Enchente,Ausente,19,26,548,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,07/04/2014,10:01,Leste,Vazante,Intensa,22,17,717,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,02/04/2014,07:54,Norte,Enchente,Moderada,28,28,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,25/03/2014,08:17,Sul,Enchente,Intensa,21,18,472,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,17/03/2014,08:19,Nordeste,Vazante,Fraca,18,20,334,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,10/03/2014,08:16,Nordeste,Enchente,Intensa,19,23,791,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,05/03/2014,07:03,Leste,Enchente,Ausente,18,26,775,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,24/02/2014,10:51,Nordeste,Vazante,Fraca,21,21,773,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,18/02/2014,10:15,Leste,Enchente,Ausente,22,23,739,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,10/02/2014,08:17,Nordeste,Enchente,Intensa,18,32,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,04/02/2014,09:46,Sul,Enchente,Fraca,19,24,171,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,28/01/2014,09:39,Nordeste,Vazante,Intensa,24,27,780,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,20/01/2014,07:06,Norte,Vazante,Intensa,19,21,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,13/01/2014,07:06,Leste,Vazante,Fraca,19,30,490,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,08/01/2014,09:30,Sul,Vazante,Ausente,24,26,45,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,06/01/2014,10:50,Nordeste,Enchente,Ausente,26,22,662,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,31/12/2014,10:53,Sul,Enchente,Moderada,24,30,22304,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,23/12/2014,11:28,Nordeste,Enchente,Intensa,24,29,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,15/12/2014,10:57,Sul,Vazante,Ausente,23,22,471,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,10/12/2014,10:25,Leste,Vazante,Intensa,24,22,502,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,03/12/2014,11:20,Nordeste,Enchente,Intensa,23,27,379,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,25/11/2014,07:46,Sul,Enchente,Ausente,28,28,757,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,17/11/2014,08:11,Sul,Enchente,Fraca,25,28,492,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,22/10/2014,09:48,Norte,Enchente,Ausente,18,25,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,24/09/2014,09:36,Norte,Vazante,Fraca,28,27,89,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,26/08/2014,07:41,Sul,Enchente,Ausente,24,21,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,28/07/2014,07:28,Sul,Enchente,Ausente,20,21,9633,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,30/06/2014,08:25,Nordeste,Vazante,Moderada,25,28,307,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,02/06/2014,08:06,Sul,Enchente,Ausente,18,19,559,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,06/05/2014,08:32,Norte,Enchente,Ausente,18,19,251,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,07/04/2014,10:26,Leste,Vazante,Ausente,20,17,78,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,31/03/2014,07:24,Nordeste,Enchente,Ausente,26,23,133,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,25/03/2014,08:06,Sul,Vazante,Ausente,26,32,559,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,19/03/2014,07:18,Norte,Vazante,Ausente,26,29,799,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,12/03/2014,09:04,Leste,Vazante,Ausente,23,17,549,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,05/03/2014,11:08,Leste,Enchente,Ausente,27,18,372,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,24/02/2014,10:50,Sul,Enchente,Fraca,24,31,713,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,17/02/2014,07:19,Norte,Vazante,Fraca,20,26,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,12/02/2014,08:15,Leste,Vazante,Ausente,20,25,167,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,05/02/2014,07:24,Nordeste,Enchente,Ausente,18,30,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,28/01/2014,11:40,Norte,Vazante,Ausente,24,23,752,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,22/01/2014,09:16,Leste,Vazante,Ausente,23,18,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,13/01/2014,09:44,Sul,Vazante,Ausente,20,26,149,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,06/01/2014,07:53,Sul,Vazante,Ausente,21,31,129,INDETERMINADO
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,29/12/2014,07:42,Leste,Enchente,Ausente,18,26,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,22/12/2014,09:30,Nordeste,Enchente,Fraca,27,23,48,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,15/12/2014,07:44,Sul,Enchente,Ausente,22,32,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,08/12/2014,08:33,Leste,Enchente,Fraca,20,32,10,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,02/12/2014,07:05,Nordeste,Vazante,Ausente,23,26,10,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,25/11/2014,09:16,Norte,Vazante,Ausente,23,30,656,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,17/11/2014,10:59,Norte,Enchente,Moderada,22,23,4986,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,22/10/2014,10:36,Sul,Enchente,Intensa,27,26,3526,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,22/09/2014,10:34,Norte,Vazante,Ausente,21,32,533,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,25/08/2014,11:51,Sul,Enchente,Ausente,28,32,293,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,29/07/2014,10:30,Sul,Enchente,Fraca,20,30,451,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,01/07/2014,08:06,Leste,Vazante,Ausente,21,25,278,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,04/06/2014,10:54,Nordeste,Enchente,Moderada,20,19,568,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,06/05/2014,10:53,Norte,Vazante,Intensa,26,18,148,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,09/04/2014,07:56,Nordeste,Vazante,Ausente,25,23,110,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,02/04/2014,10:10,Leste,Vazante,Ausente,20,29,77,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,25/03/2014,09:02,Sul,Enchente,Moderada,25,18,603,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,18/03/2014,11:15,Norte,Vazante,Ausente,21,21,196,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,11/03/2014,09:19,Sul,Enchente,Fraca,21,31,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,03/03/2014,11:55,Leste,Enchente,Ausente,19,27,3482,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,25/02/2014,10:40,Nordeste,Vazante,Moderada,24,18,55,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,18/02/2014,07:49,Norte,Vazante,Ausente,26,20,114,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,12/02/2014,10:48,Leste,Enchente,Fraca,25,25,166,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,03/02/2014,10:23,Leste,Enchente,Moderada,25,18,339,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,27/01/2014,11:35,Nordeste,Enchente,Moderada,22,22,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,20/01/2014,09:22,Norte,Vazante,Moderada,26,30,596,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,13/01/2014,08:58,Leste,Vazante,Moderada,23,27,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,07/01/2014,07:45,Sul,Enchente,Moderada,27,17,720,PRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",29/12/2014,08:02,Norte,Vazante,Ausente,18,28,2316,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",24/12/2014,10:38,Norte,Enchente,Ausente,24,31,2717,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",16/12/2014,08:09,Nordeste,Vazante,Ausente,24,23,>24196,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",08/12/2014,07:37,Leste,Enchente,Fraca,25,19,18261,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",03/12/2014,10:04,Sul,Enchente,Moderada,24,20,10865,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",26/11/2014,07:44,Nordeste,Vazante,Intensa,18,28,5773,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",18/11/2014,08:34,Norte,Enchente,Moderada,26,27,10,PRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",21/10/2014,08:37,Sul,Enchente,Ausente,27,26,599,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",22/09/2014,07:33,Norte,Enchente,Fraca,24,31,10,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",26/08/2014,11:23,Sul,Vazante,Ausente,22,22,20377,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",28/07/2014,07:14,Sul,Enchente,Intensa,27,27,10,PRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",30/06/2014,10:36,Nordeste,Vazante,Moderada,27,29,7068,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",03/06/2014,07:34,Nordeste,Vazante,Ausente,28,19,10,PRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",07/05/2014,07:32,Norte,Vazante,Fraca,23,25,173,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",08/04/2014,08:56,Nordeste,Enchente,Ausente,25,32,97,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",01/04/2014,10:26,Sul,Vazante,Ausente,20,18,17121,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",25/03/2014,10:44,Nordeste,Enchente,Ausente,22,26,10,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",17/03/2014,08:32,Norte,Vazante,Ausente,18,22,8819,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",10/03/2014,08:41,Norte,Vazante,Moderada,20,19,4945,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",04/03/2014,09:33,Norte,Vazante,Intensa,24,18,19514,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",24/02/2014,07:22,Leste,Enchente,Moderada,21,29,10,PRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",18/02/2014,08:53,Norte,Enchente,Ausente,26,29,326,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",10/02/2014,07:01,Nordeste,Vazante,Ausente,27,22,299,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",04/02/2014,09:33,Sul,Vazante,Ausente,27,21,10,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",27/01/2014,09:48,Sul,Vazante,Intensa,24,27,7992,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",21/01/2014,08:49,Sul,Enchente,Fraca,18,27,5666,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",14/01/2014,07:51,Norte,Vazante,Ausente,18,25,379,PRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",07/01/2014,10:52,Norte,Enchente,Moderada,27,26,>24196,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",30/12/2014,09:43,Sul,Vazante,Fraca,26,31,1766,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",22/12/2014,09:30,Leste,Enchente,Intensa,28,30,772,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",16/12/2014,08:06,Sul,Enchente,Ausente,22,20,2353,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",08/12/2014,09:17,Nordeste,Vazante,Intensa,21,20,23643,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",01/12/2014,09:35,Sul,Vazante,Moderada,27,19,1346,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",24/11/2014,07:13,Sul,Enchente,Ausente,23,21,1773,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",17/11/2014,10:32,Sul,Vazante,Moderada,20,25,4687,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",20/10/2014,10:22,Sul,Enchente,Ausente,25,22,4717,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",22/09/2014,11:00,Nordeste,Vazante,Ausente,20,32,14300,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",26/08/2014,07:57,Nordeste,Vazante,Ausente,27,25,15828,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",29/07/2014,08:05,Nordeste,Enchente,Ausente,23,20,>24196,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",02/07/2014,07:16,Norte,Enchente,Ausente,19,28,20863,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",03/06/2014,07:58,Sul,Vazante,Ausente,22,28,>24196,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",05/05/2014,11:44,Leste,Vazante,Ausente,21,23,>24196,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",07/04/2014,07:36,Nordeste,Vazante,Intensa,23,28,20857,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",02/04/2014,07:27,Nordeste,Vazante,Intensa,24,22,7318,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",25/03/2014,09:16,Sul,Enchente,Ausente,24,20,23945,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",18/03/2014,11:47,Nordeste,Enchente,Fraca,20,18,19595,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",10/03/2014,11:30,Sul,Enchente,Ausente,27,26,16081,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",05/03/2014,11:17,Nordeste,Enchente,Ausente,20,29,23148,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",25/02/2014,07:29,Norte,Enchente,Fraca,23,22,20138,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",18/02/2014,07:53,Norte,Enchente,Fraca,18,30,308,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",10/02/2014,07:58,Leste,Vazante,Moderada,27,17,16107,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",05/02/2014,10:55,Sul,Vazante,Fraca,19,20,9029,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",27/01/2014,11:19,Leste,Vazante,Ausente,26,28,675,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",20/01/2014,09:33,Norte,Enchente,Ausente,18,32,8041,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",13/01/2014,10:34,Nordeste,Vazante,Ausente,20,23,10373,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",08/01/2014,11:02,Nordeste,Enchente,Ausente,18,31,5213,IMPRÓPRIA

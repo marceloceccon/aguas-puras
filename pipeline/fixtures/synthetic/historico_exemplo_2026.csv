@@ -1,0 +1,226 @@
+﻿Municipio,Balneario,Ponto Coleta,Localização,Data,Hora,Vento,Maré,Chuva,Água (ºC},Ar (ºC},E. coli NMP*/100ml,Condição
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,28/12/2026,08:25,Norte,Enchente,Fraca,28,31,<10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,21/12/2026,10:02,Norte,Enchente,Ausente,18,17,9411,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,14/12/2026,09:07,Sul,Enchente,Fraca,18,32,275,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,08/12/2026,07:24,Sul,Enchente,Ausente,21,25,23396,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,30/11/2026,11:27,Nordeste,Enchente,Ausente,23,21,147,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,25/11/2026,09:16,Norte,Vazante,Ausente,19,30,399,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,16/11/2026,07:58,Norte,Vazante,Ausente,28,17,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,21/10/2026,07:34,Norte,Enchente,Intensa,26,25,<10,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,21/09/2026,09:36,Sul,Vazante,Fraca,19,27,341,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,25/08/2026,09:19,Leste,Vazante,Moderada,28,30,<10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,27/07/2026,09:19,Norte,Vazante,Ausente,27,17,759,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,29/06/2026,09:14,Sul,Vazante,Ausente,22,17,12050,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,01/06/2026,11:49,Norte,Enchente,Ausente,19,30,140,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,04/05/2026,10:39,Norte,Enchente,Ausente,24,18,19030,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,07/04/2026,07:08,Nordeste,Vazante,Ausente,25,22,705,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,31/03/2026,09:45,Sul,Vazante,Fraca,22,19,684,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,23/03/2026,08:15,Norte,Enchente,Moderada,27,27,262,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,18/03/2026,10:27,Leste,Vazante,Fraca,26,18,189,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,11/03/2026,07:39,Leste,Vazante,Intensa,19,26,10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,03/03/2026,09:26,Nordeste,Enchente,Moderada,22,20,4725,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,23/02/2026,08:52,Leste,Vazante,Intensa,20,32,646,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,17/02/2026,09:59,Sul,Enchente,Fraca,22,27,12806,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,11/02/2026,11:01,Sul,Vazante,Fraca,26,28,383,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,02/02/2026,08:46,Leste,Enchente,Intensa,20,17,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,28/01/2026,09:59,Norte,Vazante,Fraca,19,27,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,20/01/2026,09:16,Leste,Vazante,Moderada,19,32,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,12/01/2026,09:35,Sul,Enchente,Ausente,23,27,647,PRÓPRIA
+Município Fictício,Praia Fictícia do Oeste,Ponto 07,Em frente à Rua Sete,07/01/2026,09:44,Nordeste,Enchente,Intensa,23,25,49,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",30/12/2026,09:29,Sul,Enchente,Intensa,25,24,7297,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",22/12/2026,07:33,Nordeste,Enchente,Intensa,25,17,15304,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",14/12/2026,07:34,Sul,Enchente,Intensa,21,24,10990,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",07/12/2026,09:55,Norte,Vazante,Ausente,19,21,<10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",01/12/2026,07:36,Nordeste,Vazante,Moderada,22,27,20078,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",23/11/2026,07:40,Norte,Enchente,Ausente,19,20,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",17/11/2026,10:19,Leste,Enchente,Ausente,22,29,15143,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",21/10/2026,07:28,Norte,Enchente,Ausente,24,24,21808,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",21/09/2026,11:03,Norte,Vazante,Moderada,24,24,7922,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",24/08/2026,09:42,Leste,Vazante,Ausente,27,26,14525,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",27/07/2026,08:37,Norte,Enchente,Moderada,24,24,23292,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",29/06/2026,09:31,Sul,Enchente,Ausente,27,25,6320,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",01/06/2026,11:14,Sul,Vazante,Intensa,19,21,3957,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",05/05/2026,11:05,Norte,Enchente,Fraca,19,19,12712,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",06/04/2026,08:32,Norte,Vazante,Ausente,26,28,203,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",31/03/2026,11:03,Norte,Enchente,Fraca,27,26,14461,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",23/03/2026,09:09,Leste,Enchente,Moderada,22,21,20888,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",17/03/2026,10:18,Leste,Vazante,Moderada,21,21,15467,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",09/03/2026,07:11,Leste,Vazante,Moderada,24,28,4470,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",03/03/2026,07:53,Sul,Vazante,Fraca,20,31,14348,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",24/02/2026,11:15,Nordeste,Vazante,Ausente,27,24,13215,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",16/02/2026,11:03,Norte,Vazante,Moderada,22,20,964,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",09/02/2026,10:49,Sul,Vazante,Ausente,22,31,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",04/02/2026,10:58,Norte,Vazante,Ausente,20,29,17966,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",26/01/2026,09:03,Nordeste,Vazante,Intensa,24,23,23622,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",20/01/2026,09:17,Leste,Vazante,Intensa,28,21,6484,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",12/01/2026,09:12,Sul,Enchente,Ausente,18,24,1649,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 08,"Rua Oito, na lagoa",05/01/2026,09:00,Leste,Vazante,Intensa,19,21,9789,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",29/12/2026,09:09,Nordeste,Enchente,Ausente,22,21,14441,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",21/12/2026,08:23,Nordeste,Vazante,Ausente,21,26,433,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",14/12/2026,08:22,Norte,Vazante,Moderada,25,26,20267,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",07/12/2026,09:01,Norte,Enchente,Moderada,23,27,17400,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",30/11/2026,09:19,Leste,Vazante,Ausente,22,17,10116,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",25/11/2026,11:45,Sul,Enchente,Fraca,19,22,5740,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",17/11/2026,08:30,Nordeste,Enchente,Fraca,22,17,5158,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",19/10/2026,08:15,Nordeste,Vazante,Ausente,28,32,21192,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",22/09/2026,08:09,Norte,Vazante,Ausente,24,28,12351,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",25/08/2026,08:17,Nordeste,Enchente,Ausente,27,31,22848,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",27/07/2026,08:09,Leste,Enchente,Fraca,21,23,387,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",01/07/2026,09:51,Norte,Enchente,Ausente,24,23,3115,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",01/06/2026,11:24,Sul,Enchente,Moderada,24,17,17044,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",05/05/2026,09:25,Nordeste,Vazante,Ausente,27,26,10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",06/04/2026,09:25,Sul,Enchente,Ausente,21,21,290,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",30/03/2026,09:02,Sul,Vazante,Ausente,28,31,20762,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",23/03/2026,11:38,Sul,Enchente,Fraca,23,17,13014,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",18/03/2026,10:56,Leste,Vazante,Fraca,22,17,8095,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",10/03/2026,09:44,Leste,Enchente,Ausente,27,24,648,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",02/03/2026,11:24,Norte,Vazante,Moderada,18,27,889,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",24/02/2026,07:03,Sul,Enchente,Fraca,26,18,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",16/02/2026,10:31,Norte,Enchente,Ausente,20,29,684,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",10/02/2026,11:25,Nordeste,Vazante,Ausente,26,30,20765,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",03/02/2026,07:25,Norte,Vazante,Ausente,18,26,22241,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",27/01/2026,08:08,Sul,Enchente,Ausente,23,18,23992,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",20/01/2026,10:20,Norte,Vazante,Ausente,22,17,12485,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",12/01/2026,10:51,Sul,Vazante,Fraca,26,26,14658,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 02,"Rua Dois, n°20, na foz do rio",05/01/2026,07:26,Nordeste,Vazante,Ausente,25,30,19061,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,28/12/2026,10:51,Norte,Enchente,Ausente,26,17,<10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,23/12/2026,08:13,Nordeste,Enchente,Intensa,25,23,598,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,14/12/2026,09:56,Sul,Enchente,Moderada,18,25,598,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,09/12/2026,11:59,Norte,Vazante,Ausente,20,23,194,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,30/11/2026,09:29,Norte,Vazante,Ausente,19,22,656,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,23/11/2026,10:04,Leste,Vazante,Moderada,22,20,<10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,16/11/2026,07:11,Norte,Vazante,Moderada,20,23,132,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,19/10/2026,08:52,Norte,Enchente,Moderada,24,23,466,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,22/09/2026,11:41,Nordeste,Enchente,Ausente,21,32,559,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,24/08/2026,08:25,Norte,Vazante,Intensa,23,32,<10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,27/07/2026,11:02,Nordeste,Enchente,Ausente,26,23,776,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,01/07/2026,11:58,Nordeste,Vazante,Ausente,28,31,211,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,01/06/2026,11:25,Leste,Enchente,Ausente,18,28,782,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,04/05/2026,07:14,Sul,Vazante,Ausente,23,23,641,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,06/04/2026,08:34,Norte,Enchente,Ausente,21,24,20078,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,30/03/2026,11:03,Leste,Vazante,Ausente,22,28,209,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,23/03/2026,10:57,Leste,Vazante,Moderada,21,22,5203,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,16/03/2026,10:02,Norte,Vazante,Moderada,27,17,134,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,09/03/2026,07:08,Norte,Enchente,Ausente,23,30,329,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,02/03/2026,10:33,Nordeste,Enchente,Ausente,21,22,170,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,24/02/2026,07:02,Norte,Enchente,Ausente,28,21,521,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,17/02/2026,11:43,Sul,Vazante,Ausente,26,21,342,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,10/02/2026,09:47,Leste,Vazante,Ausente,23,31,755,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,02/02/2026,07:55,Norte,Enchente,Ausente,23,20,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,26/01/2026,11:45,Norte,Vazante,Fraca,28,26,555,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,20/01/2026,08:36,Sul,Enchente,Intensa,20,28,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,12/01/2026,07:17,Sul,Enchente,Fraca,28,29,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,09/01/2026,09:30,Sul,Vazante,Ausente,24,26,45,PRÓPRIA
+Município Fictício,Praia Fictícia do Norte,Ponto 01,Em frente à Rua Um,07/01/2026,10:36,Nordeste,Enchente,Ausente,27,31,518,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,28/12/2026,10:11,Norte,Enchente,Ausente,18,18,438,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,21/12/2026,08:48,Nordeste,Vazante,Fraca,27,20,23049,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,15/12/2026,08:49,Norte,Vazante,Ausente,24,19,<10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,07/12/2026,11:43,Sul,Enchente,Ausente,23,31,<10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,30/11/2026,10:44,Nordeste,Enchente,Ausente,23,18,506,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,23/11/2026,10:21,Norte,Enchente,Moderada,27,19,511,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,16/11/2026,10:16,Nordeste,Enchente,Ausente,22,22,<10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,20/10/2026,09:08,Nordeste,Enchente,Fraca,23,22,756,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,21/09/2026,09:00,Norte,Vazante,Ausente,19,22,541,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,25/08/2026,08:00,Sul,Vazante,Intensa,21,22,292,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,29/07/2026,10:40,Leste,Vazante,Ausente,19,17,<10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,01/07/2026,08:27,Nordeste,Vazante,Ausente,27,30,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,01/06/2026,11:54,Nordeste,Enchente,Fraca,18,24,10,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,06/05/2026,08:45,Leste,Enchente,Intensa,19,29,19,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,07/04/2026,09:06,Leste,Enchente,Ausente,19,29,4847,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,31/03/2026,11:58,Leste,Enchente,Ausente,28,31,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,23/03/2026,07:32,Norte,Enchente,Ausente,27,21,18718,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,16/03/2026,11:14,Sul,Vazante,Ausente,27,32,217,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,09/03/2026,10:22,Sul,Vazante,Ausente,24,26,195,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,02/03/2026,11:25,Sul,Enchente,Ausente,24,31,10,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,23/02/2026,11:53,Norte,Enchente,Intensa,22,19,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,16/02/2026,11:09,Leste,Enchente,Ausente,26,29,555,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,10/02/2026,07:53,Leste,Enchente,Intensa,25,21,94,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,04/02/2026,07:33,Norte,Vazante,Intensa,23,26,37,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,28/01/2026,11:01,Nordeste,Enchente,Moderada,21,23,538,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,19/01/2026,11:23,Leste,Enchente,Fraca,21,22,613,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,12/01/2026,08:14,Nordeste,Enchente,Ausente,20,27,114,PRÓPRIA
+Município Fictício,Praia Fictícia do Leste,Ponto 03,Em frente à Rua Três,05/01/2026,09:35,Sul,Vazante,Ausente,26,20,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,28/12/2026,10:30,Norte,Enchente,Moderada,24,19,428,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,21/12/2026,08:52,Norte,Enchente,Intensa,24,30,<10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,15/12/2026,08:50,Sul,Enchente,Ausente,27,25,525,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,08/12/2026,07:32,Nordeste,Enchente,Fraca,25,18,785,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,01/12/2026,11:41,Sul,Vazante,Intensa,23,27,>24196,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,23/11/2026,08:55,Norte,Enchente,Ausente,21,27,<10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,16/11/2026,09:28,Leste,Vazante,Ausente,26,31,<10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,19/10/2026,09:04,Norte,Vazante,Ausente,26,19,<10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,22/09/2026,09:03,Norte,Vazante,Fraca,27,23,<10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,24/08/2026,10:18,Sul,Vazante,Intensa,23,22,274,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,27/07/2026,11:04,Leste,Enchente,Ausente,22,31,568,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,29/06/2026,10:38,Sul,Enchente,Fraca,23,32,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,02/06/2026,07:17,Norte,Vazante,Ausente,20,32,425,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,05/05/2026,11:23,Sul,Enchente,Moderada,26,19,132,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,06/04/2026,08:53,Nordeste,Vazante,Ausente,21,29,709,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,30/03/2026,08:55,Nordeste,Enchente,Ausente,26,26,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,23/03/2026,09:03,Nordeste,Vazante,Ausente,19,31,14872,IMPRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,16/03/2026,11:03,Leste,Enchente,Moderada,18,31,336,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,09/03/2026,09:06,Sul,Enchente,Fraca,24,29,154,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,03/03/2026,10:59,Sul,Vazante,Ausente,19,25,117,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,25/02/2026,11:35,Nordeste,Vazante,Moderada,18,23,12,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,16/02/2026,08:25,Norte,Enchente,Ausente,27,25,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,09/02/2026,09:27,Sul,Vazante,Ausente,23,32,425,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,04/02/2026,10:07,Sul,Vazante,Ausente,22,21,139,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,27/01/2026,11:45,Norte,Vazante,Ausente,21,26,233,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,20/01/2026,08:41,Nordeste,Vazante,Ausente,25,20,345,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,12/01/2026,09:31,Leste,Enchente,Intensa,28,30,10,PRÓPRIA
+Município Fictício,Praia Fictícia  do Sul,Ponto 05,Em frente à Rua Cinco,06/01/2026,10:22,Sul,Vazante,Ausente,20,31,255,PRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",29/12/2026,07:52,Nordeste,Vazante,Moderada,24,26,19543,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",23/12/2026,11:30,Leste,Enchente,Intensa,28,30,17202,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",14/12/2026,10:20,Norte,Enchente,Intensa,28,18,11265,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",09/12/2026,09:56,Norte,Vazante,Ausente,22,28,>24196,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",30/11/2026,11:46,Norte,Vazante,Fraca,20,22,>24196,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",23/11/2026,07:23,Leste,Vazante,Moderada,22,25,331,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",18/11/2026,09:27,Sul,Vazante,Moderada,26,29,20541,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",21/10/2026,10:48,Leste,Enchente,Moderada,24,31,23128,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",21/09/2026,07:13,Sul,Vazante,Fraca,20,23,<10,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",24/08/2026,11:10,Sul,Vazante,Fraca,28,24,2340,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",27/07/2026,09:01,Leste,Enchente,Ausente,27,26,509,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",30/06/2026,08:33,Leste,Vazante,Intensa,22,23,781,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",01/06/2026,08:31,Nordeste,Vazante,Ausente,25,18,20939,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",05/05/2026,07:10,Norte,Vazante,Ausente,23,27,713,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",06/04/2026,10:01,Norte,Enchente,Moderada,20,19,17498,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",30/03/2026,09:08,Norte,Enchente,Moderada,20,22,281,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",24/03/2026,09:48,Norte,Enchente,Intensa,21,31,15714,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",17/03/2026,08:11,Norte,Enchente,Fraca,22,28,424,PRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",09/03/2026,08:20,Leste,Vazante,Fraca,28,24,410,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",03/03/2026,11:14,Norte,Enchente,Ausente,26,17,11685,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",23/02/2026,08:13,Norte,Enchente,Ausente,23,27,200,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",16/02/2026,10:49,Nordeste,Vazante,Fraca,23,17,145,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",09/02/2026,10:55,Sul,Vazante,Ausente,25,24,23075,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",02/02/2026,09:42,Leste,Enchente,Fraca,19,26,20750,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",26/01/2026,10:32,Leste,Enchente,Intensa,24,27,913,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",19/01/2026,11:01,Leste,Enchente,Ausente,28,22,10,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",13/01/2026,10:46,Leste,Vazante,Fraca,25,26,22542,IMPRÓPRIA
+Município Fictício,Lagoa Fictícia,Ponto 04,"Rua Quatro, próximo ao trapiche",05/01/2026,10:46,Sul,Vazante,Intensa,22,31,9326,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",29/12/2026,07:21,Nordeste,Vazante,Ausente,22,23,7431,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",22/12/2026,11:06,Nordeste,Enchente,Intensa,19,24,4148,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",15/12/2026,10:51,Sul,Vazante,Ausente,25,22,8895,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",08/12/2026,08:43,Leste,Vazante,Moderada,26,31,18088,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",30/11/2026,10:06,Norte,Enchente,Fraca,19,21,18620,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",23/11/2026,08:30,Norte,Enchente,Ausente,28,21,8520,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",18/11/2026,11:46,Norte,Enchente,Moderada,26,24,207,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",20/10/2026,10:45,Leste,Vazante,Intensa,22,27,20953,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",22/09/2026,09:39,Nordeste,Vazante,Fraca,25,28,20270,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",24/08/2026,07:10,Nordeste,Vazante,Ausente,21,30,6036,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",27/07/2026,08:15,Leste,Enchente,Ausente,26,20,>24196,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",29/06/2026,10:11,Nordeste,Enchente,Fraca,20,30,>24196,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",02/06/2026,11:16,Nordeste,Vazante,Ausente,27,19,14415,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",04/05/2026,10:10,Norte,Vazante,Moderada,19,24,2669,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",08/04/2026,09:53,Leste,Vazante,Moderada,23,22,>24196,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",30/03/2026,07:31,Leste,Enchente,Intensa,25,21,>24196,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",23/03/2026,09:52,Nordeste,Vazante,Moderada,28,32,15820,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",16/03/2026,10:34,Sul,Vazante,Fraca,24,32,10,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",10/03/2026,07:07,Sul,Enchente,Intensa,28,20,11464,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",02/03/2026,08:05,Norte,Vazante,Ausente,22,24,7000,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",23/02/2026,08:19,Norte,Vazante,Ausente,19,28,10,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",16/02/2026,11:02,Sul,Vazante,Fraca,26,20,15639,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",10/02/2026,07:31,Sul,Enchente,Intensa,19,29,6761,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",02/02/2026,10:34,Nordeste,Vazante,Ausente,25,18,3578,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",26/01/2026,07:11,Sul,Vazante,Intensa,19,26,13468,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",20/01/2026,09:56,Leste,Enchente,Intensa,27,31,18390,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",14/01/2026,10:13,Nordeste,Vazante,Ausente,28,29,9429,IMPRÓPRIA
+Município Fictício,Baía Fictícia,Ponto 06,"Avenida Seis, próximo ao bolsão da CASAN",06/01/2026,10:45,Nordeste,Vazante,Fraca,27,21,739,IMPRÓPRIA
