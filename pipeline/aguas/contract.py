@@ -78,18 +78,33 @@ def week_of(d: date) -> int:
     return (d - WEEK0).days // 7
 
 
-def location_class(text: str) -> str:
-    """Classify a point from the agency's own location text.
+def _plain(text: str) -> str:
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").lower()
+
+
+def is_lagoon_name(place: str) -> bool:
+    """True when the place a point is filed under is itself a lagoon ("Lagoa ...")."""
+    return re.match(r"lagoa\b", _plain(place).strip()) is not None
+
+
+def location_class(text: str, place: str = "") -> str:
+    """Classify a point from the agency's own words for it.
 
     "foz": at a river mouth or on a stream. "lagoa": inside or at the outlet of a
-    lagoon. "estrutura": next to a utility or drainage structure. "praia": none of
-    these words appear. The class says where the bottle is filled. It says nothing
-    about the cause of a result.
+    lagoon, either because the location text says so or because the place the
+    agency files the point under is itself a lagoon ("Lagoa ..."). "estrutura":
+    next to a utility or drainage structure. "praia": none of these. The class
+    says where the bottle is filled. It says nothing about the cause of a result.
+
+    The place name matters: a point filed under a lagoon carries a street
+    address as its location, with no word about water in it, and would
+    otherwise be read as a sea beach. A beach whose name merely contains the
+    word ("Praia da Barra da Lagoa") is not a lagoon.
     """
-    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").lower()
+    t = _plain(text)
     if re.search(r"\bfoz\b|\briozinho\b|\bno rio\b|\bdo rio\b|\bcorrego\b|\bcanal\b", t):
         return "foz"
-    if re.search(r"\bna lagoa\b|\bda lagoa\b", t):
+    if re.search(r"\bna lagoa\b|\bda lagoa\b", t) or is_lagoon_name(place):
         return "lagoa"
     if re.search(r"\bcasan\b|\bbolsao\b|\bemissario\b|\bgaleria\b|\bdrenagem\b|\bestacao\b", t):
         return "estrutura"
@@ -283,7 +298,7 @@ def load_points(samples: list[Sample], raw_dir: str) -> list[Point]:
     for s in samples:
         latest[s.point] = s          # samples are sorted, so the last one wins
     pts = {pid: Point(id=pid, beach=s.beach, label=s.label, location=s.location,
-                      location_class=location_class(s.location)) for pid, s in latest.items()}
+                      location_class=location_class(s.location, s.beach)) for pid, s in latest.items()}
     for fname, kind in (("mapa.json", "main"), ("mapa_complementar.json", "complementar")):
         path = os.path.join(raw_dir, fname)
         if not os.path.exists(path):

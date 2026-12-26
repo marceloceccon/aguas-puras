@@ -66,6 +66,15 @@ class Naming(unittest.TestCase):
         self.assertEqual(c.location_class("Avenida Seis, próximo ao bolsão da CASAN"), "estrutura")
         self.assertEqual(c.location_class("Em frente à Rua Um"), "praia")
 
+    def test_a_point_filed_under_a_lagoon_is_a_lagoon_point(self):
+        # Its location text is a street address with no word about water in it.
+        self.assertEqual(c.location_class("Rua Três, próximo ao trapiche", "Lagoa Fictícia"), "lagoa")
+        self.assertEqual(c.location_class("Rua Três, próximo ao trapiche", "LAGOA FICTÍCIA"), "lagoa")
+        # A sea beach whose name contains the word is not a lagoon.
+        self.assertEqual(c.location_class("Em frente à Rua Um", "Praia da Barra da Lagoa"), "praia")
+        # A river mouth stays a river mouth wherever it is filed.
+        self.assertEqual(c.location_class("Na foz do rio", "Lagoa Fictícia"), "foz")
+
     def test_weeks_start_on_monday(self):
         self.assertEqual(c.week_of(date(2002, 12, 30)), 0)
         self.assertEqual(c.week_of(date(2003, 1, 5)), 0)
@@ -155,7 +164,8 @@ class Fixture(unittest.TestCase):
 
 @unittest.skipUnless(os.path.isdir(REAL), "the agency's exports are not on disk (run `python3 -m aguas fetch`)")
 class RealExports(unittest.TestCase):
-    """Counts of the snapshot taken on 2026-12-26. They hold only for that snapshot."""
+    """Properties that hold for any copy of the exports. The counts of one dated
+    snapshot are checked in test_real_snapshot.py against a file kept outside Git."""
 
     @classmethod
     def setUpClass(cls):
@@ -169,16 +179,6 @@ class RealExports(unittest.TestCase):
         cls.same_snapshot = have == want
         cls.samples, cls.report = c.load_samples(REAL)
         cls.points = c.load_points(cls.samples, REAL)
-
-    def test_counts_of_the_2026_12_26_snapshot(self):
-        if not self.same_snapshot:
-            self.skipTest("the exports on disk are not the 2026-12-26 snapshot; counts will differ")
-        self.assertEqual(len(self.samples), 48660)
-        self.assertEqual(len(self.points), 88)
-        self.assertEqual(len({p.beach for p in self.points}), 41)
-        self.assertEqual(sum(1 for s in self.samples if date.fromisoformat(s.day).weekday() >= 5), 117)
-        self.assertEqual(sum(1 for p in self.points if p.listed == "main"), 85)
-        self.assertEqual(sum(1 for p in self.points if p.listed == "complementar"), 3)
 
     def test_nothing_is_dropped_without_a_reason(self):
         r = self.report

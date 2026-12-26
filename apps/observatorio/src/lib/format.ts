@@ -78,7 +78,7 @@ export function countText(raw: string): string {
 const CLASS_NOTE: Record<LocationClass, string> = {
   praia: "",
   foz: "Ponto de coleta na foz de um rio: não representa a praia inteira.",
-  lagoa: "Ponto de coleta em lagoa ou na sua saída: não representa a praia inteira.",
+  lagoa: "Ponto de coleta em lagoa ou na sua saída, não em praia de mar.",
   estrutura: "Ponto de coleta junto a uma estrutura de drenagem ou saneamento: não representa a praia inteira."
 };
 
