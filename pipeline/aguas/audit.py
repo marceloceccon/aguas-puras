@@ -358,16 +358,32 @@ def _window(rows: list[c.Sample]) -> dict:
             "highest_value": max(vals), "gt800": _rate(rows)}
 
 
+def _span(lo: date, hi: date, first: date, last: date) -> dict:
+    """What the record holds of the window [lo, hi). A window that the record does not cover from end to end is
+    not twelve months, and a sentence about it must not say so."""
+    a, b = max(lo, first), min(hi - timedelta(days=1), last)
+    return {"from": a.isoformat(), "to": b.isoformat(), "days": (b - a).days + 1,
+            "complete": first <= lo and last >= hi - timedelta(days=1)}
+
+
 def method_shifts(samples: list[c.Sample]) -> list[dict]:
-    """The twelve months before and after each date where the contract places a change of method."""
+    """The twelve months before and after each date where the contract places a change of method, or as much of
+    them as the record holds: each side says which days it covers and whether that is the whole window."""
     rows = usable(samples)
+    days = [date.fromisoformat(s.day) for s in rows]
     out = []
+    if not days:
+        return out
+    first, last = min(days), max(days)
+    year = timedelta(days=365)
     for name, d in (("era2_start", c.ERA2_START), ("era3_start", c.ERA3_START), ("lt10_flag_start", c.LT10_FLAG_START)):
-        before = [s for s in rows if d - timedelta(days=365) <= date.fromisoformat(s.day) < d]
-        after = [s for s in rows if d <= date.fromisoformat(s.day) < d + timedelta(days=365)]
+        before = [s for s, day in zip(rows, days) if d - year <= day < d]
+        after = [s for s, day in zip(rows, days) if d <= day < d + year]
         if len(before) < MIN_PERIOD_SAMPLES or len(after) < MIN_PERIOD_SAMPLES:
             continue
-        out.append({"name": name, "date": d.isoformat(), "before": _window(before), "after": _window(after),
+        out.append({"name": name, "date": d.isoformat(),
+                    "before": {**_window(before), "span": _span(d - year, d, first, last)},
+                    "after": {**_window(after), "span": _span(d, d + year, first, last)},
                     "source": "inferred from the values; to be confirmed with the agency"})
     return out
 

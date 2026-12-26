@@ -443,6 +443,24 @@ class Generators(unittest.TestCase):
             self.assertEqual(f["attacks"], [])
             self.assertIn("ainda não foi confirmada", f["claim"]["text_pt"])
 
+    def test_a_recent_shift_does_not_claim_twelve_months_it_does_not_have(self):
+        """The first real review caught a sentence that said "twelve months after" a date five months old."""
+        shifts = {x["claim"]["params"]["shift"]: x for x in helpers.full_run()["findings"] if x["type"] == "lab_method_shift"}
+        old, recent = shifts["era2_start"], shifts["lt10_flag_start"]
+        self.assertIn("Nos doze meses anteriores:", old["claim"]["text_pt"])
+        self.assertIn("Nos doze meses seguintes:", old["claim"]["text_pt"])
+        self.assertEqual(old["claim"]["params"]["after"]["whole_window"], "yes")
+        after = recent["claim"]["params"]["after"]
+        self.assertEqual(after["whole_window"], "no")
+        self.assertLess(after["days"], 365)
+        self.assertIn("Nos doze meses anteriores:", recent["claim"]["text_pt"])
+        self.assertNotIn("doze meses seguintes", recent["claim"]["text_pt"])
+        self.assertIn(f"Nos {after['days']} dias seguintes que o registro cobre, de {fnd.day_pt(after['from'])} a "
+                      f"{fnd.day_pt(after['to'])} (menos de doze meses):", recent["claim"]["text_pt"])
+        self.assertEqual(recent["evidence"][1]["rows"], f"day={after['from']}..{after['to']}")
+        self.assertIn("less than twelve months", recent["evidence"][1]["what"])
+        self.assertEqual(fnd.validate(recent), [])
+
 
 if __name__ == "__main__":
     unittest.main()

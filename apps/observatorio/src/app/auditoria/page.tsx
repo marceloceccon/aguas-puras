@@ -192,7 +192,7 @@ export default function AuditPage() {
           {report.method_shifts && report.method_shifts.length > 0 && (
             <>
               <h2>6. Onde os valores mudam de feição</h2>
-              <p className="muted prose">Doze meses antes e doze meses depois de cada data. É o padrão de uma troca de método ou de registro no laboratório, a confirmar com o IMA-SC.</p>
+              <p className="muted prose">Doze meses antes e doze meses depois de cada data, ou o que o registro tiver: quando ele cobre menos de doze meses, a linha diz até onde vai. É o padrão de uma troca de método ou de registro no laboratório, a confirmar com o IMA-SC.</p>
               <div className="scroll-x">
                 <table className="data">
                   <thead>
@@ -213,7 +213,10 @@ export default function AuditPage() {
                       (["before", "after"] as const).map((side) => (
                         <tr key={s.name + side}>
                           <td className="num">{side === "before" ? dateShort(s.date) : ""}</td>
-                          <td className="muted">{side === "before" ? "antes" : "depois"}</td>
+                          <td className="muted">
+                            {side === "before" ? "antes" : "depois"}
+                            {s[side].span && !s[side].span.complete ? ` (${int(s[side].span.days)} dias, ${dateShort(s[side].span.from)} a ${dateShort(s[side].span.to)})` : ""}
+                          </td>
                           <td className="num">{int(s[side].samples)}</td>
                           <td className="num">{int(s[side].distinct_values)}</td>
                           <td className="num">{int(s[side].lowest_value)}</td>

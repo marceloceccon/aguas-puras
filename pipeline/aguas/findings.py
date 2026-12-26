@@ -439,29 +439,50 @@ MIN_HISTORY_FOR_RUN = 30
 
 
 def lab_method_shifts(report: dict, ctx: dict) -> list[dict]:
+    """One finding per dated change in the character of the published values.
+
+    The comparison is twelve months on each side of the date. For a recent date the record does not yet hold
+    twelve months after it, and the sentence then says how many days it does hold and between which dates.
+    The first real review caught the earlier wording, which said "twelve months" on both sides whatever the
+    record covered."""
     out = []
     for sh in report["method_shifts"]:
         b, a = sh["before"], sh["after"]
-        params = {"shift": sh["name"], "date": sh["date"],
-                  "before": {"samples": b["samples"], "distinct_values": b["distinct_values"],
-                             "most_common_value": b["most_common_value"], "at_most_common_value": b["at_most_common_value"],
-                             "flagged_below": b["flagged_below"], "highest_value": b["highest_value"]},
-                  "after": {"samples": a["samples"], "distinct_values": a["distinct_values"],
-                            "most_common_value": a["most_common_value"], "at_most_common_value": a["at_most_common_value"],
-                            "flagged_below": a["flagged_below"], "highest_value": a["highest_value"]}}
+
+        def numbers(x):
+            return {"samples": x["samples"], "distinct_values": x["distinct_values"],
+                    "most_common_value": x["most_common_value"], "at_most_common_value": x["at_most_common_value"],
+                    "flagged_below": x["flagged_below"], "highest_value": x["highest_value"],
+                    "from": x["span"]["from"], "to": x["span"]["to"], "days": x["span"]["days"],
+                    "whole_window": "yes" if x["span"]["complete"] else "no"}
 
         def side(x):
             return (f"{n_pt(x['distinct_values'])} valores distintos em {n_pt(x['samples'])} coletas, valor mais frequente "
                     f"{n_pt(x['most_common_value'])} ({n_pt(x['at_most_common_value']['k'])} coletas), "
                     f"{n_pt(x['flagged_below']['k'])} coletas com o sinal \"<\", maior valor {n_pt(x['highest_value'])}")
-        text = (f"Em {month_pt(sh['date'])} os valores publicados mudam de caráter. Nos doze meses anteriores: {side(b)}. "
-                f"Nos doze meses seguintes: {side(a)}. É o padrão de uma troca de método ou de registro do laboratório, "
+
+        def window_pt(x, which):
+            sp = x["span"]
+            if sp["complete"]:
+                return f"Nos doze meses {which}"
+            return (f"Nos {n_pt(sp['days'])} dias {which} que o registro cobre, de {day_pt(sp['from'])} a {day_pt(sp['to'])} "
+                    "(menos de doze meses)")
+
+        def window_en(x, which):
+            sp = x["span"]
+            if sp["complete"]:
+                return f"the twelve months {which}"
+            return f"the {sp['days']} days {which} that the record holds (less than twelve months)"
+
+        params = {"shift": sh["name"], "date": sh["date"], "before": numbers(b), "after": numbers(a)}
+        text = (f"Em {month_pt(sh['date'])} os valores publicados mudam de caráter. {window_pt(b, 'anteriores')}: {side(b)}. "
+                f"{window_pt(a, 'seguintes')}: {side(a)}. É o padrão de uma troca de método ou de registro do laboratório, "
                 "não uma medida da água. A data foi inferida a partir dos valores e ainda não foi confirmada pelo IMA-SC.")
-        ev = [{"name": "before", "what": "distinct count values in the twelve months before", "k": b["distinct_values"],
-               "n": b["samples"], "rows": f"day=..{sh['date']} (twelve months)"},
-              {"name": "after", "what": "distinct count values in the twelve months after", "k": a["distinct_values"],
-               "n": a["samples"], "rows": f"day={sh['date']}.. (twelve months)"}]
-        out.append(make("lab_method_shift", city_subject(), "lab_method_shift.v1", params, text, ev, [],
+        ev = [{"name": "before", "what": f"distinct count values in {window_en(b, 'before')}", "k": b["distinct_values"],
+               "n": b["samples"], "rows": f"day={b['span']['from']}..{b['span']['to']}"},
+              {"name": "after", "what": f"distinct count values in {window_en(a, 'after')}", "k": a["distinct_values"],
+               "n": a["samples"], "rows": f"day={a['span']['from']}..{a['span']['to']}"}]
+        out.append(make("lab_method_shift", city_subject(), "lab_method_shift.v2", params, text, ev, [],
                         tier="T0", requires_human=False, ctx=ctx))
     return out
 

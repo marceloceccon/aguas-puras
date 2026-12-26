@@ -5,7 +5,7 @@ On the synthetic fixture only. Needs numpy.
 import os
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from unittest import mock
 
 import numpy as np
@@ -186,6 +186,20 @@ class Eras(unittest.TestCase):
             self.assertGreater(s["before"]["samples"], 0)
             self.assertGreater(s["after"]["samples"], 0)
         self.assertGreater(shifts[1]["after"]["distinct_values"], shifts[1]["before"]["distinct_values"])
+
+    def test_a_shift_says_which_days_each_side_covers(self):
+        """A recent date has less than twelve months after it. The window must say so instead of being called a year."""
+        shifts = {s["name"]: s for s in audit.method_shifts(self.samples)}
+        last = max(date.fromisoformat(s.day) for s in audit.usable(self.samples))
+        old = shifts["era2_start"]
+        self.assertEqual(old["before"]["span"], {"from": "2010-10-01", "to": "2011-09-30", "days": 365, "complete": True})
+        self.assertEqual(old["after"]["span"], {"from": "2011-10-01", "to": "2012-09-29", "days": 365, "complete": True})
+        recent = shifts["lt10_flag_start"]
+        self.assertTrue(recent["before"]["span"]["complete"])
+        self.assertLess(last, c.LT10_FLAG_START + timedelta(days=364))      # the fixture ends within the year after
+        self.assertEqual(recent["after"]["span"],
+                         {"from": c.LT10_FLAG_START.isoformat(), "to": last.isoformat(),
+                          "days": (last - c.LT10_FLAG_START).days + 1, "complete": False})
 
     def test_calendar_counts_every_sample_once(self):
         cal = audit.calendar(self.samples)

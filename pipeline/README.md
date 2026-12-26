@@ -97,7 +97,7 @@ Dates are `YYYY-MM-DD` in local time (America/Sao_Paulo). Issue times are UTC to
 | `status_catch` | Per stratum and for `all`: `{samples, exceedances, exceedance_rate, alerts, caught, precision}`. `caught` is the share of exceedances that fell under an unfit status. |
 | `strata_rule` | `{fixed_on, clean_below_bp, chronic_from_bp}`. |
 | `rain_notes` | The sampler's rain note: `whole_record` (`{note, gt800, gt2000, days}` per note) and `test_years_by_stratum.<stratum>` (`{note, gt800, days, lo_bp, hi_bp}`, bounds of the rate itself, resampling days). |
-| `eras`, `method_shifts`, `censoring` | The three laboratory eras as the values show them, the twelve months before and after each dated change, and the count of censored values by kind. |
+| `eras`, `method_shifts`, `censoring` | The three laboratory eras as the values show them, the twelve months before and after each dated change (each side states the days it covers, because a recent date has less than twelve months after it), and the count of censored values by kind. |
 | `source_revision` | `{compared: false, why}` or `{compared: true, previous_through, current_through, previous_rows, current_rows, changed, removed, added_in_past, changed_count, changed_status, examples}`. |
 | `bootstrap` | `{unit: "sampling day", resamples, seed}` for every interval in this file outside `rain_experiment`. |
 | `forecasts` | `{issued, records, points, targets: [first, last], model_sha256, sealed_this_run, alerts}`. |

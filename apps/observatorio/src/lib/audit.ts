@@ -40,7 +40,8 @@ export type Report = {
   findings?: { count: number; by_type: Record<string, number> };
 };
 
-type ShiftSide = { samples: number; distinct_values: number; lowest_value: number; most_common_value: number; at_most_common_value: K; flagged_below: K; highest_value: number; gt800: K };
+// span: which days of the twelve-month window the record holds. A recent date has less than twelve months after it.
+type ShiftSide = { samples: number; distinct_values: number; lowest_value: number; most_common_value: number; at_most_common_value: K; flagged_below: K; highest_value: number; gt800: K; span?: { from: string; to: string; days: number; complete: boolean } };
 
 export type Predictor = {
   id: string;
