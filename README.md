@@ -19,7 +19,18 @@
 | Dashboard and lab tools | A Next.js 15 site: map, charts, sample pages, and wallet-gated pages to publish, review and write studies. |
 | Indexer | A Ponder 0.9 workspace that indexes the two contracts. |
 | Shared package | The ABIs, types and codec that both apps use. |
-| CI | GitHub Actions runs the contract tests, the type checks, three Vitest suites and the dashboard build on every push and pull request to `main`. |
+| CI | GitHub Actions runs the contract tests, the type checks, the test suites and the dashboard build on every push and pull request to `main`. |
+
+**In construction: the observatory.** The direction described under [What changed](#what-changed), written in December 2026. It runs on a developer's machine and is not deployed:
+
+| Part | What it is |
+|---|---|
+| Pipeline (`pipeline/`) | Python. Reads the public export into one data contract, builds the site's data, runs the audit and the forecasting experiment, and writes the records that the proof log seals. |
+| Proof (`packages/proof/`) | Canonical records, Merkle trees, day manifests chained to each other and RFC 3161 timestamp tokens, with one verifier for the command line and for the page. |
+| Oversight (`packages/oversight/`) | A reviewer that can block or downgrade a sentence and never write one, under a spending cap, with a harness that measures it against planted errors. |
+| Observatory (`apps/observatorio/`) | A static site: a 3D scene and a 2D map of the record, a table, a page per sampling point, and pages for the audit, the experiment, the proof and the method. |
+
+The agency's data and everything derived from it are not in this repository: no licence is stated for them, and the agency has not yet been asked. CI runs the whole chain on an invented fixture. The design and its rules are in [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
 
 **Does not exist.**
 
@@ -27,7 +38,8 @@
 - No samples. Nothing has been collected, analysed or published by this project.
 - No foundation, no CNPJ, no laboratory, no equipment, no staff.
 - No signed partnership with any person, company, university or public body.
-- No model. There is no machine-learning code in this repository.
+- No forecasting result. A statistical model exists as an experiment with its pass rule written in advance; no season of sealed forecasts has been scored.
+- No review of the observatory by the agency or by an independent scientist. Until both have seen it, it stays private and what it computes are leads, not findings.
 - No external audit.
 
 **Known gaps in the prototype**, found by reading the code against its own documentation:
@@ -72,6 +84,18 @@ The contracts, the indexer and the capture app stay in the repository as a proto
 
 - [CONAMA Resolution 274/2000](https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=272), which sets the criteria for bathing water in Brazil.
 - Portaria GM/MS 888/2021, which sets the standard for drinking water.
+
+## Run the observatory
+
+On invented data, with no download of agency data, no key and no cost:
+
+```bash
+pnpm install
+AGUAS_NO_TSA=1 scripts/nightly.sh synthetic   # contract, audit, stub review, sealed day, site
+pnpm --filter @aguas/observatorio dev         # http://localhost:3002
+```
+
+It needs Node 22.18 or later, pnpm, Python 3.13 with numpy, and OpenSSL. Each part has its own README: [`pipeline/`](pipeline/README.md), [`packages/proof/`](packages/proof/README.md), [`packages/oversight/`](packages/oversight/README.md) and [`apps/observatorio/`](apps/observatorio/README.md).
 
 ## Run the prototype
 

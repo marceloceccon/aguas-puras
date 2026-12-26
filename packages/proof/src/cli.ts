@@ -2,7 +2,7 @@
 // aguas-proof: seal a day, verify a log, prove one record, check a proof.
 //
 //   node src/cli.ts seal   --records DIR --log DIR --day YYYY-MM-DD --kind real|synthetic [--tsa freetsa,digicert | --no-tsa]
-//   node src/cli.ts verify --log DIR [--records DIR] [--no-tokens]
+//   node src/cli.ts verify --log DIR [--records DIR] [--no-tokens] [--allow-unanchored]
 //   node src/cli.ts prove  --log DIR --records DIR --day YYYY-MM-DD --type sample --match '{"point":"…","day":"…"}' [--out FILE]
 //   node src/cli.ts check  --log DIR --proof FILE
 
@@ -72,7 +72,7 @@ async function main(): Promise<number> {
       return res.anchors.length === 0 || res.anchors.some((a) => a.verified) ? 0 : 2;
     }
     case "verify": {
-      const ok = report(verifyLog({ logDir: need(flags, "log"), recordsDir: typeof flags.records === "string" ? flags.records : undefined, tokens: !flags["no-tokens"] }));
+      const ok = report(verifyLog({ logDir: need(flags, "log"), recordsDir: typeof flags.records === "string" ? flags.records : undefined, tokens: !flags["no-tokens"], allowUnanchored: flags["allow-unanchored"] === true }));
       return ok ? 0 : 1;
     }
     case "prove": {

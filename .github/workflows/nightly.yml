@@ -1,0 +1,65 @@
+name: Nightly chain (manual, synthetic)
+
+# Runs the whole chain once, by hand, on the invented fixture: data contract,
+# audit, forecasts, stub review, a day sealed with real timestamp tokens, and
+# the static site, which is kept as an artifact so anyone can open the demo.
+#
+# Why it is manual and synthetic:
+#
+# - This repository is public, and so are the logs and artifacts of its
+#   workflows. The state agency's data states no licence, and the agency has
+#   not yet been asked about its reuse. Until it has answered, the real run
+#   happens on the owner's machine (`scripts/nightly.sh real`) and nothing
+#   derived from the real export is built or stored here.
+# - The reviewer that reads findings about real data needs a key. No key is
+#   stored in this repository's settings, and this workflow uses the stub.
+# - There is no schedule on purpose. A schedule is added in the same change
+#   that moves the real run here, after the agency and a scientist have seen
+#   the site.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  chain:
+    name: Chain on the synthetic fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: |
+          pnpm install --frozen-lockfile
+          python -m pip install --disable-pip-version-check numpy==2.3.5
+
+      # Two timestamp authorities are asked for a token over the day's
+      # manifest hash, and both signatures are checked with OpenSSL.
+      - name: Run the chain
+        env:
+          PYTHON: python
+        run: scripts/nightly.sh synthetic
+
+      - name: Keep the synthetic site
+        uses: actions/upload-artifact@v4
+        with:
+          name: observatorio-synthetic
+          path: apps/observatorio/out
+          retention-days: 14

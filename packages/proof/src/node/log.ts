@@ -140,7 +140,13 @@ export async function seal(opts: SealOptions): Promise<SealResult> {
 }
 
 /** Check a whole log. With `recordsDir`, the head day's trees are rebuilt from the records. */
-export function verifyLog(opts: { logDir: string; recordsDir?: string; tokens?: boolean }): Step[] {
+/**
+ * Check a whole log. A day without a timestamp token fails the check: an
+ * unanchored day proves nothing about when it was written. `allowUnanchored`
+ * turns that failure into a stated note, for a run that is offline on purpose
+ * (a test, or CI on invented data) and must still check the chain and the trees.
+ */
+export function verifyLog(opts: { logDir: string; recordsDir?: string; tokens?: boolean; allowUnanchored?: boolean }): Step[] {
   const steps: Step[] = [];
   const index = readIndex(opts.logDir);
   if (!index || index.days.length === 0) return [{ name: "log", ok: false, detail: "no log found" }];
@@ -177,7 +183,13 @@ export function verifyLog(opts: { logDir: string; recordsDir?: string; tokens?: 
     }
 
     const anchors = JSON.parse(readFileSync(join(dayDir, "anchors.json"), "utf8")) as Anchor[];
-    if (anchors.length === 0) steps.push({ name: `${m.day} timestamp`, ok: false, detail: "no timestamp token: this day is not anchored" });
+    if (anchors.length === 0) {
+      steps.push({
+        name: `${m.day} timestamp`,
+        ok: opts.allowUnanchored === true,
+        detail: opts.allowUnanchored ? "no timestamp token: this day is NOT anchored (accepted for this run by --allow-unanchored)" : "no timestamp token: this day is not anchored"
+      });
+    }
     let good = 0;
     for (const a of anchors) {
       const authority = AUTHORITIES[a.authority];

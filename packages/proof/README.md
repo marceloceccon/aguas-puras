@@ -58,7 +58,9 @@ need `openssl` on the path; `check` does not.
 | `digicert` | The operating system's certificate store |
 | `sectigo` | The operating system's certificate store |
 
-A day counts as anchored when at least one token verifies. The default asks
+A day counts as anchored when at least one token verifies. `verify` fails on a
+day that has no token; `--allow-unanchored` states it as a note instead, for a
+run that is offline on purpose (CI on the invented fixture). The default asks
 two authorities so that one being down does not leave a day without a token.
 
 ## In the page

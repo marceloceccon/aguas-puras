@@ -113,6 +113,10 @@ describe("the log on disk", () => {
     const failed = steps.filter((s) => !s.ok).map((s) => s.name);
     // Unanchored days are reported as such, and nothing else may fail.
     expect(failed).toEqual(["2026-12-26 timestamp", "2026-12-27 timestamp"]);
+    // A run that is offline on purpose may accept that, and the report still says so.
+    const offline = verifyLog({ logDir: log, recordsDir: records, tokens: false, allowUnanchored: true });
+    expect(offline.every((s) => s.ok)).toBe(true);
+    expect(offline.filter((s) => /NOT anchored/.test(s.detail)).length).toBe(2);
 
     const again = await seal({ recordsDir: records, logDir: log, day: "2026-12-27", kind: "synthetic" });
     expect(again.already).toBe(true);
