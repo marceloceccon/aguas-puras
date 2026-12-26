@@ -1,5 +1,7 @@
 # @aguas/web
 
+> **Prototype (April 2026), kept for reference.** This dashboard reads the prototype indexer, not the public record. It was never deployed and has no users. The project now reads the public record first and uses a chain only as a notary; see [`docs/observatorio/DESIGN.md`](../../docs/observatorio/DESIGN.md). Known gaps are listed in the root [`README.md`](../../README.md).
+
 Public dashboard + admin panel for AguasPuras.
 
 ## Dev

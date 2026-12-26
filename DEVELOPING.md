@@ -2,9 +2,10 @@
 
 > **Read this first (26 December 2026).** This document describes how the April 2026 prototype was meant to be operated. Nothing is deployed, and the foundation, custody setup and staff roles it mentions do not exist. See the status section of [`README.md`](README.md).
 
-This is the operational companion to [`README.md`](README.md) (pitch) and
-[`specification.md`](specification.md) (authoritative spec + status log).
-Everything here is reproducible from a clean clone.
+This is the operational companion to [`README.md`](README.md). An earlier
+version pointed to a `specification.md` that was never committed; the design
+that replaces it is in [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
+The commands below are reproducible from a clean clone.
 
 ## Prerequisites
 
@@ -70,8 +71,7 @@ studies composer, and `/verify/<uid>` for chain-direct attestation verification.
 
 ## Deploying to Base Sepolia
 
-All 8 blocking decisions are resolved (see `specification.md` footer). For
-testnet deploys the EOA path is appropriate; mainnet must go through the Safe.
+For testnet deploys the EOA path is appropriate; mainnet must go through the Safe.
 
 ```bash
 cd packages/contracts
@@ -207,5 +207,5 @@ contracts.
 
 ## Pilot readiness checklist
 
-Open decisions surfaced in `specification.md` are the blocker list for public
-launch; see the master footer in that file for the current list.
+The blocker list for anything public is the "Does not exist" list in the
+root [`README.md`](README.md).

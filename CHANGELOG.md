@@ -72,4 +72,4 @@ All notable changes to AguasPuras. Follows [Keep a Changelog](https://keepachang
 - `apps/capture` — Next.js 15 PWA with camera + GPS + form + wallet-sign + registry submit + IndexedDB drafts.
 - `packages/indexer` — Ponder 0.9 indexer + GraphQL at `:42069`.
 - `apps/web` — Public dashboard + sample detail + wallet-gated admin studies composer.
-- In-repo `/studies/` versioned JSON (per `specification.md §8`).
+- In-repo `/studies/` versioned JSON.

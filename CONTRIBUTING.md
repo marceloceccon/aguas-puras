@@ -8,7 +8,7 @@ security, or lower the bar for other cities to fork are very welcome.
 
 ## Before you start
 
-- Read [`README.md`](README.md) for the mission and [`specification.md`](specification.md) for the system spec.
+- Read [`README.md`](README.md) for the mission and the current status, and [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md) for the design being built.
 - Run through [`DEVELOPING.md`](DEVELOPING.md) to boot the full stack locally.
 - Review [`SECURITY.md`](SECURITY.md) for the disclosure channel and LGPD posture — do not open public issues for security problems.
 
