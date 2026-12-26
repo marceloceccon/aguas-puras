@@ -2,9 +2,11 @@
   "name": "@aguas/observatorio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Observatório AguasPuras: the public bathing-water record as a 2D view and a 3D scene. Static site.",
   "scripts": {
-    "data": "node scripts/sync-data.mjs",
+    "data": "node scripts/sync-data.mjs && node scripts/cards.ts",
+    "terrain": "node scripts/bake-terrain.mjs",
     "dev": "next dev -p 3002",
     "build": "next build",
     "typecheck": "tsc --noEmit",

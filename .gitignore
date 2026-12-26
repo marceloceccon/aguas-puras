@@ -60,3 +60,6 @@ pending/*.json
 apps/observatorio/public/data/
 pipeline/**/__pycache__/
 *.pyc
+apps/observatorio/public/cards/
+apps/observatorio/out/
+apps/observatorio/shots/
