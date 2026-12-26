@@ -211,15 +211,24 @@ NAMES_PT = {
 BASELINES = ("official_status", "previous_sample", "rate_updated", "rate_ewma")
 
 
+# The rain products as a reader should see them. The ids ("era5", "best") are the provider's and stay in the data.
+PRODUCT_PT = {"era5": "ERA5", "best": "combinação do provedor", "synthetic": "chuva inventada"}
+
+
+def _product_pt(product: str) -> str:
+    return PRODUCT_PT.get(product, product)
+
+
 def _name_pt(pid: str) -> str:
     if pid in NAMES_PT:
         return NAMES_PT[pid]
+    product = _product_pt(pid.rsplit("_", 1)[1])
     if pid.startswith("logit_rain_advance_"):
-        return f"Modelo com chuva de reanálise até a véspera ({pid.rsplit('_', 1)[1]})"
+        return f"Modelo com chuva de reanálise até a véspera ({product})"
     if pid.startswith("logit_rain_sameday_"):
-        return f"Modelo com chuva de reanálise incluindo o dia da coleta ({pid.rsplit('_', 1)[1]})"
+        return f"Modelo com chuva de reanálise incluindo o dia da coleta ({product})"
     if pid.startswith("logit_notes_rain_"):
-        return f"Modelo com anotações do dia e chuva de reanálise ({pid.rsplit('_', 1)[1]})"
+        return f"Modelo com anotações do dia e chuva de reanálise ({product})"
     return pid
 
 
@@ -616,7 +625,7 @@ def rain_experiment(bt: Backtest, boot_all: dict, primary: str | None) -> dict:
             f"({pts(left['lo_bp'])} a {pts(left['hi_bp'])}): {word[out['answer_sameday']].lower()}. "
             f"Só com a chuva até a véspera, que é o que uma previsão pode usar, acrescenta {pts(ag['diff_bp'])} "
             f"({pts(ag['lo_bp'])} a {pts(ag['hi_bp'])}): {word[out['answer_advance']].lower()}. "
-            f"Produto: {primary}. Dados de desenvolvimento, não lacrados.")
+            f"Produto de chuva: {_product_pt(primary)}. Dados de desenvolvimento, não lacrados.")
     else:
         out["text_pt"] = "O experimento da chuva não pôde ser calculado neste conjunto de dados."
     return out

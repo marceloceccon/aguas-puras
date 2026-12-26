@@ -143,11 +143,11 @@ export default function ExperimentPage() {
               <thead>
                 <tr>
                   <th>Grupo</th>
-                  <th className="num">Coletas acima do limite</th>
+                  <th className="num">Acima do limite</th>
                   <th className="num">Condição oficial</th>
-                  <th className="num">Taxa do ponto, atualizada</th>
+                  <th className="num">Taxa do ponto</th>
                   <th className="num">Modelo de véspera</th>
-                  <th className="num">Modelo com anotações do dia</th>
+                  <th className="num">Anotações do dia (teto)</th>
                 </tr>
               </thead>
               <tbody>
@@ -168,12 +168,12 @@ export default function ExperimentPage() {
             </table>
           </div>
           <p className="muted prose" style={{ marginTop: "0.6rem" }}>
-            Cada coluna mostra quantas das coletas acima do limite foram avisadas, com o mesmo número de alertas que a condição oficial deu naquele grupo. O modelo “com anotações do dia” usa a chuva, a maré e o vento anotados na hora da coleta: é um teto, não uma previsão, porque essa informação não existe de véspera.
+            A primeira coluna conta as coletas acima do limite no grupo. As outras mostram quantas delas cada regra avisou, com o mesmo número de alertas que a condição oficial deu naquele grupo; a taxa do ponto é a mantida atualizada. O modelo “com anotações do dia” usa a chuva, a maré e o vento anotados na hora da coleta: é um teto, não uma previsão, porque essa informação não existe de véspera.
           </p>
 
           {dev.rain_experiment && (
             <>
-              <h3>A chuva medida substitui a anotação do coletor?</h3>
+              <h3>A chuva de reanálise substitui a anotação do coletor?</h3>
               <p className="prose">{dev.rain_experiment.text_pt}</p>
             </>
           )}
