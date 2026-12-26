@@ -40,7 +40,9 @@ export function keyFor(finding: Finding, reviewer: Reviewer): string {
  * Review every finding, in order of arrival. A finding ends with a verdict or
  * with a stated reason for having none; nothing is dropped and nothing is
  * assumed. The run stops early when a cap is reached or when a failure would
- * repeat on every call.
+ * repeat on every call. A cap is reached when a call is refused with no other
+ * call in flight: side-by-side calls each reserve their worst case, and a
+ * refusal caused only by those reservations waits for them to settle.
  */
 export async function reviewFindings(findings: Finding[], options: RunOptions): Promise<RunSummary> {
   const { reviewer, cache, ledger } = options;
@@ -52,6 +54,8 @@ export async function reviewFindings(findings: Finding[], options: RunOptions): 
   let cached = 0;
   let stopped: string | null = null;
   let consecutiveErrors = 0;
+  let inFlight = 0;
+  const waiting: (() => void)[] = [];
 
   const finish = (index: number, result: ReviewResult) => {
     results[index] = result;
@@ -77,7 +81,21 @@ export async function reviewFindings(findings: Finding[], options: RunOptions): 
         continue;
       }
 
-      const grant = ledger.reserve(reviewer.worstCaseMicro(finding));
+      // A refusal while other calls are in flight may only mean that their worst
+      // cases are still reserved. Their real cost is a fraction of that, so wait
+      // for one to settle and ask again. A refusal with nothing in flight is the
+      // cap itself, and that ends the run.
+      const worst = reviewer.worstCaseMicro(finding);
+      let grant = ledger.reserve(worst);
+      while (!grant.ok && inFlight > 0 && !stopped) {
+        await new Promise<void>((resolve) => waiting.push(resolve));
+        grant = ledger.reserve(worst);
+      }
+      if (stopped) {
+        if (grant.ok) ledger.release(grant.reservation);
+        finish(index, { finding, cacheKey: key, verdict: null, cached: false, unavailable: { reason: "stopped", detail: stopped } });
+        continue;
+      }
       if (!grant.ok) {
         stopped = `the ${grant.cap} cap leaves no room for another call`;
         finish(index, { finding, cacheKey: key, verdict: null, cached: false, unavailable: { reason: "cap", detail: stopped } });
@@ -85,7 +103,18 @@ export async function reviewFindings(findings: Finding[], options: RunOptions): 
       }
 
       calls++;
-      const outcome = await reviewer.review(finding, { cacheKey: key, now });
+      inFlight++;
+      let outcome: Awaited<ReturnType<typeof reviewer.review>>;
+      try {
+        outcome = await reviewer.review(finding, { cacheKey: key, now });
+      } catch (err) {
+        // A reviewer reports failure as an outcome. If one throws anyway, free the
+        // reservation and wake the others before the error leaves this worker.
+        ledger.release(grant.reservation);
+        inFlight--;
+        waiting.splice(0).forEach((wake) => wake());
+        throw err;
+      }
       const call = outcome.call;
       ledger.settle(
         grant.reservation,
@@ -101,6 +130,8 @@ export async function reviewFindings(findings: Finding[], options: RunOptions): 
         },
         call !== null,
       );
+      inFlight--;
+      waiting.splice(0).forEach((wake) => wake());
 
       if (outcome.ok) {
         consecutiveErrors = 0;

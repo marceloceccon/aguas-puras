@@ -150,6 +150,11 @@ Before each call the ledger reserves the most that call can cost. If the
 reservation does not fit under the cap for the run or for the month, the call
 is not made, the run stops, and what is left stays `review_unavailable`.
 
+Calls that run side by side each hold their own reservation. A refusal that is
+caused only by those reservations is not the cap: the call waits for one of
+them to settle at its real cost and asks again. The run stops when a call is
+refused with nothing else in flight.
+
 The worst case assumed for one call (`worstCaseMicro` in `src/pricing.ts`):
 
 - input: one token per byte of the request, plus 2,000 for the schema and framing;
@@ -159,9 +164,10 @@ The worst case assumed for one call (`worstCaseMicro` in `src/pricing.ts`):
   is billed and the re-run is billed again.
 
 With the defaults that is about **US$1.38 per call** (US$0.55 with
-`--no-fallbacks`). It is a ceiling for the cap, not an estimate. A typical
-review should cost a small fraction of it; the first real run measures how
-small. After the call the reservation is replaced by the cost computed from the
+`--no-fallbacks`). It is a ceiling for the cap, not an estimate. Measured on
+26 December 2026 at effort `high`: US$0.047 a review over the 480 calibration
+cases, and US$0.075 a review over the first set of real findings, so about a
+twentieth of the ceiling. After the call the reservation is replaced by the cost computed from the
 usage the API reports. A call that fails without reporting usage (a timeout, a
 dropped connection) may still have been billed, so its whole reservation stays
 counted against the caps.

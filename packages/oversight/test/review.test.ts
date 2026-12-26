@@ -71,6 +71,28 @@ describe("ledger", () => {
     expect(readFileSync(`${dir}/ledger.jsonl`, "utf8").trim().split("\n")).toHaveLength(6);
   });
 
+  it("waits for a call in flight instead of stopping at a cap that only its reservation fills", async () => {
+    // Cap 0.60, worst case 0.40, actual 0.05, two calls side by side. The second call cannot be reserved
+    // while the first is in flight (0.40 + 0.40 > 0.60), but it fits as soon as the first settles at 0.05.
+    // The first real run met this: a cap that covered the real cost several times over still refused calls.
+    const { cache, ledger } = workspace({ run: 600_000, month: 50_000_000 });
+    const reviewer = new PaidReviewer(50_000, 400_000);
+    const run = await reviewFindings(findings(5), { reviewer, cache, ledger, concurrency: 2, now: FIXED_NOW });
+    expect(reviewer.calls).toBe(5);
+    expect(run.stopped).toBeNull();
+    expect(run.results.every((r) => r.verdict !== null)).toBe(true);
+    expect(ledger.runSpentMicro()).toBe(250_000);
+
+    // One more finding does not fit: 0.25 spent plus a worst case of 0.40 passes the cap with nothing in flight.
+    const again = workspace({ run: 600_000, month: 50_000_000 });
+    const second = new PaidReviewer(50_000, 400_000);
+    const stoppedRun = await reviewFindings(findings(7), { reviewer: second, cache: again.cache, ledger: again.ledger, concurrency: 2, now: FIXED_NOW });
+    expect(second.calls).toBe(5);
+    expect(stoppedRun.stopped).toMatch(/run cap/);
+    expect(stoppedRun.results.filter((r) => r.verdict === null)).toHaveLength(2);
+    expect(again.ledger.runSpentMicro()).toBeLessThanOrEqual(600_000);
+  });
+
   it("never lets calls in flight overshoot together", async () => {
     const { cache, ledger } = workspace({ run: 1_000_000, month: 50_000_000 });
     const reviewer = new PaidReviewer(390_000, 400_000);
