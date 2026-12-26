@@ -1,5 +1,7 @@
 # Contributing to AguasPuras
 
+> **Read this first (26 December 2026).** This document describes how the April 2026 prototype was meant to be operated. Nothing is deployed, and the foundation, custody setup and staff roles it mentions do not exist. See the status section of [`README.md`](README.md).
+
 Thank you for wanting to help clean up the water. This project is open-source
 public-goods infrastructure; contributions that widen the pilot, harden
 security, or lower the bar for other cities to fork are very welcome.

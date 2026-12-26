@@ -4,6 +4,14 @@ All notable changes to AguasPuras. Follows [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Corrected (2026-12-26)
+- **The READMEs now state only what exists.** The earlier text described a foundation, a laboratory, partners, a governance structure, projected benefits and a 2026 schedule in the present tense. None of it existed. Both READMEs were rewritten around a plain status section: what is in the repository, what is not, and the known gaps of the prototype.
+- **Removed the example study** in `/studies/`. It reported readings with no samples behind them and the dashboard rendered it as a finding.
+- **Removed the three mock-up screenshots**, which showed invented samples.
+- **Removed the names of people and organisations**; no agreement with any of them is signed.
+- **Direction.** The state environment agency already publishes the bathing-water record this project meant to create. The next version reads that public record instead of building a parallel one. The contracts, indexer and capture app remain as a prototype.
+- `DEVELOPING.md`, `SECURITY.md` and `CONTRIBUTING.md` carry a note that they describe the prototype's intended operation, not something deployed.
+
 ### Added
 - **OSS-hardening pass (D32–D38)** — closing the quality gap between pilot MVP and audit-ready codebase:
   - `packages/shared` — single source of truth for v2 ABIs (`WaterSampleRegistry`, `FieldAgentRegistry`) and the EAS canonical codec (`encodeLatLon`, `dataHash`, `attestationUID`, `attestationMessage`). Both apps `workspace:*`-depend on it.

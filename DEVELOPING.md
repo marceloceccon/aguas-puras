@@ -1,5 +1,7 @@
 # Developing AguasPuras
 
+> **Read this first (26 December 2026).** This document describes how the April 2026 prototype was meant to be operated. Nothing is deployed, and the foundation, custody setup and staff roles it mentions do not exist. See the status section of [`README.md`](README.md).
+
 This is the operational companion to [`README.md`](README.md) (pitch) and
 [`specification.md`](specification.md) (authoritative spec + status log).
 Everything here is reproducible from a clean clone.
