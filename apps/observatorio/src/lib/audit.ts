@@ -142,6 +142,20 @@ export const FINDING_TYPE_PT: Record<string, string> = {
   lab_method_shift: "Mudança de feição nos valores do laboratório"
 };
 
+// The same states after a count: "11 revisadas, sem ressalva", "1 revisada, sem ressalva".
+const STATE_COUNT_PT: Record<string, [string, string]> = {
+  published: ["revisada, sem ressalva", "revisadas, sem ressalva"],
+  downgraded: ["pista com ressalva", "pistas com ressalva"],
+  blocked: ["barrada pelo revisor", "barradas pelo revisor"],
+  needs_human: ["aguarda leitura de uma pessoa", "aguardam leitura de uma pessoa"],
+  review_unavailable: ["sem revisão", "sem revisão"]
+};
+
+export function stateCount(state: string, n: number): string {
+  const forms = STATE_COUNT_PT[state];
+  return `${n.toLocaleString("pt-BR")} ${forms ? forms[n === 1 ? 0 : 1] : state}`;
+}
+
 export const STATE_PT: Record<string, string> = {
   published: "revisada, sem ressalva",
   downgraded: "pista com ressalva",

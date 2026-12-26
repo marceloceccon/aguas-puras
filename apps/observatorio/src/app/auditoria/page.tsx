@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Page } from "@/components/Frame.tsx";
-import { bpText, type CalibrationFile, clear, FINDING_TYPE_PT, k, PLANTED_PT, points, type PublishedFile, type Report, STATE_PT, STRATUM_PT, usd } from "@/lib/audit.ts";
+import { bpText, type CalibrationFile, clear, FINDING_TYPE_PT, k, PLANTED_PT, points, type PublishedFile, type Report, STATE_PT, stateCount, STRATUM_PT, usd } from "@/lib/audit.ts";
 import { dateShort, int, LIMIT, LIMIT_LATEST } from "@/lib/format.ts";
 import { getMeta, optional } from "@/lib/server-data.ts";
 
@@ -249,7 +249,7 @@ export default function AuditPage() {
       {published && (reviewerRan || meta.synthetic) && (
         <>
           <p className="prose">
-            {(["published", "downgraded", "needs_human", "blocked", "review_unavailable"] as const).filter((s) => published.counts[s] > 0).map((s) => `${int(published.counts[s])} ${STATE_PT[s]}`).join(" · ")}
+            {(["published", "downgraded", "needs_human", "blocked", "review_unavailable"] as const).filter((s) => published.counts[s] > 0).map((s) => stateCount(s, published.counts[s])).join(" · ")}
             <span className="dim"> · revisor: {published.reviewer}</span>
           </p>
           {published.findings.map(({ finding, state, verdict }) => {
@@ -275,7 +275,7 @@ export default function AuditPage() {
           })}
           {published.withheld.length > 0 && (
             <p className="muted prose">
-              Não mostradas: {published.withheld.length} {published.withheld.length === 1 ? "frase" : "frases"} ({Object.entries(published.withheld.reduce<Record<string, number>>((acc, w) => ({ ...acc, [w.state]: (acc[w.state] ?? 0) + 1 }), {})).map(([s, n]) => `${n} ${STATE_PT[s] ?? s}`).join(", ")}). O texto delas não é publicado.
+              Não mostradas: {published.withheld.length} {published.withheld.length === 1 ? "frase" : "frases"} ({Object.entries(published.withheld.reduce<Record<string, number>>((acc, w) => ({ ...acc, [w.state]: (acc[w.state] ?? 0) + 1 }), {})).map(([s, n]) => stateCount(s, n)).join(", ")}). O texto delas não é publicado.
             </p>
           )}
         </>

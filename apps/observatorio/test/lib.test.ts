@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { stateCount } from "../src/lib/audit.ts";
 import { cardSvg } from "../src/lib/card.ts";
 import { ageText, classNote, countText, daysBetween, pct, pointTitle, share, weekday } from "../src/lib/format.ts";
 import { buildStrip, STRIP_COLS } from "../src/lib/strip.ts";
@@ -78,5 +79,15 @@ describe("the strip", () => {
     expect(svg).toContain("não representa a praia inteira");
     expect(svg).toContain("DADOS SINTÉTICOS");
     expect(svg).not.toMatch(/segur|própria para banho/i);
+  });
+});
+
+describe("counts of reviewed sentences", () => {
+  it("agree in number with what they count", () => {
+    expect(stateCount("published", 1)).toBe("1 revisada, sem ressalva");
+    expect(stateCount("published", 11)).toBe("11 revisadas, sem ressalva");
+    expect(stateCount("downgraded", 17)).toBe("17 pistas com ressalva");
+    expect(stateCount("needs_human", 1)).toBe("1 aguarda leitura de uma pessoa");
+    expect(stateCount("needs_human", 5)).toBe("5 aguardam leitura de uma pessoa");
   });
 });
