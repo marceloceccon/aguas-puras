@@ -19,7 +19,18 @@
 | Painel e ferramentas de laboratório | Um site Next.js 15: mapa, gráficos, páginas de amostra e páginas protegidas por carteira para publicar, revisar e escrever estudos. |
 | Indexador | Um workspace Ponder 0.9 que indexa os dois contratos. |
 | Pacote compartilhado | As ABIs, os tipos e o codec usados pelos dois apps. |
-| CI | O GitHub Actions roda os testes dos contratos, a checagem de tipos, três suítes Vitest e o build do painel a cada push e pull request para a `main`. |
+| CI | O GitHub Actions roda os testes dos contratos, a checagem de tipos, as suítes de teste e o build do painel a cada push e pull request para a `main`. |
+
+**Em construção: o observatório.** O rumo descrito em [O que mudou](#o-que-mudou), escrito em dezembro de 2026. Roda na máquina de quem desenvolve e não está implantado:
+
+| Parte | O que é |
+|---|---|
+| Pipeline (`pipeline/`) | Python. Lê a exportação pública para um único contrato de dados, monta os dados do site, roda a auditoria e o experimento de previsão e grava as entradas que o registro de prova sela. |
+| Prova (`packages/proof/`) | Registros canônicos, árvores de Merkle, manifestos diários encadeados e carimbos do tempo RFC 3161, com um único verificador para a linha de comando e para a página. |
+| Supervisão (`packages/oversight/`) | Um revisor que pode barrar ou rebaixar uma frase e nunca escrever uma, sob um teto de gasto, com uma bancada de testes que o mede contra erros plantados. |
+| Observatório (`apps/observatorio/`) | Um site estático: uma cena 3D e um mapa 2D do registro, uma tabela, uma página por ponto de coleta e páginas para a auditoria, o experimento, a prova e o método. |
+
+Os dados do órgão ambiental e tudo o que deriva deles não estão neste repositório: não há licença declarada para eles, e o órgão ainda não foi consultado. O CI roda a cadeia inteira sobre um conjunto de dados inventados. O desenho e suas regras estão em [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
 
 **Não existe.**
 
@@ -27,7 +38,8 @@
 - Nenhuma amostra. Este projeto não coletou, analisou nem publicou nada.
 - Nenhuma fundação, CNPJ, laboratório, equipamento ou equipe.
 - Nenhuma parceria assinada com pessoa, empresa, universidade ou órgão público.
-- Nenhum modelo. Não há código de aprendizado de máquina neste repositório.
+- Nenhum resultado de previsão. Existe um modelo estatístico como experimento, com a regra de aprovação escrita de antemão; nenhuma temporada de previsões seladas foi avaliada.
+- Nenhuma revisão do observatório pelo órgão ambiental nem por cientista independente. Até que ambos o vejam, ele continua privado, e o que ele calcula são pistas, não achados.
 - Nenhuma auditoria externa.
 
 **Lacunas conhecidas do protótipo**, encontradas ao ler o código contra a própria documentação:
@@ -72,6 +84,18 @@ Os contratos, o indexador e o app de coleta continuam no repositório como prot�
 
 - [Resolução CONAMA 274/2000](https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=272), que define os critérios de balneabilidade no Brasil.
 - Portaria GM/MS 888/2021, que define o padrão de potabilidade da água.
+
+## Rodar o observatório
+
+Com dados inventados, sem baixar dados do órgão ambiental, sem chave e sem custo:
+
+```bash
+pnpm install
+AGUAS_NO_TSA=1 scripts/nightly.sh synthetic   # contrato, auditoria, revisão simulada, dia selado, site
+pnpm --filter @aguas/observatorio dev         # http://localhost:3002
+```
+
+Precisa de Node 22.18 ou mais novo, pnpm, Python 3.13 com numpy e OpenSSL. Cada parte tem o seu README: [`pipeline/`](pipeline/README.md), [`packages/proof/`](packages/proof/README.md), [`packages/oversight/`](packages/oversight/README.md) e [`apps/observatorio/`](apps/observatorio/README.md).
 
 ## Rodar o protótipo
 

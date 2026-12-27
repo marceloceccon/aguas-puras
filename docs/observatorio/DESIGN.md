@@ -1,6 +1,6 @@
 # Observatório AguasPuras: design note
 
-Status: in construction on the `feat/observatorio` branch. Nothing is deployed.
+Status: in construction. Nothing is deployed.
 
 ## The idea in one paragraph
 

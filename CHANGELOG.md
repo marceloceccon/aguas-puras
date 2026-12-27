@@ -4,6 +4,14 @@ All notable changes to AguasPuras. Follows [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added (2026-12-27): the observatory
+- **Change of shape.** The April prototype set out to create a record of water samples and anchor each one on a chain. The state environment agency already publishes that record for Florianópolis, back to 2003. Reading it is the shorter path to a useful tool, so the project is now an observatory of the public record. Nothing is deployed, and the agency's data is not in this repository.
+- `pipeline/`: the data contract for the public export, the site's data bundle, the audit, and a forecasting experiment with its pass rule fixed in advance.
+- `packages/proof/`: canonical records, Merkle trees, chained day manifests and RFC 3161 timestamp tokens, with one verifier for the command line and the page.
+- `packages/oversight/`: a model reviewer that may block or downgrade a sentence and never write one, under a spending cap, measured against planted errors.
+- `apps/observatorio/`: the static site, with a 3D scene, a 2D map, a table and a page per sampling point, laid out for phones and desktops.
+- **CI** runs the whole chain on an invented fixture.
+
 ### Corrected (2026-12-26)
 - **The READMEs now state only what exists.** The earlier text described a foundation, a laboratory, partners, a governance structure, projected benefits and a 2026 schedule in the present tense. None of it existed. Both READMEs were rewritten around a plain status section: what is in the repository, what is not, and the known gaps of the prototype.
 - **Removed the example study** in `/studies/`. It reported readings with no samples behind them and the dashboard rendered it as a finding.
