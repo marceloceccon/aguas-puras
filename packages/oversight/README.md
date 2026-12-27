@@ -61,6 +61,8 @@ All under the `--out` directory, which belongs in the Git-ignored `data/`.
 | `calibration.json` | yes | The measured miss and false-alarm rates (see below). Numbers only. |
 | `calibration-cases.jsonl` | no | Each planted case, what was planted, and what the reviewer said. |
 
+The numbers of the latest full calibration are published in [`docs/evals`](../../docs/evals/README.md), which reads `calibration.json`.
+
 The reviewer's notes are free text written by a model. `published.json` leaves
 them blank until a person has read them: put the `cache_key` of each verdict
 you have read in `<out>/notes-read.txt`, one per line, and run `review` again.

@@ -46,6 +46,23 @@ audit uses `era5` for its headline and reports both. `fixtures/synthetic/weather
 holds invented rain in the same layout, written by
 `fixtures/make_synthetic_weather.py`.
 
+## The public page of what has been measured
+
+```
+python3 -m aguas evals              # rewrite ../docs/evals/README.md and results.json
+python3 -m aguas evals --check      # write nothing; fail when the page is behind the code
+```
+
+`evals` runs the audit on the fixture in a temporary folder, reads the
+reviewer's calibration summary (`../data/calibration/calibration.json`) and
+takes fingerprints from the run in `../data/real`. From that last folder only
+SHA-256 hashes, dates, how many forecasts were sealed and scored, and
+yes-or-no flags are copied: no rate, no score, no count of samples, no sentence. A block whose source is not on the
+machine is kept as it is on the page, so the command is safe to run from a
+clone that has no data. The tests run the same check as `--check`, which means
+a change to the audit or the models has to come with a regenerated page. After
+a run on the real export, run `evals` and commit `docs/evals`.
+
 ### What `audit` writes
 
 ```

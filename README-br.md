@@ -32,6 +32,8 @@
 
 Os dados do órgão ambiental e tudo o que deriva deles não estão neste repositório: não há licença declarada para eles, e o órgão ainda não foi consultado. O CI roda a cadeia inteira sobre um conjunto de dados inventados. O desenho e suas regras estão em [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
 
+**O que já foi medido** está em [`docs/evals`](docs/evals/README.md): o revisor testado com erros plantados, a cadeia inteira sobre os dados inventados e, da rodada sobre o registro real, só impressões digitais (hashes e datas, nenhum resultado).
+
 **Não existe.**
 
 - Nenhuma implantação. Os contratos não estão em rede alguma e não há site no ar.

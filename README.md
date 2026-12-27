@@ -32,6 +32,8 @@
 
 The agency's data and everything derived from it are not in this repository: no licence is stated for them, and the agency has not yet been asked. CI runs the whole chain on an invented fixture. The design and its rules are in [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
 
+**What has been measured so far** is in [`docs/evals`](docs/evals/README.md): the reviewer tested with planted errors, the whole chain on the invented fixture, and, for the run on the real record, fingerprints only (hashes and dates, no result).
+
 **Does not exist.**
 
 - No deployment. The contracts are on no network and no site is hosted.

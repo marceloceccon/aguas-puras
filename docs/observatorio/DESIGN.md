@@ -17,7 +17,7 @@ The state environment agency (IMA-SC) publishes every bathing-water sample it ha
 
 ## What is in this repository, and what is not
 
-In the repository: code, tests, a synthetic fixture with made-up names and values, and hashes of the source files.
+In the repository: code, tests, a synthetic fixture with made-up names and values, hashes of the source files, and [`docs/evals`](../evals/README.md), the page of what has been measured. That page gives results on invented data in full. Of a run on the real export it gives fingerprints only: hashes, dates and how many forecasts were sealed.
 
 Not in the repository: the agency's data, anything derived from it (bundles, share images, reports), and the baked city bathymetry. No licence is stated for those sources, so they stay on the machine that builds them until the owners have answered. `python3 -m aguas fetch` downloads the public export; `python3 -m aguas build` rebuilds everything from it. CI runs on the synthetic fixture only.
 
@@ -44,6 +44,7 @@ public source ─► fetch ─► raw bytes + SHA-256 ─► data contract ─�
 | `packages/proof/` | TypeScript. Canonical records, Merkle trees, day manifests, timestamp tokens and a verifier that runs on the command line and in the page. |
 | `packages/oversight/` | TypeScript. Finding schemas, the reviewer, its ledger and the harness that measures it with planted errors. |
 | `apps/observatorio/` | Next.js static site with the 2D view and the 3D scene. |
+| `docs/evals/` | What has been measured, written by `python3 -m aguas evals` and checked against the code by a test. |
 | `data/` | Local only, ignored by Git. |
 
 The contracts, the indexer, the capture app and the old dashboard remain as the April 2026 prototype. The observatory does not depend on them.
