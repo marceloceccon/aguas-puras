@@ -12,12 +12,14 @@ const VW = 720;
 
 /** The same information as the 3D scene on a flat map: works without WebGL,
  *  with a keyboard, and on a slow phone. Markers keep their size on screen
- *  when the map is zoomed, so neighbours 100 m apart can be told apart. */
-const BAR_PX = 84;
-
-export function Map2D({ points, bounds, relief, states, selected, onSelect, onHover }: {
+ *  when the map is zoomed, so neighbours 100 m apart can be told apart.
+ *
+ *  `coveredBottom` is how much of the map's own box, at its foot, lies under
+ *  the time bar. On a wide screen the bar floats over the map; on a phone it
+ *  sits below it and covers nothing. */
+export function Map2D({ points, bounds, relief, states, selected, onSelect, onHover, coveredBottom = 84 }: {
   points: Point[]; bounds: Bounds; relief: boolean; states: PointState[]; selected: string | null;
-  onSelect: (id: string | null) => void; onHover?: (id: string | null, x: number, y: number) => void;
+  onSelect: (id: string | null) => void; onHover?: (id: string | null, x: number, y: number) => void; coveredBottom?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 800, h: 600 });
@@ -27,8 +29,8 @@ export function Map2D({ points, bounds, relief, states, selected, onSelect, onHo
 
   const midLat = ((bounds.latN + bounds.latS) / 2) * (Math.PI / 180);
   const VH = Math.round((VW * ((bounds.latN - bounds.latS) * 110.57)) / ((bounds.lonE - bounds.lonW) * 111.32 * Math.cos(midLat)));
-  // The time bar covers the bottom of the stage: fit the map above it.
-  const usableH = Math.max(120, size.h - BAR_PX);
+  // Fit the map in the part of the box that nothing covers.
+  const usableH = Math.max(80, size.h - coveredBottom);
   const fit = Math.min(size.w / VW, usableH / VH);
 
   useEffect(() => {
@@ -129,7 +131,7 @@ export function Map2D({ points, bounds, relief, states, selected, onSelect, onHo
           })}
         </svg>
       </div>
-      <div style={{ position: "absolute", left: "0.9rem", bottom: "6.4rem", display: "grid", gap: 4, zIndex: 5 }}>
+      <div className="mapzoom" onPointerDown={(e) => e.stopPropagation()}>
         <button className="btn small" aria-label="Aproximar" onClick={() => zoomAt((VW * fit) / 2, (VH * fit) / 2, 1.5)}>+</button>
         <button className="btn small" aria-label="Afastar" onClick={() => zoomAt((VW * fit) / 2, (VH * fit) / 2, 1 / 1.5)}>−</button>
         <button className="btn small" aria-label="Ver tudo" onClick={() => setView({ k: 1, x: 0, y: 0 })}>⤢</button>

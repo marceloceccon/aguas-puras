@@ -1,7 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { stateCount } from "../src/lib/audit.ts";
 import { cardSvg } from "../src/lib/card.ts";
-import { ageText, classNote, countText, daysBetween, pct, pointTitle, share, weekday } from "../src/lib/format.ts";
+import { ageText, classNote, classTag, countText, daysBetween, pct, pointTitle, share, weekday } from "../src/lib/format.ts";
 import { buildStrip, STRIP_COLS } from "../src/lib/strip.ts";
 import type { Point, Samples } from "../src/lib/types.ts";
 import { gridCell, stateCell, weekOfDay, weekStartDay } from "../src/lib/weeks.ts";
@@ -40,6 +41,15 @@ describe("wording", () => {
     expect(classNote(point())).toBe("");
     expect(classNote(point({ cls: "foz" }))).toMatch(/não representa a praia inteira/);
   });
+  it("keeps the qualifier on the short card a phone shows", () => {
+    // The phone's card has no room for the sentence, but a point that is not a sea beach must still say so.
+    for (const cls of ["praia", "foz", "lagoa", "estrutura"] as const) {
+      expect(classTag({ cls, listed: "main" }) !== "").toBe(classNote({ cls }) !== "");
+    }
+    expect(classTag({ cls: "praia", listed: "complementar" })).toBe("complementar");
+    expect(classTag({ cls: "foz", listed: "complementar" })).toBe("complementar");
+  });
+
   it("counts days and names weekdays without a time zone slipping in", () => {
     expect(weekday("2026-12-21")).toBe("segunda-feira");
     expect(weekday("2026-12-26")).toBe("sábado");
@@ -89,5 +99,17 @@ describe("counts of reviewed sentences", () => {
     expect(stateCount("downgraded", 17)).toBe("17 pistas com ressalva");
     expect(stateCount("needs_human", 1)).toBe("1 aguarda leitura de uma pessoa");
     expect(stateCount("needs_human", 5)).toBe("5 aguardam leitura de uma pessoa");
+  });
+});
+
+describe("the phone layout", () => {
+  it("is switched by the same condition in the stylesheet and in the page", () => {
+    // The stylesheet moves the panels around the scene; the page tells the scene and the flat map that nothing
+    // covers them. If the two conditions drift apart, one of them frames the picture for the wrong layout.
+    const page = readFileSync(new URL("../src/components/Observatory.tsx", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+    const query = /COMPACT_QUERY = "([^"]+)"/.exec(page)?.[1];
+    expect(query).toBeTruthy();
+    expect(css).toContain(`@media ${query} {`);
   });
 });

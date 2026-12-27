@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { STAGE } from "@/lib/base.ts";
 import { getMeta } from "@/lib/server-data.ts";
+import { NavMenu } from "./NavMenu.tsx";
 
 const NAV = [
   ["/", "Agora"],
@@ -17,9 +18,18 @@ export function Banners() {
   const meta = getMeta();
   return (
     <>
-      {meta.synthetic && <div className="banner synthetic">DADOS SINTÉTICOS · nomes e valores inventados para teste · nada aqui descreve um lugar real</div>}
+      {/* Each banner has a wording that fits one line of a phone. Only one of the two is ever displayed. */}
+      {meta.synthetic && (
+        <div className="banner synthetic">
+          <span className="wide">DADOS SINTÉTICOS · nomes e valores inventados para teste · nada aqui descreve um lugar real</span>
+          <span className="narrow">DADOS SINTÉTICOS · nada aqui é um lugar real</span>
+        </div>
+      )}
       {!meta.synthetic && STAGE !== "public" && (
-        <div className="banner private">Versão privada. Ainda não revisada pelo IMA-SC nem por um cientista. Não divulgar.</div>
+        <div className="banner private">
+          <span className="wide">Versão privada. Ainda não revisada pelo IMA-SC nem por um cientista. Não divulgar.</span>
+          <span className="narrow">Versão privada, ainda sem revisão. Não divulgar.</span>
+        </div>
       )}
     </>
   );
@@ -38,6 +48,8 @@ export function Top({ current }: { current: string }) {
           </Link>
         ))}
       </nav>
+      {/* On a narrow screen the list above gives way to this button. */}
+      <NavMenu items={NAV} current={current} />
     </header>
   );
 }

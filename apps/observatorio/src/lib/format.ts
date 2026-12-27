@@ -86,6 +86,13 @@ export function classNote(p: Pick<Point, "cls">): string {
   return CLASS_NOTE[p.cls] ?? "";
 }
 
+const CLASS_TAG: Record<LocationClass, string> = { praia: "", foz: "foz de rio", lagoa: "lagoa", estrutura: "drenagem" };
+
+/** The same caveat in a word or two, for a card too small for the sentence. Empty for a sea-beach point. */
+export function classTag(p: Pick<Point, "cls" | "listed">): string {
+  return p.listed === "complementar" ? "complementar" : (CLASS_TAG[p.cls] ?? "");
+}
+
 export const COMPLEMENTAR_NOTE = "Ponto complementar: monitorado pelo IMA-SC, fora da lista de locais de banho.";
 
 /** A point's name. Complementary points do not carry a beach name in their title. */
