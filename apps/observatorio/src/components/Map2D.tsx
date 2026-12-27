@@ -24,8 +24,10 @@ export function Map2D({ points, bounds, relief, states, selected, onSelect, onHo
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 800, h: 600 });
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
-  const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; x0: number; y0: number; moved: boolean } | null>(null);
   const pinch = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const gesture = useRef(false); // more than one finger was down: a pinch, never a pick
+  const picked = useRef(0);
 
   const midLat = ((bounds.latN + bounds.latS) / 2) * (Math.PI / 180);
   const VH = Math.round((VW * ((bounds.latN - bounds.latS) * 110.57)) / ((bounds.lonE - bounds.lonW) * 111.32 * Math.cos(midLat)));
@@ -59,6 +61,27 @@ export function Map2D({ points, bounds, relief, states, selected, onSelect, onHo
   const oy = (usableH - VH * fit) / 2;
   const r = 6.5 / (fit * view.k);
 
+  /** The point drawn nearest to a place on the screen, within reach. A press is answered by the nearest mark and
+   *  not by whichever mark happens to be drawn on top: where marks crowd, on a small map, the two differ, and a
+   *  finger needs a wider reach than a mark is wide. */
+  function pickAt(clientX: number, clientY: number, reach: number): string | null {
+    const box = ref.current?.getBoundingClientRect();
+    if (!box) return null;
+    let best: string | null = null;
+    let bestD = reach * reach;
+    xy.forEach((c, i) => {
+      if (!c) return;
+      const dx = box.left + ox + view.x + c.x * fit * view.k - clientX;
+      const dy = box.top + oy + view.y + c.y * fit * view.k - clientY;
+      const d = dx * dx + dy * dy;
+      if (d < bestD) {
+        bestD = d;
+        best = points[i]!.id;
+      }
+    });
+    return best;
+  }
+
   return (
     <div
       ref={ref}
@@ -70,7 +93,8 @@ export function Map2D({ points, bounds, relief, states, selected, onSelect, onHo
       onPointerDown={(e) => {
         (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
         pinch.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+        if (pinch.current.size > 1) gesture.current = true;
+        drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false };
       }}
       onPointerMove={(e) => {
         const pts = pinch.current;
@@ -88,18 +112,25 @@ export function Map2D({ points, bounds, relief, states, selected, onSelect, onHo
         if (!d || d.id !== e.pointerId) return;
         const dx = e.clientX - d.x;
         const dy = e.clientY - d.y;
-        if (Math.abs(dx) + Math.abs(dy) > 3) d.moved = true;
+        // Measured from where the press began: a slow pan is still a pan, and a finger trembles more than a mouse.
+        if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) > (e.pointerType === "touch" ? 10 : 3)) d.moved = true;
         d.x = e.clientX;
         d.y = e.clientY;
         setView((v) => ({ ...v, x: v.x + dx, y: v.y + dy }));
       }}
       onPointerUp={(e) => {
         pinch.current.delete(e.pointerId);
-        if (drag.current && !drag.current.moved && (e.target as Element).closest("[data-point]") === null) onSelect(null);
+        const d = drag.current;
+        if (d && d.id === e.pointerId && !d.moved && !gesture.current) {
+          picked.current = performance.now();
+          onSelect(pickAt(e.clientX, e.clientY, e.pointerType === "touch" ? 24 : 15));
+        }
+        if (pinch.current.size === 0) gesture.current = false;
         drag.current = null;
       }}
       onPointerCancel={(e) => {
         pinch.current.delete(e.pointerId);
+        if (pinch.current.size === 0) gesture.current = false;
         drag.current = null;
       }}
     >
@@ -119,7 +150,9 @@ export function Map2D({ points, bounds, relief, states, selected, onSelect, onHo
                 tabIndex={0}
                 role="button"
                 aria-label={`${p.label}, ${p.beach}`}
-                onClick={() => onSelect(p.id)}
+                // A press has already been answered above, by the nearest mark. This is for an activation that
+                // comes without a press, as a screen reader's does.
+                onClick={() => performance.now() - picked.current > 700 && onSelect(p.id)}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSelect(p.id)}
                 onPointerEnter={(e) => onHover?.(p.id, e.clientX, e.clientY)}
                 onPointerLeave={() => onHover?.(null, 0, 0)}
