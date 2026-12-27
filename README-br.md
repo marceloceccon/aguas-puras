@@ -30,7 +30,9 @@
 | Supervisão (`packages/oversight/`) | Um revisor que pode barrar ou rebaixar uma frase e nunca escrever uma, sob um teto de gasto, com uma bancada de testes que o mede contra erros plantados. |
 | Observatório (`apps/observatorio/`) | Um site estático: uma cena 3D e um mapa 2D do registro, uma tabela, uma página por ponto de coleta e páginas para a auditoria, o experimento, a prova e o método. |
 
-Os dados do órgão ambiental e tudo o que deriva deles não estão neste repositório: não há licença declarada para eles, e o órgão ainda não foi consultado. O CI roda a cadeia inteira sobre um conjunto de dados inventados. O desenho e suas regras estão em [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
+Os dados do órgão ambiental não estão neste repositório: não há licença declarada para eles, e o órgão ainda não foi consultado. Nada calculado a partir deles está aqui, com exceção de três medições preliminares das ferramentas do próprio projeto, descritas no próximo parágrafo. O CI roda a cadeia inteira sobre um conjunto de dados inventados. O desenho e suas regras estão em [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
+
+**O que já foi medido** está em [`docs/evals`](docs/evals/README.md): o revisor testado com erros plantados, a cadeia inteira sobre os dados inventados e, da rodada sobre o registro real, impressões digitais (hashes e datas) e três resultados marcados como preliminares: a margem do modelo sobre a regra simples mais forte, as respostas do experimento da chuva e quantos achados o revisor manteve, rebaixou e reteve. Eles não foram lidos pelo órgão ambiental nem por um cientista, e nenhum deles fala de um lugar.
 
 **Não existe.**
 
@@ -38,8 +40,8 @@ Os dados do órgão ambiental e tudo o que deriva deles não estão neste reposi
 - Nenhuma amostra. Este projeto não coletou, analisou nem publicou nada.
 - Nenhuma fundação, CNPJ, laboratório, equipamento ou equipe.
 - Nenhuma parceria assinada com pessoa, empresa, universidade ou órgão público.
-- Nenhum resultado de previsão. Existe um modelo estatístico como experimento, com a regra de aprovação escrita de antemão; nenhuma temporada de previsões seladas foi avaliada.
-- Nenhuma revisão do observatório pelo órgão ambiental nem por cientista independente. Até que ambos o vejam, ele continua privado, e o que ele calcula são pistas, não achados.
+- Nenhum resultado de previsão que conte. Existe um modelo estatístico como experimento, com a regra de aprovação escrita de antemão; nenhuma temporada de previsões seladas foi avaliada. Um teste retrospectivo sobre anos passados está em [`docs/evals`](docs/evals/README.md), marcado como preliminar: nele o modelo não alcança a primeira exigência dessa regra.
+- Nenhuma revisão do observatório pelo órgão ambiental nem por cientista independente. Até que ambos o vejam, o site e tudo o que ele diz sobre um lugar continuam privados, e o que ele calcula são pistas, não achados.
 - Nenhuma auditoria externa.
 
 **Lacunas conhecidas do protótipo**, encontradas ao ler o código contra a própria documentação:

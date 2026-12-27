@@ -30,7 +30,9 @@
 | Oversight (`packages/oversight/`) | A reviewer that can block or downgrade a sentence and never write one, under a spending cap, with a harness that measures it against planted errors. |
 | Observatory (`apps/observatorio/`) | A static site: a 3D scene and a 2D map of the record, a table, a page per sampling point, and pages for the audit, the experiment, the proof and the method. |
 
-The agency's data and everything derived from it are not in this repository: no licence is stated for them, and the agency has not yet been asked. CI runs the whole chain on an invented fixture. The design and its rules are in [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
+The agency's data is not in this repository: no licence is stated for it, and the agency has not yet been asked. Nothing computed from it is here either, except three preliminary measurements of the project's own tools, described in the next paragraph. CI runs the whole chain on an invented fixture. The design and its rules are in [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md).
+
+**What has been measured so far** is in [`docs/evals`](docs/evals/README.md): the reviewer tested with planted errors, the whole chain on the invented fixture, and, from the run on the real record, fingerprints (hashes and dates) and three results marked preliminary: the margin of the model over the strongest simple rule, the answers of the rain experiment, and how many findings the reviewer kept, downgraded and held. They have not been read by the agency or by a scientist, and none of them is about a place.
 
 **Does not exist.**
 
@@ -38,8 +40,8 @@ The agency's data and everything derived from it are not in this repository: no 
 - No samples. Nothing has been collected, analysed or published by this project.
 - No foundation, no CNPJ, no laboratory, no equipment, no staff.
 - No signed partnership with any person, company, university or public body.
-- No forecasting result. A statistical model exists as an experiment with its pass rule written in advance; no season of sealed forecasts has been scored.
-- No review of the observatory by the agency or by an independent scientist. Until both have seen it, it stays private and what it computes are leads, not findings.
+- No forecasting result that counts. A statistical model exists as an experiment with its pass rule written in advance; no season of sealed forecasts has been scored. A backtest on past years is in [`docs/evals`](docs/evals/README.md), marked preliminary: there the model does not clear the first bar of that rule.
+- No review of the observatory by the agency or by an independent scientist. Until both have seen it, the site and everything it says about a place stay private, and what it computes are leads, not findings.
 - No external audit.
 
 **Known gaps in the prototype**, found by reading the code against its own documentation:

@@ -9,8 +9,10 @@ name: Nightly chain (manual, synthetic)
 # - This repository is public, and so are the logs and artifacts of its
 #   workflows. The state agency's data states no licence, and the agency has
 #   not yet been asked about its reuse. Until it has answered, the real run
-#   happens on the owner's machine (`scripts/nightly.sh real`) and nothing
-#   derived from the real export is built or stored here.
+#   happens on the owner's machine (`scripts/nightly.sh real`) and no
+#   workflow reads the real export or builds anything from it. The few
+#   preliminary results in docs/evals are written on that machine and
+#   committed by hand.
 # - The reviewer that reads findings about real data needs a key. No key is
 #   stored in this repository's settings, and this workflow uses the stub.
 # - There is no schedule on purpose. A schedule is added in the same change

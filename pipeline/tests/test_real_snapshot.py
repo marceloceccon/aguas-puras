@@ -1,7 +1,7 @@
 """Regression on the agency's real exports: the audit must reproduce the numbers of the evidence scripts.
 
-Nothing derived from the agency's data is kept in this repository, so the
-expected values are read from `data/expected/real-2026-12-26.json`, which Git
+The audit's numbers on the agency's data are not kept in this repository, so
+the expected values are read from `data/expected/real-2026-12-26.json`, which Git
 ignores. The class is skipped, with the reason shown, when that file or the
 2026-12-26 snapshot of the exports is not on disk. Needs numpy.
 """
@@ -270,7 +270,7 @@ class RealSnapshot(unittest.TestCase):
 
 
 class NothingRealInTheRepository(unittest.TestCase):
-    """The expected file lists numbers that come from the agency's data; none may appear under pipeline/."""
+    """The expected file lists counts that come from the agency's data; none may appear under pipeline/ or docs/."""
 
     @unittest.skipUnless(os.path.exists(EXPECTED), "data/expected/real-2026-12-26.json is not on disk")
     def test_distinctive_counts_are_not_in_the_code_or_the_documents(self):
@@ -283,14 +283,17 @@ class NothingRealInTheRepository(unittest.TestCase):
         self.assertGreater(len(counts), 15)
         pattern = re.compile(r"(?<![\d.])(" + "|".join(sorted(counts)) + r")(?!\d)")
         names = {beach for beach, *_ in x["panel"]["screened_panel_points"]}
-        for folder, _dirs, files in os.walk(helpers.PIPELINE):
+        docs = os.path.join(os.path.dirname(helpers.PIPELINE), "docs")      # docs/evals is public and generated
+        walked = [entry for root in (helpers.PIPELINE, docs) for entry in os.walk(root)]
+        for folder, _dirs, files in walked:
             if "__pycache__" in folder or os.path.join("fixtures", "synthetic") in folder:
                 continue
             for name in files:
                 if not name.endswith((".py", ".md", ".json", ".txt")):
                     continue
                 text = helpers.read_text(os.path.join(folder, name))
-                plain = text.replace(",", "").replace(".", "")
+                # a fingerprint is 64 hex characters and may hold any run of digits by chance
+                plain = re.sub(r"[0-9a-f]{64}", "", text).replace(",", "").replace(".", "")
                 hit = pattern.search(plain)
                 self.assertIsNone(hit, f"{name} holds {hit.group(0) if hit else ''}, a count from the real data")
                 for beach in names:
