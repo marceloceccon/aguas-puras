@@ -1,0 +1,33 @@
+{
+  "name": "@aguas/observatorio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Observatório AguasPuras: the public bathing-water record as a 2D view and a 3D scene. Static site.",
+  "scripts": {
+    "data": "node scripts/sync-data.mjs && node scripts/cards.ts",
+    "terrain": "node scripts/bake-terrain.mjs",
+    "dev": "next dev -p 3002",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aguas/proof": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "0.187.0",
+    "geotiff": "3.0.5",
+    "playwright-core": "1.66.1",
+    "sharp": "0.35.5",
+    "typescript": "^5.7.0",
+    "vitest": "4.1.12"
+  }
+}

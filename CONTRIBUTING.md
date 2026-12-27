@@ -1,12 +1,14 @@
 # Contributing to AguasPuras
 
+> **Read this first (26 December 2026).** This document describes how the April 2026 prototype was meant to be operated. Nothing is deployed, and the foundation, custody setup and staff roles it mentions do not exist. See the status section of [`README.md`](README.md).
+
 Thank you for wanting to help clean up the water. This project is open-source
 public-goods infrastructure; contributions that widen the pilot, harden
 security, or lower the bar for other cities to fork are very welcome.
 
 ## Before you start
 
-- Read [`README.md`](README.md) for the mission and [`specification.md`](specification.md) for the system spec.
+- Read [`README.md`](README.md) for the mission and the current status, and [`docs/observatorio/DESIGN.md`](docs/observatorio/DESIGN.md) for the design being built.
 - Run through [`DEVELOPING.md`](DEVELOPING.md) to boot the full stack locally.
 - Review [`SECURITY.md`](SECURITY.md) for the disclosure channel and LGPD posture — do not open public issues for security problems.
 

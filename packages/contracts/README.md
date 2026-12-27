@@ -1,5 +1,7 @@
 # @aguas/contracts
 
+> **Prototype (April 2026), kept for reference.** These contracts were the on-chain registry of the first design. It was never deployed and has no users. The project now reads the public record first and uses a chain only as a notary; see [`docs/observatorio/DESIGN.md`](../../docs/observatorio/DESIGN.md). Known gaps are listed in the root [`README.md`](../../README.md).
+
 Base-chain Solidity contracts for AguasPuras. Foundry-based.
 
 ## Setup

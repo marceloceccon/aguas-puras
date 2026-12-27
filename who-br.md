@@ -2,7 +2,7 @@
 
 Sou Marcelo Ceccon — o cara que passou a adolescência num veleiro de 13 metros enquanto meus pais, Marçal e Eneida, nos levaram pra dar a volta ao mundo no *Rapunzel*. Já provei água limpa do oceano ao amanhecer no meio do Pacífico e vi ela virar marrom de esgoto na metade dos portos por onde passamos. Trinta anos depois, continuo sendo a mesma pessoa que não cala a boca quando o assunto é água. Só que agora, em vez de velejar, eu entrego código. 
 
-Eu quero dar partina na ideia do AguasPuras em Jurerê porque estou cansado de ver Florianópolis — e todas as outras cidades litorâneas — fingindo que os dados estão bons enquanto as praias fecham e os turistas vão embora em silêncio. 
+Eu quero dar partida no AguasPuras em Jurerê porque estou cansado de ver praias fecharem em Florianópolis — e em todas as outras cidades litorâneas — enquanto os turistas vão embora em silêncio. 
 
 Isso aqui não é um whitepaper. É o projeto com o qual sonho enquanto faço o que mais amo: estar na água.
 

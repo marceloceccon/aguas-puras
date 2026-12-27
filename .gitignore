@@ -52,3 +52,14 @@ pending/*.json
 
 
 .devcontainer/
+# observatory: source data, derived bundles, reports and proofs stay local.
+# The state agency's data carries no stated licence, so none of it is
+# committed until the agency has answered. Everything here is rebuilt by
+# the pipeline from the public source.
+/data/
+apps/observatorio/public/data/
+pipeline/**/__pycache__/
+*.pyc
+apps/observatorio/public/cards/
+apps/observatorio/out/
+apps/observatorio/shots/

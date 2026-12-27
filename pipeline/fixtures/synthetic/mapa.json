@@ -1,0 +1,86 @@
+[
+ {
+  "CODIGO": "00000000-0000-4000-8000-000000000001",
+  "MUNICIPIO_COD_IBGE": "0000000",
+  "MUNICIPIO": "Município Fictício",
+  "PONTO_NOME": "Ponto 01",
+  "BALNEARIO": "Praia Fictícia do Norte",
+  "LOCALIZACAO": "Em frente à Rua Um",
+  "LATITUDE": "-27.43000000",
+  "LONGITUDE": "-48.44800000",
+  "ULTIMA_COLETA": "2026-12-21",
+  "CONDICAO": "PRÓPRIO"
+ },
+ {
+  "CODIGO": "00000000-0000-4000-8000-000000000002",
+  "MUNICIPIO_COD_IBGE": "0000000",
+  "MUNICIPIO": "Município Fictício",
+  "PONTO_NOME": "Ponto 02",
+  "BALNEARIO": "Praia Fictícia do Norte",
+  "LOCALIZACAO": "Rua Dois, n°20, na foz do rio",
+  "LATITUDE": "-27.43600000",
+  "LONGITUDE": "-48.45000000",
+  "ULTIMA_COLETA": "2026-12-21",
+  "CONDICAO": "PRÓPRIO"
+ },
+ {
+  "CODIGO": "00000000-0000-4000-8000-000000000003",
+  "MUNICIPIO_COD_IBGE": "0000000",
+  "MUNICIPIO": "Município Fictício",
+  "PONTO_NOME": "Ponto 03",
+  "BALNEARIO": "Praia Fictícia do Leste",
+  "LOCALIZACAO": "Em frente à Rua Três",
+  "LATITUDE": "-27.57500000",
+  "LONGITUDE": "-48.42100000",
+  "ULTIMA_COLETA": "2026-12-21",
+  "CONDICAO": "PRÓPRIO"
+ },
+ {
+  "CODIGO": "00000000-0000-4000-8000-000000000004",
+  "MUNICIPIO_COD_IBGE": "0000000",
+  "MUNICIPIO": "Município Fictício",
+  "PONTO_NOME": "Ponto 04",
+  "BALNEARIO": "Lagoa Fictícia",
+  "LOCALIZACAO": "Rua Quatro, próximo ao trapiche",
+  "LATITUDE": "-27.60500000",
+  "LONGITUDE": "-48.46200000",
+  "ULTIMA_COLETA": "2026-12-21",
+  "CONDICAO": "PRÓPRIO"
+ },
+ {
+  "CODIGO": "00000000-0000-4000-8000-000000000005",
+  "MUNICIPIO_COD_IBGE": "0000000",
+  "MUNICIPIO": "Município Fictício",
+  "PONTO_NOME": "Ponto 05",
+  "BALNEARIO": "Praia Fictícia do Sul",
+  "LOCALIZACAO": "Em frente à Rua Cinco",
+  "LATITUDE": "-27.74800000",
+  "LONGITUDE": "-48.50800000",
+  "ULTIMA_COLETA": "2026-12-21",
+  "CONDICAO": "PRÓPRIO"
+ },
+ {
+  "CODIGO": "00000000-0000-4000-8000-000000000006",
+  "MUNICIPIO_COD_IBGE": "0000000",
+  "MUNICIPIO": "Município Fictício",
+  "PONTO_NOME": "Ponto 06",
+  "BALNEARIO": "Baía Fictícia",
+  "LOCALIZACAO": "Avenida Seis, próximo ao bolsão da CASAN",
+  "LATITUDE": "-27.58600000",
+  "LONGITUDE": "-48.54800000",
+  "ULTIMA_COLETA": "2026-12-21",
+  "CONDICAO": "PRÓPRIO"
+ },
+ {
+  "CODIGO": "00000000-0000-4000-8000-000000000007",
+  "MUNICIPIO_COD_IBGE": "0000000",
+  "MUNICIPIO": "Município Fictício",
+  "PONTO_NOME": "Ponto 07",
+  "BALNEARIO": "Praia Fictícia do Oeste",
+  "LOCALIZACAO": "Em frente à Rua Sete",
+  "LATITUDE": "-27.50200000",
+  "LONGITUDE": "-48.52100000",
+  "ULTIMA_COLETA": "2026-12-21",
+  "CONDICAO": "PRÓPRIO"
+ }
+]

@@ -2,7 +2,7 @@
 
 I’m Marcelo Ceccon — the guy who spent his teenage years on a 13-meter sailboat while my parents, Marçal and Eneida, took us around the world on Rapunzel. I’ve tasted clean ocean water at dawn in the middle of the Pacific and watched it turn brown with runoff in half the ports we hit. Thirty years later I’m still the same person who can’t shut up about water, except now I ship code instead of sails. 
 
-I want to built the idea for AguasPuras in Jurerê because I’m tired of watching Florianópolis — and every other coastal city — pretend the data is fine while the beaches close and the tourists quietly stop coming back. 
+I want to build AguasPuras in Jurerê because I’m tired of watching beaches close in Florianópolis — and in every other coastal city — while the tourists quietly stop coming back. 
 
 This isn’t a whitepaper. It’s the project I dream about while doing what I love, being in the water.
 

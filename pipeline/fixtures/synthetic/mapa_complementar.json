@@ -1,0 +1,14 @@
+[
+ {
+  "CODIGO": "00000000-0000-4000-8000-000000000008",
+  "MUNICIPIO_COD_IBGE": "0000000",
+  "MUNICIPIO": "Município Fictício",
+  "PONTO_NOME": "Ponto 08",
+  "BALNEARIO": "Praia Fictícia do Norte",
+  "LOCALIZACAO": "Rua Oito, na lagoa",
+  "LATITUDE": "-27.42500000",
+  "LONGITUDE": "-48.43800000",
+  "ULTIMA_COLETA": "2026-12-21",
+  "CONDICAO": "PRÓPRIO"
+ }
+]

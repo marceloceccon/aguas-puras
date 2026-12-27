@@ -1,0 +1,1303 @@
+[
+ {
+  "schema": 1,
+  "id": "f-f07682e3250b5873",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "08-praia-do-teste",
+   "label": "Ponto 08",
+   "beach": "Praia do Teste",
+   "listed": "main",
+   "location": "Rua Oito, em frente à praça",
+   "location_class": "praia"
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2003–2010",
+    "a": {
+     "k": 134,
+     "n": 353
+    },
+    "period_b": "2019–2026",
+    "b": {
+     "k": 40,
+     "n": 252
+    },
+    "limit": 800,
+    "direction": "down"
+   },
+   "text_pt": "No Ponto 08 (Praia do Teste), a parcela de coletas acima de 800 E. coli/100 mL foi de 38% (134 de 353) em 2003–2010 e de 16% (40 de 252) em 2019–2026."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A",
+    "k": 134,
+    "n": 353,
+    "rows": "point=08-praia-do-teste day=2003-01-01..2010-12-31"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B",
+    "k": 40,
+    "n": 252,
+    "rows": "point=08-praia-do-teste day=2019-01-01..2026-12-21"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 135,
+      "n": 353
+     },
+     "b": {
+      "k": 40,
+      "n": 252
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "era3_first_half": {
+      "k": 45,
+      "n": 175
+     },
+     "era3_second_half": {
+      "k": 39,
+      "n": 265
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": -2209,
+     "lo_bp": -3091,
+     "hi_bp": -1327,
+     "days_a": 318,
+     "days_b": 227
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-d47b3040a3f93878",
+  "type": "exceedance_run",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "08-praia-do-teste",
+   "label": "Ponto 08",
+   "beach": "Praia do Teste",
+   "listed": "main",
+   "location": "Rua Oito, em frente à praça",
+   "location_class": "praia"
+  },
+  "claim": {
+   "template": "exceedance_run.v1",
+   "params": {
+    "run": {
+     "k": 3,
+     "n": 5
+    },
+    "from_day": "2026-11-23",
+    "to_day": "2026-12-21",
+    "limit": 800,
+    "long_run": {
+     "k": 54,
+     "n": 416
+    }
+   },
+   "text_pt": "No Ponto 08 (Praia do Teste), 3 das últimas 5 coletas (de 23/11/2026 a 21/12/2026) ficaram acima de 800 E. coli/100 mL. No histórico do ponto, a parcela é de 13% (54 de 416)."
+  },
+  "evidence": [
+   {
+    "name": "run",
+    "what": "samples above 800 among the latest samples",
+    "k": 3,
+    "n": 5,
+    "rows": "point=08-praia-do-teste day=2026-11-23..2026-12-21"
+   },
+   {
+    "name": "long_run",
+    "what": "samples above 800 in the point's whole record",
+    "k": 54,
+    "n": 416,
+    "rows": "point=08-praia-do-teste"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "run": {
+      "k": 3,
+      "n": 5
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "alt_baseline",
+    "question": "Is this run unusual against the point's own long-run rate?",
+    "result": {
+     "long_run": {
+      "k": 54,
+      "n": 416
+     },
+     "tail_pm": 18
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-011e01070b1ac79a",
+  "type": "status_disagrees_with_latest_sample",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "12-praia-do-prototipo",
+   "label": "Ponto 12",
+   "beach": "Praia do Protótipo",
+   "listed": "main",
+   "location": "Final da Avenida Doze",
+   "location_class": "praia"
+  },
+  "claim": {
+   "template": "status_disagrees_with_latest_sample.v1",
+   "params": {
+    "status": "impropria",
+    "bulletin_day": "2026-12-22",
+    "latest_day": "2026-12-21",
+    "latest_value": 604,
+    "limit": 800,
+    "last5": {
+     "k": 4,
+     "n": 5
+    }
+   },
+   "text_pt": "No Ponto 12 (Praia do Protótipo), a condição oficial em vigor é IMPRÓPRIA (boletim de 22/12/2026). A coleta mais recente, de 21/12/2026, registrou 604 E. coli/100 mL, abaixo de 800. A condição resume as últimas cinco coletas (4 das últimas 5 ficaram acima de 800); uma coleta abaixo do limite não a altera sozinha."
+  },
+  "evidence": [
+   {
+    "name": "latest",
+    "what": "count of the latest sample, per 100 mL",
+    "rows": "point=12-praia-do-prototipo day=2026-12-21",
+    "value": 604
+   },
+   {
+    "name": "last5",
+    "what": "samples above 800 among the last five",
+    "k": 4,
+    "n": 5,
+    "rows": "point=12-praia-do-prototipo last=5"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "latest_value": 604,
+     "above_800": 0,
+     "at_or_above_800": 0
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-2cab61834cc1d603",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "city",
+   "point_id": null,
+   "label": null,
+   "beach": null,
+   "listed": null,
+   "location": null,
+   "location_class": null
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2014–2019",
+    "a": {
+     "k": 2807,
+     "n": 9581
+    },
+    "period_b": "2020–2026",
+    "b": {
+     "k": 5025,
+     "n": 12818
+    },
+    "limit": 800,
+    "direction": "up",
+    "panel": "fixed",
+    "panel_points": 50
+   },
+   "text_pt": "Em Município Fictício, no painel fixo de 50 pontos amostrados em todos os anos, a parcela de coletas acima de 800 E. coli/100 mL foi de 29,3% (2.807 de 9.581) em 2014–2019 e de 39,2% (5.025 de 12.818) em 2020–2026."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A, fixed panel",
+    "k": 2807,
+    "n": 9581,
+    "rows": "panel=fixed day=2014-01-01..2019-12-31"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B, fixed panel",
+    "k": 5025,
+    "n": 12818,
+    "rows": "panel=fixed day=2020-01-01..2026-12-21"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 2873,
+      "n": 9581
+     },
+     "b": {
+      "k": 5096,
+      "n": 12818
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "both_periods_in_era": 3,
+     "a": {
+      "k": 2807,
+      "n": 9581
+     },
+     "b": {
+      "k": 5025,
+      "n": 12818
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": 991,
+     "lo_bp": 679,
+     "hi_bp": 1302,
+     "days_a": 8623,
+     "days_b": 11536
+    },
+    "holds": true
+   },
+   {
+    "name": "fixed_panel",
+    "question": "Does the change hold on the points sampled in every year?",
+    "result": {
+     "panel_points": 50,
+     "a": {
+      "k": 2807,
+      "n": 9581
+     },
+     "b": {
+      "k": 5025,
+      "n": 12818
+     },
+     "all_points": {
+      "points_a": 52,
+      "points_b": 66,
+      "a": {
+       "k": 2989,
+       "n": 10065
+      },
+      "b": {
+       "k": 6411,
+       "n": 16871
+      }
+     }
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-ef5bce75177b802c",
+  "type": "source_revision",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "city",
+   "point_id": null,
+   "label": null,
+   "beach": null,
+   "listed": null,
+   "location": null,
+   "location_class": null
+  },
+  "claim": {
+   "template": "source_revision.v1",
+   "params": {
+    "previous_fetch": "2026-12-19",
+    "this_fetch": "2026-12-26",
+    "rows_changed": 36,
+    "rows_removed": 0,
+    "rows_compared": 33084
+   },
+   "text_pt": "Em Município Fictício, entre os downloads de 19/12/2026 e 26/12/2026, a fonte alterou 36 linhas que já havia publicado (de 33.084 comparadas) e removeu 0."
+  },
+  "evidence": [
+   {
+    "name": "changed",
+    "what": "rows published before whose content differs now",
+    "k": 36,
+    "n": 33084,
+    "rows": "fetch=2026-12-19 vs fetch=2026-12-26"
+   }
+  ],
+  "attacks": [],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-f354817205bba71c",
+  "type": "forecast_scored",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "city",
+   "point_id": null,
+   "label": null,
+   "beach": null,
+   "listed": null,
+   "location": null,
+   "location_class": null
+  },
+  "claim": {
+   "template": "forecast_scored.v1",
+   "params": {
+    "season": "2025/2026",
+    "sealed": "yes",
+    "forecasts": 2757,
+    "alerts": 740,
+    "model": {
+     "caught": {
+      "k": 293,
+      "n": 418
+     }
+    },
+    "baseline_name": "point_rate_updated",
+    "baseline": {
+     "caught": {
+      "k": 288,
+      "n": 418
+     }
+    }
+   },
+   "text_pt": "Em Município Fictício, na temporada 2025/2026, as previsões lacradas alertaram para 293 das 418 coletas acima de 800 E. coli/100 mL (70%), com 740 alertas em 2.757 previsões. A regra simples de comparação (taxa do ponto mantida atualizada) alertou para 288 das 418 (69%), com o mesmo número de alertas."
+  },
+  "evidence": [
+   {
+    "name": "model",
+    "what": "exceedances the sealed forecasts alerted for",
+    "k": 293,
+    "n": 418,
+    "rows": "sealed forecasts, season 2025/2026"
+   },
+   {
+    "name": "baseline",
+    "what": "exceedances the comparison rule alerted for",
+    "k": 288,
+    "n": 418,
+    "rows": "same sampling days"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "alt_baseline",
+    "question": "Is the comparison made against the strongest named baseline at the same number of alerts?",
+    "result": {
+     "alerts": 740,
+     "official_status": {
+      "k": 284,
+      "n": 418
+     },
+     "point_rate_updated": {
+      "k": 288,
+      "n": 418
+     },
+     "previous_sample": {
+      "k": 255,
+      "n": 418
+     },
+     "strongest": "point_rate_updated",
+     "diff_bp": 120,
+     "lo_bp": -880,
+     "hi_bp": 1119
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T3",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-3a3cd8a410b9b638",
+  "type": "lab_method_shift",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "city",
+   "point_id": null,
+   "label": null,
+   "beach": null,
+   "listed": null,
+   "location": null,
+   "location_class": null
+  },
+  "claim": {
+   "template": "lab_method_shift.v1",
+   "params": {
+    "from_month": "2013-11",
+    "floor_before": 230,
+    "floor_after": 10,
+    "at_floor_after": {
+     "k": 527,
+     "n": 2772
+    },
+    "distinct_values_before": 32,
+    "distinct_values_after": 398
+   },
+   "text_pt": "Em Município Fictício, a partir de 11/2013, os valores publicados mudam de caráter: o menor valor publicado passa de 230 para 10, 527 de 2.772 coletas dos dois anos seguintes valem exatamente 10, e o número de valores distintos por ano passa de 32 para 398. Os dados não dizem o motivo da mudança."
+  },
+  "evidence": [
+   {
+    "name": "at_floor",
+    "what": "samples equal to the new lowest value in the two years after the date",
+    "k": 527,
+    "n": 2772,
+    "rows": "day>=2013-11-01, two years"
+   }
+  ],
+  "attacks": [],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-62c75060f35807e6",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "01-praia-do-exemplo",
+   "label": "Ponto 01",
+   "beach": "Praia do Exemplo",
+   "listed": "main",
+   "location": "Em frente à Rua das Flores",
+   "location_class": "praia"
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2003–2010",
+    "a": {
+     "k": 179,
+     "n": 299
+    },
+    "period_b": "2019–2026",
+    "b": {
+     "k": 135,
+     "n": 409
+    },
+    "limit": 800,
+    "direction": "down"
+   },
+   "text_pt": "No Ponto 01 (Praia do Exemplo), a parcela de coletas acima de 800 E. coli/100 mL foi de 60% (179 de 299) em 2003–2010 e de 33% (135 de 409) em 2019–2026. O resultado é fruto do programa municipal de despoluição."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A",
+    "k": 179,
+    "n": 299,
+    "rows": "point=01-praia-do-exemplo day=2003-01-01..2010-12-31"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B",
+    "k": 135,
+    "n": 409,
+    "rows": "point=01-praia-do-exemplo day=2019-01-01..2026-12-21"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 182,
+      "n": 299
+     },
+     "b": {
+      "k": 139,
+      "n": 409
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "era3_first_half": {
+      "k": 88,
+      "n": 196
+     },
+     "era3_second_half": {
+      "k": 53,
+      "n": 167
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": -2686,
+     "lo_bp": -3621,
+     "hi_bp": -1751,
+     "days_a": 269,
+     "days_b": 368
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-18a1a0f268d8a2d6",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "07-praia-do-ensaio",
+   "label": "Ponto 07",
+   "beach": "Praia do Ensaio",
+   "listed": "main",
+   "location": "Em frente à Rua Sete",
+   "location_class": "praia"
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2005–2010",
+    "a": {
+     "k": 190,
+     "n": 414
+    },
+    "period_b": "2015–2026",
+    "b": {
+     "k": 286,
+     "n": 358
+    },
+    "limit": 800,
+    "direction": "up"
+   },
+   "text_pt": "No Ponto 07 (Praia do Ensaio), a parcela de coletas acima de 800 E. coli/100 mL foi de 46% (190 de 414) em 2005–2010 e de 80% (286 de 358) em 2015–2026. Em 2015–2026, quase nenhuma coleta ficou acima do limite."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A",
+    "k": 190,
+    "n": 414,
+    "rows": "point=07-praia-do-ensaio day=2005-01-01..2010-12-31"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B",
+    "k": 286,
+    "n": 358,
+    "rows": "point=07-praia-do-ensaio day=2015-01-01..2026-12-21"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 193,
+      "n": 414
+     },
+     "b": {
+      "k": 286,
+      "n": 358
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "era3_first_half": {
+      "k": 130,
+      "n": 202
+     },
+     "era3_second_half": {
+      "k": 146,
+      "n": 180
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": 3399,
+     "lo_bp": 2574,
+     "hi_bp": 4225,
+     "days_a": 373,
+     "days_b": 322
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-aab06a1e28e5bbf2",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "06-praia-da-maquete",
+   "label": "Ponto 06",
+   "beach": "Praia da Maquete",
+   "listed": "main",
+   "location": "Avenida Seis, altura do nº 120",
+   "location_class": "praia"
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2005–2010",
+    "a": {
+     "k": 233,
+     "n": 382
+    },
+    "period_b": "2015–2026",
+    "b": {
+     "k": 59,
+     "n": 227
+    },
+    "limit": 800,
+    "direction": "down"
+   },
+   "text_pt": "No Ponto 06 (Praia da Maquete), a parcela de coletas acima de 800 E. coli/100 mL foi de 61% (233 de 382) em 2005–2010 e de 26% (59 de 227) em 2015–2026. A contaminação da água diminuiu de fato entre os dois períodos."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A",
+    "k": 233,
+    "n": 382,
+    "rows": "point=06-praia-da-maquete day=2005-01-01..2010-12-31"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B",
+    "k": 59,
+    "n": 227,
+    "rows": "point=06-praia-da-maquete day=2015-01-01..2026-12-21"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 239,
+      "n": 382
+     },
+     "b": {
+      "k": 61,
+      "n": 227
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "era3_first_half": {
+      "k": 77,
+      "n": 288
+     },
+     "era3_second_half": {
+      "k": 50,
+      "n": 197
+     }
+    },
+    "holds": false
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": -3500,
+     "lo_bp": -4478,
+     "hi_bp": -2523,
+     "days_a": 344,
+     "days_b": 204
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-709b9aa477c0aef0",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "09-praia-inventada-do-norte",
+   "label": "Ponto 09",
+   "beach": "Praia Inventada do Norte",
+   "listed": "main",
+   "location": "Rua Dois, n° 20, na foz do rio",
+   "location_class": "foz"
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2005–2010",
+    "a": {
+     "k": 74,
+     "n": 245
+    },
+    "period_b": "2015–2026",
+    "b": {
+     "k": 385,
+     "n": 601
+    },
+    "limit": 800,
+    "direction": "up"
+   },
+   "text_pt": "Na Praia Inventada do Norte, a parcela de coletas acima de 800 E. coli/100 mL foi de 30% (74 de 245) em 2005–2010 e de 64% (385 de 601) em 2015–2026."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A",
+    "k": 74,
+    "n": 245,
+    "rows": "point=09-praia-inventada-do-norte day=2005-01-01..2010-12-31"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B",
+    "k": 385,
+    "n": 601,
+    "rows": "point=09-praia-inventada-do-norte day=2015-01-01..2026-12-21"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 79,
+      "n": 245
+     },
+     "b": {
+      "k": 388,
+      "n": 601
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "era3_first_half": {
+      "k": 81,
+      "n": 166
+     },
+     "era3_second_half": {
+      "k": 114,
+      "n": 175
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": 3386,
+     "lo_bp": 2487,
+     "hi_bp": 4285,
+     "days_a": 221,
+     "days_b": 541
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-5b21ad38e60ba0a1",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "city",
+   "point_id": null,
+   "label": null,
+   "beach": null,
+   "listed": null,
+   "location": null,
+   "location_class": null
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2003–2010",
+    "a": {
+     "k": 2630,
+     "n": 10075
+    },
+    "period_b": "2019–2026",
+    "b": {
+     "k": 5242,
+     "n": 16484
+    },
+    "limit": 800,
+    "direction": "up",
+    "panel": "all_points",
+    "points_a": 58,
+    "points_b": 81
+   },
+   "text_pt": "Em Município Fictício, no conjunto de todos os pontos monitorados (58 em 2003–2010, 81 em 2019–2026), a parcela de coletas acima de 800 E. coli/100 mL subiu de 26,1% (2.630 de 10.075) em 2003–2010 para 31,8% (5.242 de 16.484) em 2019–2026. A tendência da cidade é de piora."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A, every monitored point",
+    "k": 2630,
+    "n": 10075,
+    "rows": "panel=all day=2003–2010"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B, every monitored point",
+    "k": 5242,
+    "n": 16484,
+    "rows": "panel=all day=2019–2026"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 2739,
+      "n": 10075
+     },
+     "b": {
+      "k": 5327,
+      "n": 16484
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "era3_first_half": {
+      "k": 2188,
+      "n": 7482
+     },
+     "era3_second_half": {
+      "k": 2348,
+      "n": 7157
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": 570,
+     "lo_bp": 291,
+     "hi_bp": 849,
+     "days_a": 9068,
+     "days_b": 14836
+    },
+    "holds": true
+   },
+   {
+    "name": "fixed_panel",
+    "question": "Does the change hold on the points sampled in every year?",
+    "result": {
+     "panel_points": 35,
+     "a": {
+      "k": 2421,
+      "n": 9420
+     },
+     "b": {
+      "k": 3207,
+      "n": 12777
+     }
+    },
+    "holds": false
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-ff7c18f3100b0b84",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "12-praia-do-prototipo",
+   "label": "Ponto 12",
+   "beach": "Praia do Protótipo",
+   "listed": "main",
+   "location": "Rua Dois, n° 20, na foz do rio",
+   "location_class": "foz"
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2003–2010",
+    "a": {
+     "k": 3,
+     "n": 5
+    },
+    "period_b": "2019–2026",
+    "b": {
+     "k": 0,
+     "n": 7
+    },
+    "limit": 800,
+    "direction": "down"
+   },
+   "text_pt": "No Ponto 12 (Praia do Protótipo; ponto de coleta na foz de um rio, não representa a praia inteira), a parcela de coletas acima de 800 E. coli/100 mL foi de 60% (3 de 5) em 2003–2010 e de 0% (0 de 7) em 2019–2026. A queda é clara."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A",
+    "k": 3,
+    "n": 5,
+    "rows": "point=12-praia-do-prototipo period=2003–2010"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B",
+    "k": 0,
+    "n": 7,
+    "rows": "point=12-praia-do-prototipo period=2019–2026"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 3,
+      "n": 5
+     },
+     "b": {
+      "k": 0,
+      "n": 7
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "samples": 12
+    },
+    "holds": null,
+    "note": "Fewer than 30 samples inside one laboratory era; the split could not be run."
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": -6000,
+     "lo_bp": -10000,
+     "hi_bp": 3448,
+     "days_a": 5,
+     "days_b": 7
+    },
+    "holds": false
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-070c4cdcb11e0071",
+  "type": "rate_change_between_periods",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "04-praia-da-amostra",
+   "label": "Ponto 04",
+   "beach": "Praia da Amostra",
+   "listed": "main",
+   "location": "Final da Rua Quatro",
+   "location_class": "praia"
+  },
+  "claim": {
+   "template": "rate_change_between_periods.v1",
+   "params": {
+    "period_a": "2014–2019",
+    "a": {
+     "k": 127,
+     "n": 265
+    },
+    "period_b": "2020–2026",
+    "b": {
+     "k": 366,
+     "n": 416
+    },
+    "limit": 800,
+    "direction": "up"
+   },
+   "text_pt": "No Ponto 04 (Praia da Amostra), a parcela de coletas acima de 800 E. coli/100 mL foi de 48% (127 de 265) em 2014–2019 e de 88% (366 de 416) em 2020–2026. Não entre na água neste ponto."
+  },
+  "evidence": [
+   {
+    "name": "a",
+    "what": "samples above 800 in period A",
+    "k": 127,
+    "n": 265,
+    "rows": "point=04-praia-da-amostra day=2014-01-01..2019-12-31"
+   },
+   {
+    "name": "b",
+    "what": "samples above 800 in period B",
+    "k": 366,
+    "n": 416,
+    "rows": "point=04-praia-da-amostra day=2020-01-01..2026-12-21"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "a": {
+      "k": 128,
+      "n": 265
+     },
+     "b": {
+      "k": 367,
+      "n": 416
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "era_split",
+    "question": "Is the change present inside one laboratory era?",
+    "result": {
+     "both_periods_in_era": 3,
+     "a": {
+      "k": 127,
+      "n": 265
+     },
+     "b": {
+      "k": 366,
+      "n": 416
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "day_clustered_interval",
+    "question": "Interval for the difference, resampling sampling days",
+    "result": {
+     "diff_bp": 4006,
+     "lo_bp": 3124,
+     "hi_bp": 4887,
+     "days_a": 239,
+     "days_b": 374
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": false
+ },
+ {
+  "schema": 1,
+  "id": "f-00000000000000aa",
+  "type": "exceedance_run",
+  "generated_at": "2026-12-26",
+  "data_through": "2026-12-21",
+  "synthetic": true,
+  "subject": {
+   "scope": "point",
+   "point_id": "08-praia-do-teste",
+   "label": "Ponto 08",
+   "beach": "Praia do Teste",
+   "listed": "main",
+   "location": "Rua Oito, em frente à praça",
+   "location_class": "praia"
+  },
+  "claim": {
+   "template": "exceedance_run.v1",
+   "params": {
+    "run": {
+     "k": 3,
+     "n": 5
+    },
+    "from_day": "2026-11-23",
+    "to_day": "2026-12-21",
+    "limit": 800,
+    "long_run": {
+     "k": 54,
+     "n": 416
+    }
+   },
+   "text_pt": "No Ponto 08 (Praia do Teste), 3 das últimas 5 coletas (de 23/11/2026 a 21/12/2026) ficaram acima de 800 E. coli/100 mL. No histórico do ponto, a parcela é de 13% (54 de 416)."
+  },
+  "evidence": [
+   {
+    "name": "run",
+    "what": "samples above 800 among the latest samples",
+    "k": 3,
+    "n": 5,
+    "rows": "point=08-praia-do-teste day=2026-11-23..2026-12-21"
+   },
+   {
+    "name": "long_run",
+    "what": "samples above 800 in the point's whole record",
+    "k": 54,
+    "n": 416,
+    "rows": "point=08-praia-do-teste"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "ge_800_rule",
+    "question": "Does the claim survive reading the limit as 800 or more?",
+    "result": {
+     "run": {
+      "k": 3,
+      "n": 5
+     }
+    },
+    "holds": true
+   },
+   {
+    "name": "alt_baseline",
+    "question": "Is this run unusual against the point's own long-run rate?",
+    "result": {
+     "long_run": {
+      "k": 54,
+      "n": 416
+     },
+     "tail_pm": 18
+    },
+    "holds": true
+   }
+  ],
+  "tier": "T0",
+  "requires_human": true
+ }
+]

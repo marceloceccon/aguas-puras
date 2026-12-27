@@ -1,0 +1,23 @@
+{
+  "name": "@aguas/proof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Canonical records, Merkle trees, chained day manifests and timestamp tokens, with one verifier for the command line and the page.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "cli": "node src/cli.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "typescript": "^5.7.0",
+    "vitest": "4.1.12"
+  }
+}

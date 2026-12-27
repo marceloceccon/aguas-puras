@@ -1,5 +1,7 @@
 # Security Policy
 
+> **Read this first (26 December 2026).** This document describes how the April 2026 prototype was meant to be operated. Nothing is deployed, and the foundation, custody setup and staff roles it mentions do not exist. See the status section of [`README.md`](README.md).
+
 AguasPuras is open-source public-goods infrastructure. We want vulnerabilities
 reported, fixed, and disclosed cleanly.
 
@@ -24,7 +26,7 @@ auditor to look at the code.
 
 ### Contracts (`packages/contracts/`)
 
-- [ ] `forge test -vv` → all tests pass (currently 27/27).
+- [ ] `forge test -vv` → all tests pass.
 - [ ] `forge test --gas-report` → `publishSample` stays `< 150_000` gas.
 - [ ] `forge snapshot --check` → no silent gas regressions.
 - [ ] All externally-callable functions have explicit visibility (`external` /

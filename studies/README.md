@@ -1,12 +1,14 @@
 # /studies
 
-Versioned JSON studies that aggregate on-chain AguasPuras samples into
-human-readable findings.
+Versioned JSON studies for the prototype dashboard. Each file is one study;
+the schema lives in `apps/web/lib/types.ts::Study`.
 
-Each file is one study. The schema lives in `apps/web/lib/types.ts::Study`.
-Researchers can compose studies in the admin panel (`/admin` on the
-dashboard) and either save locally (dev) or download the JSON and commit
-it to this folder.
+**No study is published.** The only file this folder ever held was an example
+with invented readings and no samples behind it. It was removed on
+26 December 2026, because the dashboard rendered it as if it were a finding.
 
-Studies published here are read by the public dashboard at build / request
-time via server-component `fs` access — no external GitHub fetch.
+A study belongs here only when every number in it can be traced to
+measurements that exist, and after someone qualified has read it.
+
+The dashboard reads this folder through server-side `fs` access at build and
+request time. With the folder empty it shows "No studies published yet".
