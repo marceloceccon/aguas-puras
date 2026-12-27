@@ -9,14 +9,14 @@ A claim in this repository should have its measurement next to it. This page is 
 - **Results on invented data, in full.** The fixture and the reviewer's test cases are made up, so nothing about them needs to be held back.
 - **From the run on the agency's export, fingerprints only:** SHA-256 hashes, dates, how many forecasts were sealed and scored, and yes-or-no flags. No rate, no score, no count of samples and no sentence about the water, for a place or for the city.
 
-The results on the real record exist on the machine that computes them. They stay off this page until the agency and an independent scientist have seen them, which is rule 6 of the [design note](../observatorio/DESIGN.md). The fingerprints in section 3 are there so that anyone can check later that what gets published is what was computed on the date shown.
+The results on the real record exist on the machine that computes them. They stay off this page until the agency and an independent scientist have seen them, which is rule 6 of the [design note](../observatorio/DESIGN.md). The fingerprints in section 3 are there so that a file published later can be compared with them. That section says which of them a timestamp authority vouches for and which only this page's history does.
 
 ## At a glance
 
 | What the repository says | What was measured | Where it stands |
 |---|---|---|
 | A model reviewer can stop a bad sentence and leaves sound ones alone | 420 of 420 planted errors stopped; 0 of 60 sound findings stopped | Measured once, on errors that are easy to see. Section 1 |
-| The whole chain runs on invented data and gives the same numbers on any machine | 1,480 invented samples at 8 invented points, compared with a fresh run by a test | Holds while CI is green. Section 2 |
+| The whole chain runs on invented data and its numbers can be reproduced | 1,480 invented samples at 8 invented points, compared with a fresh run by a test | Holds while CI is green. Section 2 |
 | Forecasts are written down before the day they refer to | 616 forecasts sealed, 0 scored | They do not count toward the pass rule yet. Section 3 |
 | What was computed cannot be changed afterwards without it showing | 1 day sealed, the latest with 2 timestamp tokens | The daily public anchor is switched off. Section 3 |
 | A model forecasts better than simple rules | Nothing on real data is shown here | No claim is made. Section 4 |
@@ -46,7 +46,7 @@ What this does not show:
 
 - The planted errors are blatant, and they were written by this project. A subtle error, or one of a kind nobody thought to plant, is not measured.
 - The cases are invented and say so. A model may treat an obvious test differently from a real finding.
-- It is one model version, one set of instructions, one effort level and one seed. A change to any of them needs a new run, and the page will say so.
+- It is one model version, one set of instructions, one effort level and one seed. A change to any of them needs a new run. Nothing checks that for you: compare the model and the hash above with the ones in `packages/oversight`.
 - Zero misses in a class of 60 still leaves room for a miss rate of up to 6.0% in that class.
 - In some classes code stops part of the cases whatever the reviewer answers. The column shows how many, so the two safeguards are not counted as one.
 
@@ -54,7 +54,7 @@ Source: the harness's summary, SHA-256 `a0aaf165b534d1e891d5d3801a72a454cb1e9941
 
 ## 2. The whole chain on the invented fixture
 
-The fixture is 1,480 made-up samples at 8 made-up points, from 2010-01-04 to 2026-12-30. These numbers say nothing about any water. They show that the data contract, the audit, the simple rules, the models and the rain experiment compute, and that they compute the same thing everywhere: a test runs the chain again and fails if this section differs from the result.
+The fixture is 1,480 made-up samples at 8 made-up points, from 2010-01-04 to 2026-12-30. These numbers say nothing about any water. They show that the data contract, the audit, the simple rules, the models and the rain experiment compute, and that the result can be reproduced: a test runs the chain again, on the machine that writes this page and on the CI runner, and fails if this section differs from what it gets.
 
 Backtest: fit on 2003 to 2021 (990 samples), tested on 2022 to 2026 (450). Target: sample exceeds 800 E. coli per 100 mL. In the test years 42.0% (189 of 450) of the samples exceed. Every predictor raises the same number of alerts, 251, which is the number of alerts the official status raises in the same set of samples.
 
@@ -98,7 +98,19 @@ To get the same files, run `cd pipeline && python3 -m aguas audit --synthetic --
 
 ## 3. The run on the agency's export: fingerprints only
 
-The chain has been run on the public export, with data through 2026-12-21 (issue time 2026-12-26T20:34Z). Its results are not on this page. What is here commits to them: a file published later can be hashed and compared with this table. The files are the audit as it stands on the machine that ran it, so a later run replaces them here.
+The chain has been run on the public export, with data through 2026-12-21. Its results are not on this page. Two kinds of fingerprint are, and they are not equally strong.
+
+**Sealed and timestamped.** Each day the run closes a manifest: the hash of the day before and the root of one hash tree per kind of record (the samples read, the source snapshots, the forecasts and what the reviewer decided). A public authority then signs a standard RFC 3161 timestamp token over the manifest's hash, and the token is checked with OpenSSL. For these records someone other than this project vouches for the time.
+
+| Day | Manifest (SHA-256) | Timestamp tokens | Hash trees under it | Sealed at | Code |
+|---|---|---|---|---|---|
+| 2026-12-26 | `5f79231533e3b68c2b6a1004904e25647d99b8c1f17fd835a7b820207ddb8293` | 2 | forecast, review, sample, snapshot | 2026-12-26T20:38:52Z | `a39a15a` |
+
+A token shows the manifest existed at that time. It does not show that no other manifest was written. That takes a public place where every day can be listed, which is prepared and switched off, and a hash shown on this page is not that place: the page is written after the day, by a command someone runs.
+
+Forecasts: 616 sealed in 1 batch, 0 scored against a published result. Do they count toward the pass rule? No, for the reason above.
+
+**Hashed for this page only.** The files below are the audit as it stands on the machine that ran it (issue time 2026-12-26T20:34Z). No timestamp token covers them. The earliest date anyone can hold them to is the date of the commit that put their hashes here. The audit can be run again after a day is sealed, for instance when a sentence is reworded, so these files may be later than the sealed records and need not match them one for one.
 
 | Fingerprint (SHA-256) | |
 |---|---|
@@ -111,23 +123,13 @@ The chain has been run on the public export, with data through 2026-12-21 (issue
 | `audit/report.json` | `ffe1e30628b62d14fc63d4eefba47cc5188f35415a5f9629618b0ee1a9fd7080` |
 | `audit/scoreboard.json` | `8cb9f4a844b67ea36d9bb52529fc10cff2902302fa978df5adaa1393c03d476f` |
 
-Forecasts: 616 sealed in 1 batch, 0 scored against a published result. Do they count toward the pass rule? No. A forecast counts only when the day that holds it was anchored, before that day began, in a public place where every day can be listed. That anchor is prepared and switched off. A hash shown on this page is not that anchor: the page is written after the day, by a command someone runs.
-
-The proof log:
-
-| Day | Manifest (SHA-256) | Timestamp tokens | Hash trees under it | Code |
-|---|---|---|---|---|
-| 2026-12-26 | `5f79231533e3b68c2b6a1004904e25647d99b8c1f17fd835a7b820207ddb8293` | 2 | forecast, review, sample, snapshot | `a39a15a` |
-
-Each manifest holds the hash of the day before and the root of one hash tree per kind of record: the samples read, the source snapshots, the forecasts and what the reviewer decided. Each timestamp token is a standard RFC 3161 reply from a public authority, checked with OpenSSL. A token shows the manifest existed at that time. It does not show that no other manifest was written, which is what the switched-off anchor is for.
-
 ## 4. Not on this page
 
 - The backtest, the rain experiment and the audit on the real record.
 - What the reviewer did with the findings from the real record.
 - Any result for a named point.
 
-They are computed and kept, and section 3 commits to them. They are not public because nobody outside has read them yet.
+They are computed and kept, and section 3 holds their fingerprints. They are not public because nobody outside has read them yet.
 
 ## How this page is kept
 

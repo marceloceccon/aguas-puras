@@ -306,8 +306,9 @@ def render(results: dict) -> str:
     add("")
     add("The results on the real record exist on the machine that computes them. They stay off this page until "
         "the agency and an independent scientist have seen them, which is rule 6 of the "
-        "[design note](../observatorio/DESIGN.md). The fingerprints in section 3 are there so that anyone can check "
-        "later that what gets published is what was computed on the date shown.")
+        "[design note](../observatorio/DESIGN.md). The fingerprints in section 3 are there so that a file published "
+        "later can be compared with them. That section says which of them a timestamp authority vouches for and "
+        "which only this page's history does.")
     add("")
     add("## At a glance")
     add("")
@@ -320,7 +321,7 @@ def render(results: dict) -> str:
             "stopped | Measured once, on errors that are easy to see. Section 1 |")
     else:
         add("| A model reviewer can stop a bad sentence and leaves sound ones alone | Not measured yet | Section 1 |")
-    add(f"| The whole chain runs on invented data and gives the same numbers on any machine | {fx['record']['samples']:,} "
+    add(f"| The whole chain runs on invented data and its numbers can be reproduced | {fx['record']['samples']:,} "
         f"invented samples at {fx['record']['points']} invented points, compared with a fresh run by a test | "
         "Holds while CI is green. Section 2 |")
     if real:
@@ -376,7 +377,8 @@ def render(results: dict) -> str:
         add("- The cases are invented and say so. A model may treat an obvious test differently from a real "
             "finding.")
         add("- It is one model version, one set of instructions, one effort level and one seed. A change to any of "
-            "them needs a new run, and the page will say so.")
+            "them needs a new run. Nothing checks that for you: compare the model and the hash above with the "
+            "ones in `packages/oversight`.")
         add("- Zero misses in a class of 60 still leaves room for a miss rate of up to "
             f"{_bp(next(iter(cal['classes'].values()))['miss']['hi_bp'])} in that class.")
         add("- In some classes code stops part of the cases whatever the reviewer answers. The column shows how "
@@ -393,8 +395,9 @@ def render(results: dict) -> str:
     add("")
     add(f"The fixture is {rec['samples']:,} made-up samples at {rec['points']} made-up points, from {rec['first_day']} "
         f"to {rec['data_through']}. These numbers say nothing about any water. They show that the data contract, "
-        "the audit, the simple rules, the models and the rain experiment compute, and that they compute the same "
-        "thing everywhere: a test runs the chain again and fails if this section differs from the result.")
+        "the audit, the simple rules, the models and the rain experiment compute, and that the result can be "
+        "reproduced: a test runs the chain again, on the machine that writes this page and on the CI runner, and "
+        "fails if this section differs from what it gets.")
     add("")
     add(f"Backtest: fit on {bt['train_years'][0]} to {bt['train_years'][1]} ({bt['n_train']:,} samples), tested on "
         f"{bt['test_years'][0]} to {bt['test_years'][1]} ({bt['n_test']:,}). Target: {bt['target']}. In the test "
@@ -451,10 +454,35 @@ def render(results: dict) -> str:
         add("")
     else:
         f = real["forecasts"]
-        add(f"The chain has been run on the public export, with data through {real['data_through']} (issue time "
-            f"{real['generated_at']}). Its results are not on this page. What is here commits to them: a file "
-            "published later can be hashed and compared with this table. The files are the audit as it stands on "
-            "the machine that ran it, so a later run replaces them here.")
+        add(f"The chain has been run on the public export, with data through {real['data_through']}. Its results "
+            "are not on this page. Two kinds of fingerprint are, and they are not equally strong.")
+        add("")
+        add("**Sealed and timestamped.** Each day the run closes a manifest: the hash of the day before and the "
+            "root of one hash tree per kind of record (the samples read, the source snapshots, the forecasts and "
+            "what the reviewer decided). A public authority then signs a standard RFC 3161 timestamp token over "
+            "the manifest's hash, and the token is checked with OpenSSL. For these records someone other than "
+            "this project vouches for the time.")
+        add("")
+        add("| Day | Manifest (SHA-256) | Timestamp tokens | Hash trees under it | Sealed at | Code |")
+        add("|---|---|---|---|---|---|")
+        for d in real["proof_log"]:
+            add(f"| {d['day']} | `{d['manifest_sha256']}` | {d['timestamp_tokens']} | {', '.join(d['trees'])} | "
+                f"{d['created_at']} | `{d['code'][4:11]}` |")
+        add("")
+        add("A token shows the manifest existed at that time. It does not show that no other manifest was written. "
+            "That takes a public place where every day can be listed, which is prepared and switched off, and a "
+            "hash shown on this page is not that place: the page is written after the day, by a command someone "
+            "runs.")
+        add("")
+        add(f"Forecasts: {f['sealed']:,} sealed in {_n(f['batches'], 'batch', 'batches')}, {f['scored']} scored "
+            f"against a published result. Do they count toward the pass rule? "
+            f"{'Yes' if f['count_toward_pass_rule'] else 'No'}, for the reason above.")
+        add("")
+        add("**Hashed for this page only.** The files below are the audit as it stands on the machine that ran it "
+            f"(issue time {real['generated_at']}). No timestamp token covers them. The earliest date anyone can "
+            "hold them to is the date of the commit that put their hashes here. The audit can be run again after "
+            "a day is sealed, for instance when a sentence is reworded, so these files may be later than the "
+            "sealed records and need not match them one for one.")
         add("")
         add("| Fingerprint (SHA-256) | |")
         add("|---|---|")
@@ -465,27 +493,6 @@ def render(results: dict) -> str:
         for name, digest in real["files_sha256"].items():
             add(f"| `{name}` | `{digest}` |")
         add("")
-        add(f"Forecasts: {f['sealed']:,} sealed in {_n(f['batches'], 'batch', 'batches')}, {f['scored']} scored "
-            f"against a published result. Do they count toward the pass rule? "
-            f"{'Yes' if f['count_toward_pass_rule'] else 'No'}. A forecast counts only when the day that holds it "
-            "was anchored, before that day began, in a public place where every day can be listed. That anchor is "
-            "prepared and switched off. A hash shown on this page is not that anchor: the page is written after "
-            "the day, by a command someone runs.")
-        add("")
-        add("The proof log:")
-        add("")
-        add("| Day | Manifest (SHA-256) | Timestamp tokens | Hash trees under it | Code |")
-        add("|---|---|---|---|---|")
-        for d in real["proof_log"]:
-            add(f"| {d['day']} | `{d['manifest_sha256']}` | {d['timestamp_tokens']} | {', '.join(d['trees'])} | "
-                f"`{d['code'][4:11]}` |")
-        add("")
-        add("Each manifest holds the hash of the day before and the root of one hash tree per kind of record: the "
-            "samples read, the source snapshots, the forecasts and what the reviewer decided. Each timestamp token "
-            "is a standard RFC 3161 reply from a public authority, checked with OpenSSL. A token shows the manifest "
-            "existed at that time. It does not show that no other manifest was written, which is what the "
-            "switched-off anchor is for.")
-        add("")
 
     # ----- 4
     add("## 4. Not on this page")
@@ -494,8 +501,8 @@ def render(results: dict) -> str:
     add("- What the reviewer did with the findings from the real record.")
     add("- Any result for a named point.")
     add("")
-    add("They are computed and kept, and section 3 commits to them. They are not public because nobody outside has "
-        "read them yet.")
+    add("They are computed and kept, and section 3 holds their fingerprints. They are not public because nobody "
+        "outside has read them yet.")
     add("")
     add("## How this page is kept")
     add("")
