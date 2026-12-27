@@ -21,7 +21,13 @@ import { buildBeacons, buildDataTextures, buildRelief, buildRibbons, COLORS, WAL
 
 export type SceneData = { meta: Meta; points: Point[]; grids: Grids; terrain: Terrain | null; bounds: Bounds };
 export type SceneCallbacks = { onPick(id: string | null): void; onHover(id: string | null, x: number, y: number): void; onCompass(deg: number): void };
-export type SceneOptions = { quality: "auto" | "low" | "high"; reducedMotion: boolean };
+export type SceneOptions = {
+  quality: "auto" | "low" | "high";
+  reducedMotion: boolean;
+  /** True when nothing is laid over the canvas, as on a phone, where the panels sit around the scene:
+   *  the home view may then fill the whole frame. Asked again whenever the frame changes. */
+  clear?: () => boolean;
+};
 export type SceneHandle = {
   setWeek(week: number): void;
   setSelected(id: string | null, fly: boolean): void;
@@ -32,7 +38,7 @@ export type SceneHandle = {
 };
 
 type Pose = { target: THREE.Vector3; radius: number; polar: number; azimuth: number };
-type Tween = { from: Pose; to: Pose; start: number; seconds: number; then?: () => void };
+type Tween = { from: Pose; to: Pose; start: number; seconds: number; then?: () => void; home: boolean };
 
 const ease = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -108,16 +114,95 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
   let pointer: { x: number; y: number } | null = null;
   let pointerMoved = false;
   let down: { x: number; y: number } | null = null;
+  let fingers = 0;
+  let gesture = false; // more than one finger was down: a pinch or a two-finger drag, never a pick
+  let started = false;
+  let atHome = false; // the camera rests on the home view: a frame of another shape gets a home view of its own
   const viewport = new THREE.Vector2(1, 1);
   const lastCam = new THREE.Vector3(1e9, 0, 0);
   const center = new THREE.Vector3(0, 0, 0);
   const sceneRadius = Math.hypot(world.widthKm, world.heightKm) / 2;
 
+  // What the scene is about: every point, from the ground to the top of its record. Two ends per point,
+  // not the corners of a box around them all: a coast is a line, and the corners of its box are mostly sea.
+  const box = (() => {
+    const g = grounds.filter((v): v is THREE.Vector3 => v !== null);
+    if (g.length === 0) return null;
+    const xs = g.map((v) => v.x);
+    const zs = g.map((v) => v.z);
+    const [x0, x1, z0, z1] = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+    const ends: THREE.Vector3[] = [];
+    for (const v of g) ends.push(new THREE.Vector3(v.x, 0, v.z), new THREE.Vector3(v.x, WALL_HEIGHT_KM + 0.8, v.z));
+    return { ends, middle: new THREE.Vector3((x0 + x1) / 2, WALL_HEIGHT_KM * 0.3, (z0 + z1) / 2) };
+  })();
+  const probe = new THREE.PerspectiveCamera();
+  const ndc = new THREE.Vector3();
+
+  /** Where the points land in the frame, seen from a pose: their extent in normalised device coordinates. */
+  function frameOf(pose: Pose): { x0: number; x1: number; y0: number; y1: number; behind: boolean } {
+    probe.fov = camera.fov;
+    probe.aspect = camera.aspect;
+    probe.near = camera.near;
+    probe.far = camera.far;
+    probe.updateProjectionMatrix();
+    probe.position.setFromSphericalCoords(pose.radius, pose.polar, pose.azimuth).add(pose.target);
+    probe.lookAt(pose.target);
+    probe.updateMatrixWorld();
+    const out = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9, behind: false };
+    for (const c of box!.ends) {
+      ndc.copy(c).project(probe);
+      if (ndc.z > 1 || ndc.z < -1) out.behind = true;
+      out.x0 = Math.min(out.x0, ndc.x);
+      out.x1 = Math.max(out.x1, ndc.x);
+      out.y0 = Math.min(out.y0, ndc.y);
+      out.y1 = Math.max(out.y1, ndc.y);
+    }
+    return out;
+  }
+
+  /** The home view for a frame nothing floats over, as on a phone: the closest pose, at the home angles,
+   *  that keeps every point and the whole of its record inside the frame, centred. The wide-screen formula
+   *  below frames the terrain's window instead and leaves room for the panels that float over the scene. */
+  function fittedHome(polar: number, azimuth: number): Pose {
+    const margin = 0.09;
+    const pose: Pose = { target: box!.middle.clone(), radius: 100, polar, azimuth };
+    for (let round = 0; round < 4; round++) {
+      let lo = 4;
+      let hi = 900;
+      for (let i = 0; i < 26; i++) {
+        pose.radius = (lo + hi) / 2;
+        const f = frameOf(pose);
+        const fits = !f.behind && f.x0 >= -1 + margin && f.x1 <= 1 - margin && f.y0 >= -1 + margin && f.y1 <= 1 - margin;
+        if (fits) hi = pose.radius;
+        else lo = pose.radius;
+      }
+      pose.radius = hi;
+      // Slide the target so the points sit in the middle of the frame, then fit again: centred, they fit closer.
+      const f = frameOf(pose);
+      const cx = (f.x0 + f.x1) / 2;
+      const cy = (f.y0 + f.y1) / 2;
+      if (Math.abs(cx) < 0.01 && Math.abs(cy) < 0.01) break;
+      const halfV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * pose.radius;
+      const right = new THREE.Vector3().setFromMatrixColumn(probe.matrixWorld, 0);
+      const up = new THREE.Vector3().setFromMatrixColumn(probe.matrixWorld, 1);
+      pose.target.addScaledVector(right, cx * halfV * camera.aspect).addScaledVector(up, cy * halfV);
+    }
+    return pose;
+  }
+
   function homePose(): Pose {
+    const polar = THREE.MathUtils.degToRad(57);
+    const azimuth = THREE.MathUtils.degToRad(28);
+    if (box && opts.clear?.()) {
+      const pose = fittedHome(polar, azimuth);
+      controls.maxDistance = Math.max(260, pose.radius * 1.4);
+      return pose;
+    }
+    controls.maxDistance = 260;
     const v = THREE.MathUtils.degToRad(camera.fov);
     const h = 2 * Math.atan(Math.tan(v / 2) * camera.aspect);
     const radius = (sceneRadius / Math.sin(Math.min(v, h) / 2)) * (camera.aspect > 1 ? 0.56 : 0.74);
-    return { target: new THREE.Vector3(2.5, WALL_HEIGHT_KM * 0.3, 3), radius, polar: THREE.MathUtils.degToRad(57), azimuth: THREE.MathUtils.degToRad(28) };
+    return { target: new THREE.Vector3(2.5, WALL_HEIGHT_KM * 0.3, 3), radius, polar, azimuth };
   }
 
   function currentPose(): Pose {
@@ -133,18 +218,24 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
     dirty = true;
   }
 
-  function fly(to: Pose, seconds: number, then?: () => void): void {
+  /** The same pose, with its turn written as the short way round from another turn. */
+  function shortWay(to: Pose, fromAzimuth: number): Pose {
+    let d = to.azimuth - fromAzimuth;
+    d = ((d + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    return { ...to, azimuth: fromAzimuth + d };
+  }
+
+  function fly(to: Pose, seconds: number, then?: () => void, home = false): void {
+    atHome = false;
     if (opts.reducedMotion || seconds <= 0) {
       tween = null;
       applyPose(to);
+      atHome = home;
       then?.();
       return;
     }
     const from = currentPose();
-    // Turn the short way round.
-    let d = to.azimuth - from.azimuth;
-    d = ((d + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-    tween = { from, to: { ...to, azimuth: from.azimuth + d }, start: performance.now(), seconds, then };
+    tween = { from, to: shortWay(to, from.azimuth), start: performance.now(), seconds, then, home };
   }
 
   function pointPose(row: number): Pose | null {
@@ -181,14 +272,22 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
     ribbons.material.uniforms.uMinPx!.value = 4.5 * pixelRatio;
     beacons.material.uniforms.uSize!.value = 9 * pixelRatio;
     dirty = true;
+    // A phone turned on its side, or a window dragged to another shape: the home view is made for a frame,
+    // so a camera that rests on it, or is on its way to it, follows the frame. A camera the visitor has
+    // moved is theirs and stays where they put it.
+    if (atHome) applyPose(homePose());
+    else if (tween?.home) tween.to = shortWay(homePose(), tween.from.azimuth);
+    // Setting a size clears the canvas. Draw before the browser paints, or every change of size shows one
+    // empty frame: on a phone the scene's box changes size whenever a panel under it opens or closes.
+    if (started) draw();
   }
 
   const projected = new THREE.Vector3();
-  function nearest(x: number, y: number): number {
+  function nearest(x: number, y: number, reach = 20): number {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     let best = -1;
-    let bestD = 20 * 20;
+    let bestD = reach * reach;
     tops.forEach((t, i) => {
       if (!t) return;
       projected.copy(t).project(camera);
@@ -210,22 +309,39 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
   }
 
   // ---- input
+  // A finger has no hover: it would leave a label behind after every drag.
   const onMove = (e: PointerEvent) => {
+    if (e.pointerType === "touch") return;
     const r = canvas.getBoundingClientRect();
     pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
     pointerMoved = true;
   };
   const onDown = (e: PointerEvent) => {
+    fingers++;
+    if (fingers > 1) gesture = true;
     down = { x: e.clientX, y: e.clientY };
   };
   const onUp = (e: PointerEvent) => {
-    if (!down) return;
+    fingers = Math.max(0, fingers - 1);
+    const wasGesture = gesture;
+    if (fingers === 0) gesture = false;
+    if (!down || wasGesture) {
+      if (fingers === 0) down = null;
+      return;
+    }
+    const touch = e.pointerType === "touch";
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
     down = null;
-    if (moved > 6) return;
+    // A fingertip is wider than a cursor and less steady: a tap may wander further and may land further off.
+    if (moved > (touch ? 10 : 6)) return;
     const r = canvas.getBoundingClientRect();
-    const row = nearest(e.clientX - r.left, e.clientY - r.top);
+    const row = nearest(e.clientX - r.left, e.clientY - r.top, touch ? 28 : 20);
     cb.onPick(row >= 0 ? points[row]!.id : null);
+  };
+  const onCancel = () => {
+    fingers = 0;
+    gesture = false;
+    down = null;
   };
   const onLeave = () => {
     pointer = null;
@@ -239,14 +355,23 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointerup", onUp);
   canvas.addEventListener("pointerleave", onLeave);
-  controls.addEventListener("start", () => { tween = null; });
+  canvas.addEventListener("pointercancel", onCancel);
+  // A phone takes the graphics context away from a page in the background and gives it back later. The scene
+  // draws only when something changed, so coming back has to count as a change or the canvas stays empty.
+  const onRestored = () => { resize(); dirty = true; };
+  const onVisible = () => { if (!document.hidden) dirty = true; };
+  canvas.addEventListener("webglcontextrestored", onRestored);
+  document.addEventListener("visibilitychange", onVisible);
+  controls.addEventListener("start", () => { tween = null; atHome = false; });
   controls.addEventListener("change", () => { dirty = true; });
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
 
   resize();
   applyPose(homePose());
+  atHome = true;
   updateSun();
+  started = true;
 
   // ---- loop
   let raf = 0;
@@ -266,6 +391,7 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
       });
       if (t >= 1) {
         const then = tween.then;
+        atHome = tween.home;
         tween = null;
         then?.();
       }
@@ -300,7 +426,10 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
       canvas.style.cursor = row >= 0 ? "pointer" : "grab";
     }
 
-    if (!dirty) return;
+    if (dirty) draw();
+  };
+
+  function draw(): void {
     dirty = false;
 
     if (camera.position.distanceToSquared(lastCam) > 0.01) {
@@ -326,7 +455,7 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
 
     if (composer) composer.render();
     else renderer.render(scene, camera);
-  };
+  }
   raf = requestAnimationFrame(frame);
 
   return {
@@ -355,7 +484,7 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
       dirty = true;
     },
     flyHome() {
-      fly(homePose(), 1.4);
+      fly(homePose(), 1.4, undefined, true);
     },
     // The opening: from straight above, north up, down to the home view, while
     // the caller plays the years. If a point was asked for, land on it.
@@ -366,7 +495,7 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
         const row = landOn ? (rowOf.get(landOn) ?? -1) : -1;
         const pose = row >= 0 ? pointPose(row) : null;
         if (pose) fly(pose, 2.2);
-      });
+      }, true);
     },
     dispose() {
       disposed = true;
@@ -376,6 +505,9 @@ export function createScene(canvas: HTMLCanvasElement, data: SceneData, cb: Scen
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointerup", onUp);
       canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("pointercancel", onCancel);
+      canvas.removeEventListener("webglcontextrestored", onRestored);
+      document.removeEventListener("visibilitychange", onVisible);
       controls.dispose();
       relief.dispose();
       ribbons.dispose();
