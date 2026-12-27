@@ -13,13 +13,13 @@ The state environment agency (IMA-SC) publishes every bathing-water sample it ha
 3. **Data elements move only with data.** The camera and the light may move. Nothing is animated for atmosphere, and nothing is drawn that implies a cause.
 4. **Measured and modelled never mix silently.** Every row carries an evidence tier: T0 official laboratory, T1 own samples through an accredited laboratory, T2 own field screening, T3 model output.
 5. **A rate is never shown without its sample count**, and a replay marks where the laboratory method changed.
-6. **Nothing here is public before the agency and an independent scientist have seen it.**
+6. **Nothing about a place is public before the agency and an independent scientist have seen it.** Measurements of the project's own tools are public as preliminary, in [`docs/evals`](../evals/README.md).
 
 ## What is in this repository, and what is not
 
-In the repository: code, tests, a synthetic fixture with made-up names and values, hashes of the source files, and [`docs/evals`](../evals/README.md), the page of what has been measured. That page gives results on invented data in full. Of a run on the real export it gives fingerprints only: hashes, dates and how many forecasts were sealed.
+In the repository: code, tests, a synthetic fixture with made-up names and values, hashes of the source files, and [`docs/evals`](../evals/README.md), the page of what has been measured. That page gives results on invented data in full. Of a run on the real export it gives fingerprints (hashes, dates and how many forecasts were sealed) and three measurements of the project's own tools, marked preliminary: the margin of the pre-registered model over the strongest simple rule, the answers of the rain experiment, and how many findings the reviewer kept, downgraded and held. The margin is given without its sample counts, which is an exception to rule 5 that the page explains: the counts, like the way the official status scores, are for the agency to read first.
 
-Not in the repository: the agency's data, anything derived from it (bundles, share images, reports), and the baked city bathymetry. No licence is stated for those sources, so they stay on the machine that builds them until the owners have answered. `python3 -m aguas fetch` downloads the public export; `python3 -m aguas build` rebuilds everything from it. CI runs on the synthetic fixture only.
+Not in the repository: the agency's data, anything else derived from it (bundles, share images, reports, any result about a place or about the official status), and the baked city bathymetry. No licence is stated for those sources, so they stay on the machine that builds them until the owners have answered. `python3 -m aguas fetch` downloads the public export; `python3 -m aguas build` rebuilds everything from it. CI runs on the synthetic fixture only.
 
 ## Architecture
 

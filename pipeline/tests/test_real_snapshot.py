@@ -1,7 +1,7 @@
 """Regression on the agency's real exports: the audit must reproduce the numbers of the evidence scripts.
 
-Nothing derived from the agency's data is kept in this repository, so the
-expected values are read from `data/expected/real-2026-12-26.json`, which Git
+The audit's numbers on the agency's data are not kept in this repository, so
+the expected values are read from `data/expected/real-2026-12-26.json`, which Git
 ignores. The class is skipped, with the reason shown, when that file or the
 2026-12-26 snapshot of the exports is not on disk. Needs numpy.
 """
@@ -270,7 +270,7 @@ class RealSnapshot(unittest.TestCase):
 
 
 class NothingRealInTheRepository(unittest.TestCase):
-    """The expected file lists numbers that come from the agency's data; none may appear under pipeline/ or docs/."""
+    """The expected file lists counts that come from the agency's data; none may appear under pipeline/ or docs/."""
 
     @unittest.skipUnless(os.path.exists(EXPECTED), "data/expected/real-2026-12-26.json is not on disk")
     def test_distinctive_counts_are_not_in_the_code_or_the_documents(self):

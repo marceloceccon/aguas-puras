@@ -11,7 +11,7 @@ All notable changes to AguasPuras. Follows [Keep a Changelog](https://keepachang
 - `packages/oversight/`: a model reviewer that may block or downgrade a sentence and never write one, under a spending cap, measured against planted errors.
 - `apps/observatorio/`: the static site, with a 3D scene, a 2D map, a table and a page per sampling point, laid out for phones and desktops.
 - **CI** runs the whole chain on an invented fixture.
-- `docs/evals/`: the measurements behind what the repository claims, written by `python3 -m aguas evals`. The reviewer's test with planted errors and the chain on the invented fixture are given in full; the run on the real record is given as fingerprints only. A test fails when the page is behind the code.
+- `docs/evals/`: the measurements behind what the repository claims, written by `python3 -m aguas evals`. The reviewer's test with planted errors and the chain on the invented fixture are given in full; from the run on the real record it gives fingerprints and three results marked preliminary (the margin of the pre-registered model over the strongest simple rule, the answers of the rain experiment, the reviewer's counts), with nothing about a place and nothing on how the official status scores. A test fails when the page is behind the code.
 
 ### Corrected (2026-12-26)
 - **The READMEs now state only what exists.** The earlier text described a foundation, a laboratory, partners, a governance structure, projected benefits and a 2026 schedule in the present tense. None of it existed. Both READMEs were rewritten around a plain status section: what is in the repository, what is not, and the known gaps of the prototype.

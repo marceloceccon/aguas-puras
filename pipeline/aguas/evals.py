@@ -14,18 +14,33 @@ calibration  The reviewer measured with planted errors about an invented city.
              Read from the summary the harness in packages/oversight writes.
              That run needs a key and costs money, so when its file is not on
              disk the block already on the page is kept.
-real_run     The run on the agency's export, as fingerprints only. Kept the
-             same way when data/real is not on disk.
+real_run     The run on the agency's export: fingerprints, and a short list
+             of results marked preliminary. Kept the same way when data/real
+             is not on disk.
 
-The rule for the third block: of everything computed from the agency's export,
-only SHA-256 fingerprints, dates, how many forecasts were sealed and scored,
-and yes-or-no flags may reach this folder. No rate, no score, no count of
-samples and no sentence. `real_block` copies named keys and nothing else, and
-`check_real` refuses any value of another shape, so a field added to a report
-later cannot reach the page by accident.
+The rule for the third block. Of everything computed from the agency's export,
+two things may reach this folder.
+
+Fingerprints: SHA-256 hashes, dates, how many forecasts were sealed and
+scored, and yes-or-no flags.
+
+Three measurements of the project's own tools, under `results`, published as
+preliminary before the agency or a scientist has read them: the margin of the
+pre-registered model over the strongest simple rule, the two answers of the
+rain experiment, and how many findings the reviewer kept, downgraded, held and
+blocked.
+
+Nothing else. In particular: no recall level, for the model or for any rule,
+and not the name of the rule that does best. The official status is one of the
+four simple rules, so either would say how it scores, and that waits for the
+agency. No count of samples, no size of a rain effect, no sentence, nothing by
+place. `real_block` copies named keys and nothing else, and `check_real`
+refuses a key or a value outside the list, so a field added to a report later
+cannot reach the page by accident.
 """
 from __future__ import annotations
 
+import glob
 import hashlib
 import json
 import os
@@ -53,6 +68,9 @@ CAL_CLASS = ("planted", "reviewed", "caught", "missed", "reason_matched", "unava
              "meets_release_rule")
 RATE = ("k", "n", "rate_bp", "lo_bp", "hi_bp")
 MARGIN = ("diff_bp", "lo_bp", "hi_bp")
+REVIEW_STATES = ("published", "downgraded", "needs_human", "blocked", "review_unavailable")
+ANSWERS = ("yes", "partly", "no")
+RESAMPLED_BY = "sampling week"    # the page's wording about the interval assumes this unit
 
 
 # ---------- small helpers ----------
@@ -166,10 +184,69 @@ def calibration_block(path: str) -> dict | None:
     return out
 
 
-# ---------- block 3: the run on the agency's export, as fingerprints ----------
+# ---------- block 3: the run on the agency's export ----------
+
+def _reviews(real_dir: str, days: list[dict]) -> list[dict]:
+    """How many findings ended in each state, for each time the reviewer read the findings of this run.
+
+    `sealed_day` names the day whose sealed review records are this review, finding by finding. A review made
+    after the day was closed has none.
+    """
+    sealed = {}
+    for d in days:
+        path = os.path.join(real_dir, "proof", "days", d["day"], "records", "review.jsonl")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                rows = [json.loads(line) for line in fh if line.strip()]
+            sealed[d["day"]] = {r["finding"]: r["state"] for r in rows}
+    paths = [os.path.join(real_dir, "oversight", "published.json")]
+    paths += sorted(glob.glob(os.path.join(real_dir, "oversight-recheck-*", "published.json")))
+    out = []
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        pub = _read(path)
+        if pub.get("reviewer") in (None, "stub"):
+            continue
+        states = {f["finding"]["id"]: f["state"] for f in pub["findings"]}
+        states.update({w["finding_id"]: w["state"] for w in pub["withheld"]})
+        counts = {s: int(pub["counts"].get(s, 0)) for s in REVIEW_STATES}
+        if sum(counts.values()) != len(states) or set(pub["counts"]) - set(REVIEW_STATES):
+            raise ValueError(f"{path}: the counts are not the findings listed")
+        out.append({"generated_at": pub["generated_at"], "reviewer": pub["reviewer"],
+                    "sealed_day": next((day for day, s in sorted(sealed.items()) if s == states), None), **counts})
+    return sorted(out, key=lambda r: r["generated_at"])
+
+
+def real_results(real_dir: str, sb: dict, model_name: str, days: list[dict]) -> dict:
+    """The three measurements that are public as preliminary. The module's docstring says what stays out and why."""
+    from . import scoreboard
+
+    dev = sb["development"]
+    model = next((p for p in dev["predictors"] if p["id"] == model_name), None)
+    vs = ((model or {}).get("vs") or {}).get("strongest_baseline")
+    backtest = None
+    if vs is not None:
+        if dev["bootstrap"]["unit"] != RESAMPLED_BY:
+            raise ValueError(f"the interval is resampled by {dev['bootstrap']['unit']!r}; "
+                             f"the page says {RESAMPLED_BY!r}")
+        margin = _take(vs, MARGIN)
+        need = scoreboard.PASS_RECALL_MARGIN_BP
+        backtest = {"model": model_name, "train_years": list(dev["train_years"]), "test_years": list(dev["test_years"]),
+                    "resamples": dev["bootstrap"]["resamples"], "margin": margin, "pass_rule_margin_bp": need,
+                    "clears_bar": bool(margin["diff_bp"] >= need and margin["lo_bp"] > 0)}
+    rain = dev.get("rain_experiment") or {}
+    product = (rain.get("products") or {}).get(rain.get("primary_product"))
+    answers = None
+    if product and product["answer_sameday"] in ANSWERS and product["answer_advance"] in ANSWERS:
+        answers = {"product": rain["primary_product"], "answer_sameday": product["answer_sameday"],
+                   "answer_advance": product["answer_advance"]}
+    return {"status": "preliminary", "computed_on": sb["generated_at"][:10], "backtest": backtest, "rain": answers,
+            "reviews": _reviews(real_dir, days)}
+
 
 def real_block(real_dir: str) -> dict | None:
-    """Fingerprints, dates, the forecast tally and flags. Nothing else is copied from a real run."""
+    """Fingerprints, dates, the forecast tally, flags and the short list under `results`. Nothing else is copied."""
     need = [os.path.join(real_dir, "audit", "scoreboard.json"), os.path.join(real_dir, "audit", "model.json"),
             os.path.join(real_dir, "proof", "log.json")]
     if not all(os.path.exists(p) for p in need):
@@ -199,6 +276,7 @@ def real_block(real_dir: str) -> dict | None:
         "forecasts": {"sealed": sealed["forecasts"], "batches": sealed["batches"], "scored": sealed["scored"],
                       "count_toward_pass_rule": sealed["gate"]["counts"]},
         "proof_log": days,
+        "results": real_results(real_dir, sb, model["spec"]["name"], days),
     }
     check_real(block)
     return block
@@ -212,8 +290,60 @@ _REAL_INTS = {"sealed", "batches", "scored", "seq", "timestamp_tokens", "version
 _REAL_DATES = {"generated_at", "data_through", "fit_through", "created_at", "day"}
 
 
+_DAY = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
+_STAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z\Z")
+_REVIEWER = re.compile(r"[a-z][a-z0-9.-]*\Z")
+_PRODUCT = re.compile(r"[a-z][a-z0-9_]*\Z")
+
+
+def _int(value, lo: int, hi: int) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and lo <= value <= hi
+
+
+def _check_results(res, model_name: str) -> None:
+    """Raise unless `results` is the short list the module's docstring names, key for key."""
+    def need(ok, what):
+        if not ok:
+            raise ValueError(f"not allowed in the real-run block: results: {what}")
+
+    def keys(value, names, what):
+        need(isinstance(value, dict) and sorted(value) == sorted(names), f"{what} must hold exactly {sorted(names)}")
+
+    def years(value):
+        return isinstance(value, list) and len(value) == 2 and all(_int(y, 1990, 2100) for y in value)
+
+    keys(res, ("status", "computed_on", "backtest", "rain", "reviews"), "the block")
+    need(res["status"] == "preliminary", "the status must be 'preliminary'")
+    need(isinstance(res["computed_on"], str) and _DAY.match(res["computed_on"]), "computed_on must be a day")
+    bt = res["backtest"]
+    if bt is not None:
+        keys(bt, ("model", "train_years", "test_years", "resamples", "margin", "pass_rule_margin_bp", "clears_bar"),
+             "the backtest")
+        need(bt["model"] == model_name, "the backtest may name the pre-registered model and no other predictor")
+        need(years(bt["train_years"]) and years(bt["test_years"]), "the years")
+        need(_int(bt["resamples"], 1, 100_000) and _int(bt["pass_rule_margin_bp"], 0, 10_000),
+             "the backtest's settings")
+        keys(bt["margin"], MARGIN, "the margin")
+        need(all(_int(bt["margin"][k], -10_000, 10_000) for k in MARGIN), "the margin")
+        clears = bt["margin"]["diff_bp"] >= bt["pass_rule_margin_bp"] and bt["margin"]["lo_bp"] > 0
+        need(bt["clears_bar"] is clears, "clears_bar must follow from the margin")
+    rain = res["rain"]
+    if rain is not None:
+        keys(rain, ("product", "answer_sameday", "answer_advance"), "the rain experiment")
+        need(isinstance(rain["product"], str) and _PRODUCT.match(rain["product"]), "the rain product")
+        need(rain["answer_sameday"] in ANSWERS and rain["answer_advance"] in ANSWERS, "a rain answer")
+    need(isinstance(res["reviews"], list), "the reviews")
+    for r in res["reviews"]:
+        keys(r, ("generated_at", "reviewer", "sealed_day") + REVIEW_STATES, "a review")
+        need(isinstance(r["generated_at"], str) and _STAMP.match(r["generated_at"]), "a review's time")
+        need(isinstance(r["reviewer"], str) and _REVIEWER.match(r["reviewer"]), "a reviewer's name")
+        need(r["sealed_day"] is None or (isinstance(r["sealed_day"], str) and _DAY.match(r["sealed_day"])),
+             "a review's sealed day")
+        need(all(_int(r[s], 0, 100_000) for s in REVIEW_STATES), "a review's counts")
+
+
 def check_real(block) -> None:
-    """Raise unless every value in the real-run block is a fingerprint, a date, a forecast tally or a flag."""
+    """Raise unless the real-run block is fingerprints, dates, a forecast tally, flags and the short `results` list."""
     def bad(path, value):
         raise ValueError(f"not allowed in the real-run block: {path} = {value!r}")
 
@@ -237,7 +367,9 @@ def check_real(block) -> None:
         else:
             bad(path, value)
 
-    walk(block, "real_run", "")
+    walk({k: v for k, v in block.items() if k != "results"}, "real_run", "")
+    if block.get("results") is not None:
+        _check_results(block["results"], block["model"]["name"])
 
 
 # ---------- putting the page together ----------
@@ -277,6 +409,22 @@ def _n(count: int, one: str, many: str) -> str:
     return f"{count:,} {one if count == 1 else many}"
 
 
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+           "November", "December")
+
+
+def _day(iso: str) -> str:
+    """2026-12-26 as 26 December 2026."""
+    year, month, day = iso[:10].split("-")
+    return f"{int(day)} {_MONTHS[int(month) - 1]} {year}"
+
+
+def _disclaimer(res: dict) -> str:
+    return (f"> **Preliminary.** Computed by code on {_day(res['computed_on'])} and not yet read by the agency or by "
+            "an independent scientist. It may contain errors and it will change. It says nothing about the water at "
+            "any place, and the official classification is the agency's alone.")
+
+
 def render(results: dict) -> str:
     """The page, in Markdown, from the numbers alone."""
     fx, cal, real = results["fixture"], results.get("calibration"), results.get("real_run")
@@ -300,15 +448,18 @@ def render(results: dict) -> str:
     add("")
     add("- **Results on invented data, in full.** The fixture and the reviewer's test cases are made up, so "
         "nothing about them needs to be held back.")
-    add("- **From the run on the agency's export, fingerprints only:** SHA-256 hashes, dates, how many forecasts "
-        "were sealed and scored, and yes-or-no flags. No rate, no score, no count of samples and no sentence about "
-        "the water, for a place or for the city.")
+    add("- **From the run on the agency's export, fingerprints:** SHA-256 hashes, dates, how many forecasts were "
+        "sealed and scored, and yes-or-no flags. Section 4.")
+    add("- **From the same run, three measurements of this project's own tools, marked preliminary:** the "
+        "margin of the pre-registered model over the strongest simple rule, the two answers of the rain "
+        "experiment, and how many findings the reviewer kept, downgraded and held. Section 3.")
     add("")
-    add("The results on the real record exist on the machine that computes them. They stay off this page until "
-        "the agency and an independent scientist have seen them, which is rule 6 of the "
-        "[design note](../observatorio/DESIGN.md). The fingerprints in section 3 are there so that a file published "
-        "later can be compared with them. That section says which of them a timestamp authority vouches for and "
-        "which only this page's history does.")
+    add("Everything else computed from the real record stays on the machine that computes it until the agency and "
+        "an independent scientist have seen it. Rule 6 of the [design note](../observatorio/DESIGN.md) holds "
+        "anything about a place. This page also holds how the official status scores, the counts of samples and "
+        "every sentence the audit wrote; section 5 has the list. The fingerprints in section 4 are there so that a "
+        "file published later can be compared with them. That section says which of them a timestamp authority "
+        "vouches for and which only this page's history does.")
     add("")
     add("## At a glance")
     add("")
@@ -327,15 +478,32 @@ def render(results: dict) -> str:
     if real:
         f = real["forecasts"]
         add(f"| Forecasts are written down before the day they refer to | {_n(f['sealed'], 'forecast', 'forecasts')} "
-            f"sealed, {f['scored']} scored | They do not count toward the pass rule yet. Section 3 |")
+            f"sealed, {f['scored']} scored | They do not count toward the pass rule yet. Section 4 |")
         tokens = _n(real['proof_log'][-1]['timestamp_tokens'], 'timestamp token', 'timestamp tokens')
         add(f"| What was computed cannot be changed afterwards without it showing | "
             f"{_n(len(real['proof_log']), 'day', 'days')} sealed, the latest with {tokens} | The daily public anchor "
-            "is switched off. Section 3 |")
+            "is switched off. Section 4 |")
     else:
-        add("| Forecasts are written down before the day they refer to | No sealed day on record here | Section 3 |")
-    add("| A model forecasts better than simple rules | Nothing on real data is shown here | No claim is made. "
-        "Section 4 |")
+        add("| Forecasts are written down before the day they refer to | No sealed day on record here | Section 4 |")
+    res = (real or {}).get("results") or {}
+    if res.get("backtest"):
+        rb = res["backtest"]
+        m = rb["margin"]
+        side = "ahead of" if m["diff_bp"] >= 0 else "behind"
+        add(f"| A model forecasts better than simple rules | On past years of the real record the pre-registered "
+            f"model is {side} the strongest simple rule by {abs(m['diff_bp']) / 100:.1f} points of recall (95% "
+            f"interval {m['lo_bp'] / 100:+.1f} to {m['hi_bp'] / 100:+.1f}); the pass rule asks for "
+            f"{rb['pass_rule_margin_bp'] / 100:.0f} | {'Clears' if rb['clears_bar'] else 'Does not clear'} the bar. "
+            "Preliminary, and not the sealed experiment. Section 3 |")
+    else:
+        add("| A model forecasts better than simple rules | Nothing on real data is shown here | No claim is made. "
+            "Section 5 |")
+    if res.get("reviews"):
+        r0 = res["reviews"][0]
+        add(f"| Every finding is read by a reviewer before anyone sees it | {sum(r0[s] for s in REVIEW_STATES)} "
+            f"findings from the real record: {r0['published']} kept, {r0['downgraded']} downgraded to a lead, "
+            f"{r0['needs_human']} held for a person, {r0['blocked']} blocked | Preliminary. Nobody has checked the "
+            "decisions. Section 3 |")
     add("")
 
     # ----- 1
@@ -430,7 +598,8 @@ def render(results: dict) -> str:
     add(f"Findings handed to the reviewer: {fd['count']} ({kinds}), of which {fd['requires_human']} are marked for "
         "a person whatever the reviewer says.")
     add("")
-    add(f"Intervals use {fx['resamples']} resamples, enough to exercise the code and not to trust a bound.")
+    add(f"Intervals use {fx['resamples']} resamples, enough to exercise the code and not to trust a bound. A margin "
+        "is the mean over the resamples, and in each one the strongest simple rule is chosen again.")
     add("")
     fp = fx["fingerprints"]
     add("| Fingerprint (SHA-256) | |")
@@ -447,15 +616,146 @@ def render(results: dict) -> str:
     add("")
 
     # ----- 3
-    add("## 3. The run on the agency's export: fingerprints only")
+    add("## 3. First results on the real record (preliminary)")
+    add("")
+    if not res:
+        add("No result from a run on the real export is on record here.")
+        add("")
+    else:
+        add(_disclaimer(res))
+        add("")
+        add(f"These are three measurements of this project's own tools, taken on the agency's public export with "
+            f"data through {real['data_through']}. Everything else computed from that export stays off this page; "
+            "section 5 has the list.")
+        add("")
+        dated = ("How far to trust the date: the backtest and the rain experiment are read from the audit files "
+                 "hashed in section 4. No timestamp token covers those files, so the earliest date anyone can hold "
+                 "these two results to is the date of the commit that put them here.")
+        if any(r["sealed_day"] for r in res.get("reviews") or []):
+            dated += (" A review marked as sealed in the last table is different: its decisions are records of a "
+                      "sealed day.")
+        add(dated)
+        add("")
+
+        add("### The pre-registered model against the simple rules")
+        add("")
+        rb = res.get("backtest")
+        if not rb:
+            add("The margin could not be computed on this run.")
+            add("")
+        else:
+            m = rb["margin"]
+            scored = real["forecasts"]["scored"]
+            add("This is a backtest on past years, which the scoreboard calls development data. It is not the "
+                "experiment. The pass rule is decided on forecasts sealed before the day they refer to, over a whole "
+                "bathing season, and "
+                + ("none of those has been scored so far." if not scored
+                   else f"{scored:,} of those have been scored so far.")
+                + " The pre-registration also says that the test years below were looked at while the design was "
+                "written, and that nothing computed on them counts toward the pass rule.")
+            add("")
+            add("| | |")
+            add("|---|---|")
+            add(f"| Model | `{rb['model']}`, the one named in the pre-registration |")
+            add(f"| Fit on | {rb['train_years'][0]} to {rb['train_years'][1]} |")
+            add(f"| Tested on | {rb['test_years'][0]} to {rb['test_years'][1]} |")
+            add(f"| Recall of the model minus recall of the strongest simple rule, at the same number of alerts: the "
+                f"mean over {rb['resamples']:,} resamples of whole sampling weeks | {m['diff_bp'] / 100:+.1f} points |")
+            add(f"| 95% interval of those resamples | {m['lo_bp'] / 100:+.1f} to {m['hi_bp'] / 100:+.1f} points |")
+            add(f"| What the first criterion of the pass rule asks, of sealed forecasts | at least "
+                f"{rb['pass_rule_margin_bp'] / 100:.0f} points, with the lower bound above zero |")
+            verdict = "clears it" if rb["clears_bar"] else "does not clear it"
+            add(f"| Held against that bar, on these years | **{verdict}** |")
+            add("")
+            add(_disclaimer(res))
+            add("")
+            add("Recall is the share of the samples over the limit that had an alert raised for them. The simple "
+                "rules are the four named in the "
+                "[pre-registration](../../pipeline/experiment/PREREGISTRATION.md). In each resample the margin is "
+                "taken over whichever of them does best in that resample, at the number of alerts the official "
+                "status raises in it.")
+            add("")
+            add("The table gives the margin and leaves out the two recall levels and the name of the rule that does "
+                "best. The official status is one of the four rules, so a level or a name would say how the "
+                "official status scores, and that is for the agency to read first. The counts of samples behind the "
+                "margin are held as well: they would give the share of the city's samples that are over the limit. "
+                "That makes this table an exception to rule 5 of the design note, which asks for a sample count "
+                "next to every rate.")
+            add("")
+
+        add("### The rain experiment")
+        add("")
+        rr = res.get("rain")
+        if not rr:
+            add("The rain experiment was not run on this record.")
+            add("")
+        else:
+            add("The sampler writes down whether it rained. A forecast cannot use that note, because it is written "
+                "with the sample. The question: does a public rain record recover what the note adds to the model? "
+                f"With the `{rr['product']}` reanalysis:")
+            add("")
+            add(f"- rain up to and including the sampling day: **{rr['answer_sameday']}**;")
+            add(f"- rain up to the day before, which is all a forecast can use: **{rr['answer_advance']}**.")
+            add("")
+            add("\"Yes\" means three things together: the rain record adds recall, with the lower bound of its gain "
+                "above zero; what the note still adds on top of it cannot be told from zero; and it recovers at "
+                "least two thirds of what the note adds. \"Partly\" means it adds, and the note still adds more. "
+                "\"No\" means it does not add. The rule is `rain_verdict` in "
+                "[`pipeline/aguas/models.py`](../../pipeline/aguas/models.py). The sizes of the gains are not on "
+                "this page yet. Development data, like the table above.")
+            add("")
+
+        add("### What the reviewer did with the findings")
+        add("")
+        if not res.get("reviews"):
+            add("No review by a model is on record for this run.")
+            add("")
+        else:
+            add("The audit writes findings: sentences about the record, each with its evidence. A model reads every "
+                "one before anyone else does, and rules in code are applied to its answer. Section 1 measures that "
+                "reviewer on planted errors. This is what it did with the findings from the real record.")
+            add("")
+            add("| Review written at | Sealed | Reviewer | Findings | Kept | Downgraded to a lead | Held for a person | Blocked | No verdict |")
+            add("|---|---|---|---|---|---|---|---|---|")
+            for r in res["reviews"]:
+                where = f"yes, in the day {r['sealed_day']}" if r["sealed_day"] else "no"
+                add(f"| {r['generated_at']} | {where} | `{r['reviewer']}` | {sum(r[s] for s in REVIEW_STATES)} | "
+                    f"{r['published']} | {r['downgraded']} | {r['needs_human']} | {r['blocked']} | "
+                    f"{r['review_unavailable']} |")
+            add("")
+            add(_disclaimer(res))
+            add("")
+            add("- **Kept**: the reviewer answered that the sentence is supported and no rule objected. The code "
+                "calls this state `published`. Nothing has been published: no finding from the real record is on "
+                "this page or anywhere public, kept or not.")
+            add("- **Downgraded to a lead**: it may be shown only as something to look into, with the reason.")
+            add("- **Held for a person**: not shown. Some kinds of finding always need a person, and the sign-off "
+                "step is not built, so today they stay held.")
+            add("- **Blocked**: not shown.")
+            add("")
+            if any(r["sealed_day"] for r in res["reviews"]):
+                add("A sealed review is one whose decisions are the records under that day's `review` hash tree in "
+                    "section 4, finding by finding.")
+                add("")
+            if any(not r["sealed_day"] for r in res["reviews"]):
+                add("A review that is not sealed was written outside a sealed day, for instance after the audit was "
+                    "run again. It read the findings of its own run, which need not be the same set as another "
+                    "row's, and no timestamp covers it.")
+                add("")
+            add("These counts say what the reviewer did. They do not say it was right: nobody has compared its "
+                "decisions with a person's.")
+            add("")
+
+    # ----- 4
+    add("## 4. The run on the agency's export: fingerprints")
     add("")
     if not real:
         add("No run on the real export is on record here.")
         add("")
     else:
         f = real["forecasts"]
-        add(f"The chain has been run on the public export, with data through {real['data_through']}. Its results "
-            "are not on this page. Two kinds of fingerprint are, and they are not equally strong.")
+        add(f"The chain has been run on the public export, with data through {real['data_through']}. Two kinds of "
+            "fingerprint of that run are on this page, and they are not equally strong.")
         add("")
         add("**Sealed and timestamped.** Each day the run closes a manifest: the hash of the day before and the "
             "root of one hash tree per kind of record (the samples read, the source snapshots, the forecasts and "
@@ -494,20 +794,26 @@ def render(results: dict) -> str:
             add(f"| `{name}` | `{digest}` |")
         add("")
 
-    # ----- 4
-    add("## 4. Not on this page")
+    # ----- 5
+    add("## 5. Not on this page")
     add("")
-    add("- The backtest, the rain experiment and the audit on the real record.")
-    add("- What the reviewer did with the findings from the real record.")
+    add("From the run on the real record:")
+    add("")
+    add("- The recall of the model and of each simple rule, and which simple rule does best. The official status "
+        "is one of the rules, and how it scores is for the agency to read first.")
+    add("- The counts of samples behind any percentage. They would give the share of the city's samples that are "
+        "over the limit.")
+    add("- The sizes of the gains in the rain experiment.")
+    add("- The audit of the record, and the text of every finding.")
     add("- Any result for a named point.")
     add("")
-    add("They are computed and kept, and section 3 holds their fingerprints. They are not public because nobody "
-        "outside has read them yet.")
+    add("They are computed and kept, and section 4 holds the fingerprints of the files they are in. They are not "
+        "public because nobody outside has read them yet.")
     add("")
     add("## How this page is kept")
     add("")
     add("- `python3 -m aguas evals` rewrites this file and `results.json`. Section 2 is computed on the spot. "
-        "Sections 1 and 3 are read from the files of the latest runs when they are on the machine, and kept as "
+        "Sections 1, 3 and 4 are read from the files of the latest runs when they are on the machine, and kept as "
         "they are when they are not.")
     add("- `python3 -m aguas evals --check` fails when the page is behind the code. The pipeline's tests run the "
         "same check, so a change to the audit or the models cannot be merged with an old page.")

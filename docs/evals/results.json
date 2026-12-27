@@ -523,7 +523,57 @@
      }
     }
    }
-  ]
+  ],
+  "results": {
+   "backtest": {
+    "clears_bar": false,
+    "margin": {
+     "diff_bp": 141,
+     "hi_bp": 241,
+     "lo_bp": 35
+    },
+    "model": "logit_advance_updated",
+    "pass_rule_margin_bp": 500,
+    "resamples": 1000,
+    "test_years": [
+     2022,
+     2026
+    ],
+    "train_years": [
+     2003,
+     2021
+    ]
+   },
+   "computed_on": "2026-12-26",
+   "rain": {
+    "answer_advance": "partly",
+    "answer_sameday": "yes",
+    "product": "era5"
+   },
+   "reviews": [
+    {
+     "blocked": 0,
+     "downgraded": 17,
+     "generated_at": "2026-12-26T20:38:51Z",
+     "needs_human": 5,
+     "published": 11,
+     "review_unavailable": 0,
+     "reviewer": "claude-fable-5-2",
+     "sealed_day": "2026-12-26"
+    },
+    {
+     "blocked": 0,
+     "downgraded": 16,
+     "generated_at": "2026-12-26T20:52:22Z",
+     "needs_human": 5,
+     "published": 12,
+     "review_unavailable": 0,
+     "reviewer": "claude-fable-5-2",
+     "sealed_day": null
+    }
+   ],
+   "status": "preliminary"
+  }
  },
  "schema": 1
 }

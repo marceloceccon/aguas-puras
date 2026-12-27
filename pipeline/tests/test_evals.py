@@ -21,13 +21,55 @@ def write(path, value):
         json.dump(value, fh)
 
 
+def jsonl(path, rows):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        for row in rows:
+            fh.write(json.dumps(row) + "\n")
+
+
+# the states of twelve invented findings, as a review that was sealed with the day left them
+REVIEWED = {f"f-{i:02d}": state for i, state in enumerate(
+    ["published"] * 6 + ["downgraded"] * 3 + ["needs_human"] * 2 + ["blocked"])}
+
+
+def review_summary(path, states, at):
+    """What the reviewer writes next to the findings: the ones that may be shown in full, the others as an id."""
+    shown = ("published", "downgraded")
+    counts = {state: sum(1 for s in states.values() if s == state)
+              for state in ("published", "downgraded", "blocked", "needs_human", "review_unavailable")}
+    write(path, {"schema": 1, "generated_at": at, "reviewer": "some-model-1", "counts": counts, "notes_withheld": 4,
+                 "findings": [{"finding": {"id": i, "claim": {"text_pt": "No Ponto 07, 55%."}}, "state": s,
+                               "verdict": {"notes": "a note written by the reviewer"}}
+                              for i, s in states.items() if s in shown],
+                 "withheld": [{"finding_id": i, "state": s, "type": "exceedance_run", "reason_codes": ["thin_evidence"]}
+                              for i, s in states.items() if s not in shown]})
+
+
 def real_run(root, *, synthetic=False, kind="real"):
     """A folder shaped like a run on the real export, with the kind of content that must never leave it."""
+    gain = {"diff_bp": 345, "lo_bp": 123, "hi_bp": 567}
     write(os.path.join(root, "audit", "scoreboard.json"), {
         "synthetic": synthetic, "generated_at": "2026-12-26T20:34Z", "data_through": "2026-12-21",
         "preregistration_sha256": HEX,
-        "development": {"exceedances": {"k": 1234, "n": 5678}, "prior_rate_pm": 111,
-                        "predictors": [{"id": "official_status", "recall": {"k": 987, "n": 1234}}]},
+        "development": {
+            "exceedances": {"k": 1234, "n": 5678}, "prior_rate_pm": 111, "n_train": 8642, "n_test": 5678,
+            "train_years": [2003, 2021], "test_years": [2022, 2026], "strongest_baseline": "rate_ewma",
+            "bootstrap": {"unit": "sampling week", "resamples": 300, "seed": 1},
+            "predictors": [
+                {"id": "official_status", "kind": "rule", "recall": {"k": 987, "n": 1234}},
+                {"id": "rate_ewma", "kind": "rate", "recall": {"k": 1001, "n": 1234}},
+                {"id": "logit_notes", "kind": "model", "recall": {"k": 1099, "n": 1234},
+                 "vs": {"strongest_baseline": {"diff_bp": 794, "lo_bp": 402, "hi_bp": 915}}},
+                {"id": "logit_advance_updated", "kind": "model", "recall": {"k": 1033, "n": 1234},
+                 "vs": {"strongest_baseline": {"diff_bp": 260, "lo_bp": -40, "hi_bp": 530,
+                                               "ge_500bp": {"k": 21, "n": 300}, "le_0": {"k": 17, "n": 300}}}}],
+            "rain_experiment": {
+                "primary_product": "era5", "text_pt": "Com a chuva do dia, a reanálise acrescenta 3,4 pontos.",
+                "products": {"era5": {"note_gain": gain, "reanalysis_sameday_gain": gain,
+                                      "reanalysis_advance_gain": gain, "answer_sameday": "yes",
+                                      "answer_advance": "partly"},
+                             "best": {"answer_sameday": "no", "answer_advance": "no"}}}},
         "sealed": {"forecasts": 70, "batches": 1, "scored": 0, "frozen_sha256": "sha256:" + HEX,
                    "gate": {"counts": False, "why": "a sentence written by the pipeline"},
                    "strata": {"chronic": {"scored": 0}}}})
@@ -43,17 +85,30 @@ def real_run(root, *, synthetic=False, kind="real"):
     write(os.path.join(root, "proof", "days", "2026-12-26", "manifest.json"), {
         "code": "git:" + "c" * 40, "created_at": "2026-12-26T20:38:52Z", "day": "2026-12-26", "kind": kind,
         "prev": None, "seq": 0, "trees": {"forecast": {"n": 70, "root": HEX}, "sample": {"n": 9876, "root": HEX}}})
+    # two reviews: the one whose decisions were sealed with the day, and a later one of a later run of the audit
+    jsonl(os.path.join(root, "proof", "days", "2026-12-26", "records", "review.jsonl"),
+          [{"type": "review", "finding": i, "state": s, "reasons": ["a reason"]} for i, s in REVIEWED.items()])
+    review_summary(os.path.join(root, "oversight", "published.json"), REVIEWED, "2026-12-26T20:38:51Z")
+    later = dict(REVIEWED, **{"f-06": "published", "f-99": REVIEWED["f-00"]})
+    del later["f-00"]
+    review_summary(os.path.join(root, "oversight-recheck-2026-12-26", "published.json"), later, "2026-12-26T20:52:22Z")
     return root
 
 
 class RealRun(unittest.TestCase):
-    """Of a run on the agency's export, only fingerprints, dates, the forecast tally and flags may be copied."""
+    """Of a run on the agency's export, fingerprints and a short list of preliminary results may be copied."""
 
-    def test_nothing_but_fingerprints_dates_the_forecast_tally_and_flags(self):
+    def test_nothing_but_fingerprints_dates_the_forecast_tally_flags_and_the_short_list(self):
         block = evals.real_block(real_run(helpers.tmpdir()))
         text = json.dumps(block)
         for leak in (POINT, "praia", "chronic", "official_status", "1234", "5678", "987", "111", "777", "4321",
-                     "9876", "Ponto", "a sentence written by the pipeline", "features", "w800"):
+                     "9876", "Ponto", "a sentence written by the pipeline", "features", "w800",
+                     # how any rule scores, which rule does best, the recall of the model, the samples behind them
+                     "rate_ewma", "strongest", "recall", "1001", "1033", "8642", "logit_notes", "794",
+                     # the sizes in the rain experiment, the other product, the pipeline's sentence about it
+                     "345", "123", "567", "best", "acrescenta",
+                     # what a finding says, what the reviewer wrote about it, which finding ended where
+                     "a note written by the reviewer", "thin_evidence", "exceedance_run", "f-0", "a reason"):
             self.assertNotIn(leak, text, leak)
         self.assertEqual(block["forecasts"], {"sealed": 70, "batches": 1, "scored": 0, "count_toward_pass_rule": False})
         self.assertEqual(block["frozen_values_sha256"], HEX)                 # the prefix is dropped
@@ -61,6 +116,76 @@ class RealRun(unittest.TestCase):
         day = block["proof_log"][0]
         self.assertEqual(day["trees"]["sample"], {"root_sha256": HEX})                 # no count of samples
         self.assertEqual((day["manifest_sha256"], day["timestamp_tokens"], day["previous_sha256"]), (HEX, 2, None))
+
+    def test_the_short_list_is_the_margin_the_rain_answers_and_the_review_counts(self):
+        res = evals.real_block(real_run(helpers.tmpdir()))["results"]
+        self.assertEqual(sorted(res), ["backtest", "computed_on", "rain", "reviews", "status"])
+        self.assertEqual((res["status"], res["computed_on"]), ("preliminary", "2026-12-26"))
+        self.assertEqual(res["backtest"], {
+            "model": "logit_advance_updated", "train_years": [2003, 2021], "test_years": [2022, 2026],
+            "resamples": 300, "margin": {"diff_bp": 260, "lo_bp": -40, "hi_bp": 530}, "pass_rule_margin_bp": 500,
+            "clears_bar": False})
+        self.assertEqual(res["rain"], {"product": "era5", "answer_sameday": "yes", "answer_advance": "partly"})
+        first, second = res["reviews"]
+        counts = ("published", "downgraded", "needs_human", "blocked", "review_unavailable")
+        self.assertEqual([first[c] for c in counts], [6, 3, 2, 1, 0])
+        self.assertEqual([second[c] for c in counts], [7, 2, 2, 1, 0])
+        self.assertEqual((first["generated_at"], first["reviewer"]), ("2026-12-26T20:38:51Z", "some-model-1"))
+        # only the review whose decisions are the sealed records, finding by finding, is tied to the day
+        self.assertEqual((first["sealed_day"], second["sealed_day"]), ("2026-12-26", None))
+
+    def test_a_review_by_the_stub_is_not_a_measurement(self):
+        root = real_run(helpers.tmpdir())
+        for folder in ("oversight", "oversight-recheck-2026-12-26"):
+            path = os.path.join(root, folder, "published.json")
+            with open(path, encoding="utf-8") as fh:
+                pub = json.load(fh)
+            write(path, dict(pub, reviewer="stub"))
+        self.assertEqual(evals.real_block(root)["results"]["reviews"], [])
+
+    def test_a_run_without_the_margin_or_the_rain_says_so(self):
+        root = real_run(helpers.tmpdir())
+        path = os.path.join(root, "audit", "scoreboard.json")
+        with open(path, encoding="utf-8") as fh:
+            sb = json.load(fh)
+        del sb["development"]["predictors"][-1]["vs"]
+        sb["development"]["rain_experiment"]["products"]["era5"]["answer_advance"] = "not_run"
+        write(path, sb)
+        block = evals.real_block(root)
+        self.assertIsNone(block["results"]["backtest"])
+        self.assertIsNone(block["results"]["rain"])
+        page = evals.render({"generated": "2026-12-27", "fixture": evals.fixture_block(), "calibration": None,
+                             "real_run": block})
+        self.assertIn("The margin could not be computed on this run.", page)
+        self.assertIn("The rain experiment was not run on this record.", page)
+        self.assertNotIn("None", page)
+
+    def test_the_check_refuses_anything_added_to_the_short_list(self):
+        good = evals.real_block(real_run(helpers.tmpdir()))
+        evals.check_real(good)
+        for path, value in (
+                (("status",), "final"), (("computed_on",), "yesterday"), (("note",), "the official status misses"),
+                (("backtest", "model"), "logit_notes"), (("backtest", "model"), "official_status"),
+                (("backtest", "strongest_simple_rule"), "rate_ewma"), (("backtest", "model_recall_bp"), 7280),
+                (("backtest", "n_test"), 5678), (("backtest", "clears_bar"), True),
+                (("backtest", "margin", "diff_bp"), 2.6), (("backtest", "margin", "weeks"), 480),
+                (("backtest", "train_years"), [2003, 2021, 8642]),
+                (("rain", "answer_advance"), "nearly"), (("rain", "sameday_gain"), {"diff_bp": 345}),
+                (("rain", "product"), "the best of three"),
+                (("reviews", 0, "reviewer"), "a model, on Ponto 07"), (("reviews", 0, "published"), -1),
+                (("reviews", 0, "finding"), "f-00"), (("reviews", 0, "sealed_day"), "the day before"),
+                (("reviews", 0, "generated_at"), "2026-12-26")):
+            bad = copy.deepcopy(good)
+            at = bad["results"]
+            for step in path[:-1]:
+                at = at[step]
+            at[path[-1]] = value
+            with self.assertRaises(ValueError, msg=str(path)):
+                evals.check_real(bad)
+        bad = copy.deepcopy(good)
+        bad["results"]["reviews"].append("a sentence")
+        with self.assertRaises(ValueError):
+            evals.check_real(bad)
 
     def test_the_check_refuses_a_rate_a_float_and_a_sentence(self):
         good = evals.real_block(real_run(helpers.tmpdir()))
@@ -175,12 +300,36 @@ class Page(unittest.TestCase):
         bare = evals.render(self.build(None, calibration_path=None, real_dir=None))
         for page in (full, bare):
             for heading in ("# Evals: what has been measured", "## 1. The reviewer", "## 2. The whole chain",
-                            "## 3. The run on the agency's export", "## 4. Not on this page"):
+                            "## 3. First results on the real record (preliminary)",
+                            "## 4. The run on the agency's export: fingerprints", "## 5. Not on this page"):
                 self.assertIn(heading, page)
             self.assertNotIn("None", page)
         self.assertIn("some-model-1", full)
         self.assertIn("No calibration run is on record", bare)
+        self.assertIn("No result from a run on the real export is on record", bare)
         self.assertIn("No run on the real export is on record", bare)
+
+    def test_every_result_from_the_real_record_carries_the_disclaimer(self):
+        page = evals.render(self.build({"real_run": self.real}, calibration_path=None, real_dir=None))
+        section = page.split("## 3. First results on the real record (preliminary)")[1].split("\n## 4. ")[0]
+        disclaimer = ("> **Preliminary.** Computed by code on 26 December 2026 and not yet read by the agency or by an "
+                      "independent scientist. It may contain errors and it will change. It says nothing about the "
+                      "water at any place, and the official classification is the agency's alone.")
+        self.assertEqual(section.count(disclaimer), 3)                 # on top, and under each of the two tables
+        self.assertIn("| +2.6 points |", section)
+        self.assertIn("| 95% interval of those resamples | -0.4 to +5.3 points |", section)
+        self.assertIn("**does not clear it**", section)
+        self.assertIn("| 2026-12-26T20:38:51Z | yes, in the day 2026-12-26 | `some-model-1` | 12 | 6 | 3 | 2 | 1 | 0 |",
+                      section)
+        self.assertIn("| 2026-12-26T20:52:22Z | no | `some-model-1` | 12 | 7 | 2 | 2 | 1 | 0 |", section)
+        for held in ("rate_ewma", "official_status", "%"):                 # no rule's name and no level
+            self.assertNotIn(held, section.replace("95% interval", ""), held)
+
+    def test_a_page_from_before_the_short_list_still_renders(self):
+        older = {k: v for k, v in self.real.items() if k != "results"}
+        page = evals.render(self.build({"real_run": older}, calibration_path=None, real_dir=None))
+        self.assertIn("No result from a run on the real export is on record", page)
+        self.assertIn("Nothing on real data is shown here", page)
 
     def test_writing_and_checking_agree(self):
         out = helpers.tmpdir()
@@ -203,11 +352,32 @@ class CommittedPage(unittest.TestCase):
     def test_the_page_is_not_behind_the_code(self):
         self.assertEqual(evals.check(evals.OUT), [], "run `python3 -m aguas evals` and commit docs/evals")
 
-    def test_the_real_run_on_the_page_is_fingerprints_only(self):
+    def results(self):
         with open(os.path.join(evals.OUT, "results.json"), encoding="utf-8") as fh:
-            results = json.load(fh)
+            return json.load(fh)
+
+    def test_the_real_run_on_the_page_holds_nothing_outside_the_list(self):
+        results = self.results()
         if results.get("real_run") is not None:
             evals.check_real(results["real_run"])
+
+    def test_a_machine_without_the_real_run_keeps_what_the_page_holds(self):
+        """CI has no data/real and no calibration file: writing the page there must change nothing."""
+        results = self.results()
+        with mock.patch.object(evals, "fixture_block", return_value=results["fixture"]):
+            again = evals.build(results, generated=results["generated"], calibration_path=None, real_dir=None)
+        self.assertEqual(evals.dumps(again), evals.dumps(results))
+        self.assertEqual(evals.render(again), evals._text(os.path.join(evals.OUT, "README.md")))
+
+    def test_the_section_on_the_real_record_names_no_rule_and_no_level(self):
+        """How the official status scores is held: no rule's name and no percentage in the real-record sections."""
+        page = evals._text(os.path.join(evals.OUT, "README.md"))
+        if "## 3. First results on the real record (preliminary)" not in page:
+            self.skipTest("the page holds no result from the real record")
+        section = page.split("## 3. First results on the real record (preliminary)")[1].split("\n## 5. ")[0]
+        for held in ("official_status", "previous_sample", "rate_updated", "rate_ewma", "rate_frozen", "rate_roll",
+                     "%"):
+            self.assertNotIn(held, section.replace("95% interval", ""), held)
 
 
 if __name__ == "__main__":

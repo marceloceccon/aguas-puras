@@ -18,8 +18,9 @@ do not.
 
 `evals` writes docs/evals: the public page of what has been measured. It runs
 the audit on the invented fixture, reads the reviewer's calibration summary,
-and takes fingerprints, and nothing else, from a run on the real export. With
---check it writes nothing and fails when the page is behind the code.
+and takes fingerprints and a short list of preliminary results from a run on
+the real export. With --check it writes nothing and fails when the page is
+behind the code.
 """
 from __future__ import annotations
 
@@ -64,7 +65,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--calibration", default=os.path.join(REPO, "data", "calibration", "calibration.json"),
                    help="the reviewer harness's summary; the block on the page is kept when the file is missing")
     e.add_argument("--real", default=os.path.join(REPO, "data", "real"),
-                   help="a run on the real export, read for fingerprints only; kept as it is when missing")
+                   help="a run on the real export, read for fingerprints and the short list of preliminary results; "
+                        "kept as it is when missing")
     e.add_argument("--date", default=None, help="the date printed on the page, YYYY-MM-DD; default is today, UTC")
     e.add_argument("--check", action="store_true", help="write nothing; fail when the page is out of date")
     a = ap.parse_args(argv)

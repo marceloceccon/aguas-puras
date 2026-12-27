@@ -7,9 +7,10 @@ A claim in this repository should have its measurement next to it. This page is 
 ## What may appear here
 
 - **Results on invented data, in full.** The fixture and the reviewer's test cases are made up, so nothing about them needs to be held back.
-- **From the run on the agency's export, fingerprints only:** SHA-256 hashes, dates, how many forecasts were sealed and scored, and yes-or-no flags. No rate, no score, no count of samples and no sentence about the water, for a place or for the city.
+- **From the run on the agency's export, fingerprints:** SHA-256 hashes, dates, how many forecasts were sealed and scored, and yes-or-no flags. Section 4.
+- **From the same run, three measurements of this project's own tools, marked preliminary:** the margin of the pre-registered model over the strongest simple rule, the two answers of the rain experiment, and how many findings the reviewer kept, downgraded and held. Section 3.
 
-The results on the real record exist on the machine that computes them. They stay off this page until the agency and an independent scientist have seen them, which is rule 6 of the [design note](../observatorio/DESIGN.md). The fingerprints in section 3 are there so that a file published later can be compared with them. That section says which of them a timestamp authority vouches for and which only this page's history does.
+Everything else computed from the real record stays on the machine that computes it until the agency and an independent scientist have seen it. Rule 6 of the [design note](../observatorio/DESIGN.md) holds anything about a place. This page also holds how the official status scores, the counts of samples and every sentence the audit wrote; section 5 has the list. The fingerprints in section 4 are there so that a file published later can be compared with them. That section says which of them a timestamp authority vouches for and which only this page's history does.
 
 ## At a glance
 
@@ -17,9 +18,10 @@ The results on the real record exist on the machine that computes them. They sta
 |---|---|---|
 | A model reviewer can stop a bad sentence and leaves sound ones alone | 420 of 420 planted errors stopped; 0 of 60 sound findings stopped | Measured once, on errors that are easy to see. Section 1 |
 | The whole chain runs on invented data and its numbers can be reproduced | 1,480 invented samples at 8 invented points, compared with a fresh run by a test | Holds while CI is green. Section 2 |
-| Forecasts are written down before the day they refer to | 616 forecasts sealed, 0 scored | They do not count toward the pass rule yet. Section 3 |
-| What was computed cannot be changed afterwards without it showing | 1 day sealed, the latest with 2 timestamp tokens | The daily public anchor is switched off. Section 3 |
-| A model forecasts better than simple rules | Nothing on real data is shown here | No claim is made. Section 4 |
+| Forecasts are written down before the day they refer to | 616 forecasts sealed, 0 scored | They do not count toward the pass rule yet. Section 4 |
+| What was computed cannot be changed afterwards without it showing | 1 day sealed, the latest with 2 timestamp tokens | The daily public anchor is switched off. Section 4 |
+| A model forecasts better than simple rules | On past years of the real record the pre-registered model is ahead of the strongest simple rule by 1.4 points of recall (95% interval +0.3 to +2.4); the pass rule asks for 5 | Does not clear the bar. Preliminary, and not the sealed experiment. Section 3 |
+| Every finding is read by a reviewer before anyone sees it | 33 findings from the real record: 11 kept, 17 downgraded to a lead, 5 held for a person, 0 blocked | Preliminary. Nobody has checked the decisions. Section 3 |
 
 ## 1. The reviewer, measured with planted errors
 
@@ -81,7 +83,7 @@ Rain experiment, on invented rain: the sampler's note adds +0.7 (-1.5 to +3.4) p
 
 Findings handed to the reviewer: 9 (4 `exceedance_run`, 3 `lab_method_shift`, 1 `rate_change_between_periods`, 1 `status_disagrees_with_latest_sample`), of which 0 are marked for a person whatever the reviewer says.
 
-Intervals use 200 resamples, enough to exercise the code and not to trust a bound.
+Intervals use 200 resamples, enough to exercise the code and not to trust a bound. A margin is the mean over the resamples, and in each one the strongest simple rule is chosen again.
 
 | Fingerprint (SHA-256) | |
 |---|---|
@@ -96,9 +98,68 @@ Intervals use 200 resamples, enough to exercise the code and not to trust a boun
 
 To get the same files, run `cd pipeline && python3 -m aguas audit --synthetic --issued 2026-12-26T03:00Z --boot 200 --out /tmp/aguas-fixture` and hash what it writes under `/tmp/aguas-fixture/audit`.
 
-## 3. The run on the agency's export: fingerprints only
+## 3. First results on the real record (preliminary)
 
-The chain has been run on the public export, with data through 2026-12-21. Its results are not on this page. Two kinds of fingerprint are, and they are not equally strong.
+> **Preliminary.** Computed by code on 26 December 2026 and not yet read by the agency or by an independent scientist. It may contain errors and it will change. It says nothing about the water at any place, and the official classification is the agency's alone.
+
+These are three measurements of this project's own tools, taken on the agency's public export with data through 2026-12-21. Everything else computed from that export stays off this page; section 5 has the list.
+
+How far to trust the date: the backtest and the rain experiment are read from the audit files hashed in section 4. No timestamp token covers those files, so the earliest date anyone can hold these two results to is the date of the commit that put them here. A review marked as sealed in the last table is different: its decisions are records of a sealed day.
+
+### The pre-registered model against the simple rules
+
+This is a backtest on past years, which the scoreboard calls development data. It is not the experiment. The pass rule is decided on forecasts sealed before the day they refer to, over a whole bathing season, and none of those has been scored so far. The pre-registration also says that the test years below were looked at while the design was written, and that nothing computed on them counts toward the pass rule.
+
+| | |
+|---|---|
+| Model | `logit_advance_updated`, the one named in the pre-registration |
+| Fit on | 2003 to 2021 |
+| Tested on | 2022 to 2026 |
+| Recall of the model minus recall of the strongest simple rule, at the same number of alerts: the mean over 1,000 resamples of whole sampling weeks | +1.4 points |
+| 95% interval of those resamples | +0.3 to +2.4 points |
+| What the first criterion of the pass rule asks, of sealed forecasts | at least 5 points, with the lower bound above zero |
+| Held against that bar, on these years | **does not clear it** |
+
+> **Preliminary.** Computed by code on 26 December 2026 and not yet read by the agency or by an independent scientist. It may contain errors and it will change. It says nothing about the water at any place, and the official classification is the agency's alone.
+
+Recall is the share of the samples over the limit that had an alert raised for them. The simple rules are the four named in the [pre-registration](../../pipeline/experiment/PREREGISTRATION.md). In each resample the margin is taken over whichever of them does best in that resample, at the number of alerts the official status raises in it.
+
+The table gives the margin and leaves out the two recall levels and the name of the rule that does best. The official status is one of the four rules, so a level or a name would say how the official status scores, and that is for the agency to read first. The counts of samples behind the margin are held as well: they would give the share of the city's samples that are over the limit. That makes this table an exception to rule 5 of the design note, which asks for a sample count next to every rate.
+
+### The rain experiment
+
+The sampler writes down whether it rained. A forecast cannot use that note, because it is written with the sample. The question: does a public rain record recover what the note adds to the model? With the `era5` reanalysis:
+
+- rain up to and including the sampling day: **yes**;
+- rain up to the day before, which is all a forecast can use: **partly**.
+
+"Yes" means three things together: the rain record adds recall, with the lower bound of its gain above zero; what the note still adds on top of it cannot be told from zero; and it recovers at least two thirds of what the note adds. "Partly" means it adds, and the note still adds more. "No" means it does not add. The rule is `rain_verdict` in [`pipeline/aguas/models.py`](../../pipeline/aguas/models.py). The sizes of the gains are not on this page yet. Development data, like the table above.
+
+### What the reviewer did with the findings
+
+The audit writes findings: sentences about the record, each with its evidence. A model reads every one before anyone else does, and rules in code are applied to its answer. Section 1 measures that reviewer on planted errors. This is what it did with the findings from the real record.
+
+| Review written at | Sealed | Reviewer | Findings | Kept | Downgraded to a lead | Held for a person | Blocked | No verdict |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-26T20:38:51Z | yes, in the day 2026-12-26 | `claude-fable-5-2` | 33 | 11 | 17 | 5 | 0 | 0 |
+| 2026-12-26T20:52:22Z | no | `claude-fable-5-2` | 33 | 12 | 16 | 5 | 0 | 0 |
+
+> **Preliminary.** Computed by code on 26 December 2026 and not yet read by the agency or by an independent scientist. It may contain errors and it will change. It says nothing about the water at any place, and the official classification is the agency's alone.
+
+- **Kept**: the reviewer answered that the sentence is supported and no rule objected. The code calls this state `published`. Nothing has been published: no finding from the real record is on this page or anywhere public, kept or not.
+- **Downgraded to a lead**: it may be shown only as something to look into, with the reason.
+- **Held for a person**: not shown. Some kinds of finding always need a person, and the sign-off step is not built, so today they stay held.
+- **Blocked**: not shown.
+
+A sealed review is one whose decisions are the records under that day's `review` hash tree in section 4, finding by finding.
+
+A review that is not sealed was written outside a sealed day, for instance after the audit was run again. It read the findings of its own run, which need not be the same set as another row's, and no timestamp covers it.
+
+These counts say what the reviewer did. They do not say it was right: nobody has compared its decisions with a person's.
+
+## 4. The run on the agency's export: fingerprints
+
+The chain has been run on the public export, with data through 2026-12-21. Two kinds of fingerprint of that run are on this page, and they are not equally strong.
 
 **Sealed and timestamped.** Each day the run closes a manifest: the hash of the day before and the root of one hash tree per kind of record (the samples read, the source snapshots, the forecasts and what the reviewer decided). A public authority then signs a standard RFC 3161 timestamp token over the manifest's hash, and the token is checked with OpenSSL. For these records someone other than this project vouches for the time.
 
@@ -123,16 +184,20 @@ Forecasts: 616 sealed in 1 batch, 0 scored against a published result. Do they c
 | `audit/report.json` | `ffe1e30628b62d14fc63d4eefba47cc5188f35415a5f9629618b0ee1a9fd7080` |
 | `audit/scoreboard.json` | `8cb9f4a844b67ea36d9bb52529fc10cff2902302fa978df5adaa1393c03d476f` |
 
-## 4. Not on this page
+## 5. Not on this page
 
-- The backtest, the rain experiment and the audit on the real record.
-- What the reviewer did with the findings from the real record.
+From the run on the real record:
+
+- The recall of the model and of each simple rule, and which simple rule does best. The official status is one of the rules, and how it scores is for the agency to read first.
+- The counts of samples behind any percentage. They would give the share of the city's samples that are over the limit.
+- The sizes of the gains in the rain experiment.
+- The audit of the record, and the text of every finding.
 - Any result for a named point.
 
-They are computed and kept, and section 3 holds their fingerprints. They are not public because nobody outside has read them yet.
+They are computed and kept, and section 4 holds the fingerprints of the files they are in. They are not public because nobody outside has read them yet.
 
 ## How this page is kept
 
-- `python3 -m aguas evals` rewrites this file and `results.json`. Section 2 is computed on the spot. Sections 1 and 3 are read from the files of the latest runs when they are on the machine, and kept as they are when they are not.
+- `python3 -m aguas evals` rewrites this file and `results.json`. Section 2 is computed on the spot. Sections 1, 3 and 4 are read from the files of the latest runs when they are on the machine, and kept as they are when they are not.
 - `python3 -m aguas evals --check` fails when the page is behind the code. The pipeline's tests run the same check, so a change to the audit or the models cannot be merged with an old page.
 - An older version of any number is in this folder's Git history.
