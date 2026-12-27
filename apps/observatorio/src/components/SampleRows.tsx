@@ -135,7 +135,7 @@ export function SampleRows({ pointId, initial, total, hasProof }: { pointId: str
   return (
     <>
       <div className="scroll-x">
-        <table className="data">
+        <table className="data cards samples">
           <thead>
             <tr>
               <th>Data</th>
@@ -148,17 +148,20 @@ export function SampleRows({ pointId, initial, total, hasProof }: { pointId: str
           <tbody>
             {rows.map((r) => (
               <tr key={r.src}>
-                <td className="num" style={{ whiteSpace: "nowrap" }}>
+                <td className="num c-date" style={{ whiteSpace: "nowrap" }}>
                   {dateShort(r.day)} <span className="dim">{weekday(r.day).slice(0, 3)} {r.time}</span>
                 </td>
-                <td className="num">
+                <td className="num c-count">
                   <span className="sw" style={{ background: CLASS_COLOR[r.cls], marginRight: 6 }} />
                   {countText(r.raw)}
+                  {/* Stands in for the column header where each row is drawn as a card. */}
+                  <span className="only-cards dim"> E. coli/100 mL</span>
                   {r.cens && <div className="dim" style={{ fontFamily: "var(--sans)", fontSize: "0.72rem" }}>{CENS_NOTE[r.cens]}</div>}
                 </td>
-                <td><StatusBadge status={STATUS_NAMES[r.status] ?? "none"} /></td>
-                <td className="muted">{[r.rain, r.tide, r.wind].filter(Boolean).join(" · ")}</td>
-                <td>
+                <td className="c-status"><StatusBadge status={STATUS_NAMES[r.status] ?? "none"} /></td>
+                <td className="muted c-env">{[r.rain, r.tide, r.wind].filter(Boolean).join(" · ")}</td>
+                <td className="c-src">
+                  <span className="only-cards dim">linha de origem </span>
                   <span className="mono dim" style={{ fontSize: "0.76rem" }}>{r.src}</span> {hasProof && <Verification pointId={pointId} row={r} />}
                 </td>
               </tr>

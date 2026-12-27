@@ -11,6 +11,17 @@ type Key = "label" | "beach" | "status" | "last" | "count" | "n" | "rate";
 
 const CLASS_LABEL: Record<string, string> = { praia: "", foz: "foz de rio", lagoa: "lagoa", estrutura: "estrutura" };
 
+/** The orders offered where the table has no header row to tap: on a phone each point is a card. */
+const ORDERS: { key: Key; dir: 1 | -1; label: string }[] = [
+  { key: "beach", dir: 1, label: "praia, de A a Z" },
+  { key: "label", dir: 1, label: "número do ponto" },
+  { key: "status", dir: 1, label: "impróprias primeiro" },
+  { key: "last", dir: -1, label: "coleta mais recente primeiro" },
+  { key: "count", dir: -1, label: "maior resultado primeiro" },
+  { key: "rate", dir: -1, label: `mais vezes acima de ${LIMIT} primeiro` },
+  { key: "n", dir: -1, label: "mais coletas primeiro" }
+];
+
 export function PointsTable({ points, lastDay }: { points: Point[]; lastDay: string }) {
   const [key, setKey] = useState<Key>("beach");
   const [dir, setDir] = useState(1);
@@ -53,8 +64,23 @@ export function PointsTable({ points, lastDay }: { points: Point[]; lastDay: str
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filtrar por praia, ponto ou rua" aria-label="Filtrar pontos" style={{ font: "inherit", width: "min(420px, 100%)", padding: "0.45rem 0.7rem", background: "var(--bg-2)", color: "var(--text)", border: "1px solid var(--line-2)", borderRadius: 8 }} />{" "}
         <span className="muted num">{rows.length} de {points.length} pontos</span>
       </p>
+      <p className="sortsel">
+        <label>
+          Ordenar por{" "}
+          <select
+            value={ORDERS.some((o) => o.key === key && o.dir === dir) ? `${key}:${dir}` : ""}
+            onChange={(e) => {
+              const o = ORDERS.find((x) => `${x.key}:${x.dir}` === e.target.value);
+              if (o) { setKey(o.key); setDir(o.dir); }
+            }}
+          >
+            {!ORDERS.some((o) => o.key === key && o.dir === dir) && <option value="">outra ordem</option>}
+            {ORDERS.map((o) => <option key={`${o.key}:${o.dir}`} value={`${o.key}:${o.dir}`}>{o.label}</option>)}
+          </select>
+        </label>
+      </p>
       <div className="scroll-x">
-        <table className="data">
+        <table className="data cards points">
           <thead>
             <tr>
               {head("label", "Ponto")}
@@ -70,19 +96,20 @@ export function PointsTable({ points, lastDay }: { points: Point[]; lastDay: str
           <tbody>
             {rows.map((p) => (
               <tr key={p.id}>
-                <td><Link href={`/ponto/${p.id}/`}>{p.label}</Link></td>
-                <td>
+                <td className="c-id"><Link href={`/ponto/${p.id}/`}>{p.label}</Link></td>
+                <td className="c-name">
                   {p.listed === "complementar" ? <span className="muted">{p.beach}</span> : p.beach}
                   {p.listed === "complementar" && <div><span className="tag warn">complementar</span></div>}
                 </td>
-                <td className="muted">
+                <td className="muted c-loc">
                   {p.location} {CLASS_LABEL[p.cls] && <span className="tag warn">{CLASS_LABEL[p.cls]}</span>}
                 </td>
-                <td>{daysBetween(p.latest.day, lastDay) > STALE_WEEKS * 7 ? <span className="muted">sem coleta recente</span> : <StatusBadge status={p.latest.status} />}</td>
-                <td className="num">{dateShort(p.latest.day)}</td>
-                <td className="num">{countText(p.latest.raw)}</td>
-                <td className="num">{int(p.n)}</td>
-                <td className="num">{pct(p.gt800, p.n)} <span className="dim">({int(p.gt800)})</span></td>
+                <td className="c-status">{daysBetween(p.latest.day, lastDay) > STALE_WEEKS * 7 ? <span className="muted">sem coleta recente</span> : <StatusBadge status={p.latest.status} />}</td>
+                {/* The words in "only-cards" stand in for the column headers where each row is drawn as a card. */}
+                <td className="num c-last"><span className="only-cards">coleta de </span>{dateShort(p.latest.day)}</td>
+                <td className="num c-count">{countText(p.latest.raw)}<span className="only-cards"> E. coli/100 mL</span></td>
+                <td className="num c-n">{int(p.n)}<span className="only-cards"> coletas</span></td>
+                <td className="num c-rate">{pct(p.gt800, p.n)} <span className="dim">({int(p.gt800)})</span><span className="only-cards"> acima de {LIMIT}</span></td>
               </tr>
             ))}
           </tbody>
